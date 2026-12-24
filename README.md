@@ -59,7 +59,7 @@ RoadsOfTimes/
 ├── build_template.py          # Главный скрипт сборки
 ├── menu_config.py             # Пункты бургер-меню (редактировать здесь)
 ├── template/
-│   └── roadsoftimes.xml       # Готовый Blogger XML-шаблон (результат сборки)
+│   └── roadsoftimes.xml       # Текущий live Blogger export (2026-12-24); не пересобирать поверх production
 ├── widgets/
 │   ├── header-toolbar.html    # Виджет тулбара (HTML11)
 │   ├── hero-newsfeed.html     # Виджет бегущей строки (HTML12)
@@ -83,11 +83,13 @@ RoadsOfTimes/
 python3 build_template.py
 ```
 
-Результат: `template/roadsoftimes.xml`
+Результат генератора по-прежнему пишется в `template/roadsoftimes.xml`, но **текущий production baseline — live export от 2026-12-24**, уже лежащий в этом файле. Не запускай `build_template.py` и не загружай результат поверх сайта, пока генератор не будет приведён к live-теме. Подробности: [`docs/templates/CURRENT_THEME.md`](docs/templates/CURRENT_THEME.md).
 
 ### Загрузка в Blogger
 
-1. Blogger → Тема → Настроить → Восстановить → загрузить `roadsoftimes.xml`
+Публикация темы ручная. Git push сам по себе сайт не обновляет.
+
+1. Blogger → Тема → Настроить → Восстановить → загрузить `template/roadsoftimes.xml`
 2. Blogger → Макет → виджет **Тулбар** (HTML11) → вставить содержимое `widgets/header-toolbar.html`
 3. Blogger → Макет → виджет **Newsfeed** (HTML12) → вставить содержимое `widgets/hero-newsfeed.html`
 
@@ -105,7 +107,7 @@ MENU_ITEMS = [
 ]
 ```
 
-Затем пересобери шаблон: `python3 build_template.py` и загрузи в Blogger.
+После правки меню генератор нужно сначала согласовать с текущим live export. Пока этого нет, не пересобирай `template/roadsoftimes.xml` и не загружай результат в Blogger.
 
 Формат пункта: `('Название', '/url', [подпункты])`.  
 Разделитель: `('---', '', [])`.
