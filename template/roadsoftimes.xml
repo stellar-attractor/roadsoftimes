@@ -1,61 +1,50 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html>
 <html expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   
 <link href='https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;family=PT+Mono&amp;display=swap' rel='stylesheet' type='text/css'/>
-<link rel="apple-touch-icon"
-      href="https://media.roadsoftimes.com/assets/apple-touch-icon.png"/>
+<link href='https://media.roadsoftimes.com/assets/apple-touch-icon.png' rel='apple-touch-icon'/>
 
 <b:include data='blog' name='all-head-content'/>
 
 <b:if cond='data:blog.url == data:blog.homepageUrl'>
 
-<meta property="og:title"
-      content="Дороги Времён"/>
+<meta content='Дороги Времён' property='og:title'/>
 
-<meta property="og:description"
-      content="Путешествия, музеи, история, военная техника, архитектура и культура."/>
+<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' property='og:description'/>
 
-<meta property="og:image"
-      content="https://media.roadsoftimes.com/assets/venzel.png"/>
+<meta content='https://media.roadsoftimes.com/assets/venzel.png' property='og:image'/>
 
-<meta property="og:url"
-      content="https://www.roadsoftimes.com/"/>
+<meta content='https://www.roadsoftimes.com/' property='og:url'/>
 
-<meta property="og:type"
-      content="website"/>
+<meta content='website' property='og:type'/>
 
-<meta property="og:site_name"
-      content="Дороги Времён"/>
+<meta content='Дороги Времён' property='og:site_name'/>
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Дороги Времён"/>
-<meta name="twitter:description"
-      content="Путешествия, музеи, история, военная техника, архитектура и культура."/>
-<meta name="twitter:image"
-      content="https://media.roadsoftimes.com/assets/og-cover.jpg"/>
+<meta content='summary_large_image' name='twitter:card'/>
+<meta content='Дороги Времён' name='twitter:title'/>
+<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' name='twitter:description'/>
+<meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' name='twitter:image'/>
 
 <b:else/>
 
-  <meta property="og:title" expr:content="data:blog.pageTitle"/>
+  <meta expr:content='data:blog.pageTitle' property='og:title'/>
 
   <b:if cond='data:blog.metaDescription'>
-    <meta property="og:description" expr:content="data:blog.metaDescription"/>
+    <meta expr:content='data:blog.metaDescription' property='og:description'/>
   <b:else/>
-    <meta property="og:description"
-          content="Путешествия, музеи, история, военная техника, архитектура и культура."/>
+    <meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' property='og:description'/>
   </b:if>
 
-  <meta property="og:url" expr:content="data:blog.canonicalUrl"/>
-  <meta property="og:type" content="article"/>
-  <meta property="og:site_name" content="Дороги Времён"/>
-  <meta property="og:image" content="https://media.roadsoftimes.com/assets/og-cover.jpg"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" expr:content="data:blog.pageTitle"/>
-  <meta name="twitter:description" expr:content="data:blog.metaDescription"/>
-  <meta name="twitter:image"
-      content="https://media.roadsoftimes.com/assets/venzel.png"/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='article' property='og:type'/>
+  <meta content='Дороги Времён' property='og:site_name'/>
+  <meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' property='og:image'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+  <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+  <meta content='https://media.roadsoftimes.com/assets/venzel.png' name='twitter:image'/>
 
 </b:if>
 
@@ -1266,32 +1255,32 @@ embed, img, object, video {max-width: 100%;}
 </head>
 
 <body>
-<script>document.body.className+=' rot-page-<data:blog.pageType/>';</script>
+<script>document.body.className+=&#39; rot-page-<data:blog.pageType/>&#39;;</script>
 
-<!-- ═══ ДОРОГИ ВРЕМЁН: HEADER ════════════════════════════════════ -->
+<!-- &#9552;&#9552;&#9552; ДОРОГИ ВРЕМЁН: HEADER &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 <div class='rot-header'>
   <div class='rot-header-inner'>
     <a class='rot-logo' expr:href='data:blog.homepageUrl'>
-      <div class='rot-logo-emblem'><img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsQcep8gmOfKRF1NmcGFx0SPlX7hyUdSaAmzCArAvDFvGBImpQEpFi22bU1Tcc8w-SJB5C72eVajNJcCEhu1ERTon2sVV7xbBgpPU0A5JGs30uT_TdCyfAYV_crV0qWJqkVHWjH1_c6uFF4Ji-wH5RBAlM7yrBLVfJJ-EOS54MNeRCkfMPxL88QSqH_Lc/s200/logo-200.png' alt='&#1044;&#1086;&#1088;&#1086;&#1075;&#1080; &#1042;&#1088;&#1077;&#1084;&#1105;&#1085;'/></div>
+      <div class='rot-logo-emblem'><img alt='Дороги Времён' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsQcep8gmOfKRF1NmcGFx0SPlX7hyUdSaAmzCArAvDFvGBImpQEpFi22bU1Tcc8w-SJB5C72eVajNJcCEhu1ERTon2sVV7xbBgpPU0A5JGs30uT_TdCyfAYV_crV0qWJqkVHWjH1_c6uFF4Ji-wH5RBAlM7yrBLVfJJ-EOS54MNeRCkfMPxL88QSqH_Lc/s200/logo-200.png'/></div>
       <div>
-        <span class='rot-logo-title'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080; &#1042;&#1088;&#1077;&#1084;&#1105;&#1085;</span>
-        <span class='rot-logo-sub'>&#1055;&#1091;&#1090;&#1077;&#1096;&#1077;&#1089;&#1090;&#1074;&#1080;&#1103; &#183; &#1052;&#1091;&#1079;&#1077;&#1080; &#183; &#1048;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103;</span>
+        <span class='rot-logo-title'>Дороги Времён</span>
+        <span class='rot-logo-sub'>Путешествия &#183; Музеи &#183; История</span>
       </div>
     </a>
     <nav class='rot-nav'>
       <ul>
-        <li id='rot-nav-home'><a expr:href='data:blog.homepageUrl'>&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103;</a></li>
-        <li id='rot-nav-dorogi'><a href='https://roadsoftimes.blogspot.com/p/roads.html'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080;</a></li>
-        <li id='rot-nav-vremena'><a href='https://roadsoftimes.blogspot.com/p/times.html'>&#1042;&#1088;&#1077;&#1084;&#1077;&#1085;&#1072;</a></li>
-        <li id='rot-nav-mesta'><a href='https://roadsoftimes.blogspot.com/p/places.html'>&#1052;&#1077;&#1089;&#1090;&#1072;</a></li>
-        <li id='rot-nav-muzei'><a href='https://roadsoftimes.blogspot.com/p/museums.html'>&#1052;&#1091;&#1079;&#1077;&#1080;</a></li>
-        <li id='rot-nav-catalog'><a href='https://roadsoftimes.blogspot.com/p/catalog.html'>&#1050;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;</a></li>
+        <li id='rot-nav-home'><a expr:href='data:blog.homepageUrl'>Главная</a></li>
+        <li id='rot-nav-dorogi'><a href='https://roadsoftimes.blogspot.com/p/roads.html'>Дороги</a></li>
+        <li id='rot-nav-vremena'><a href='https://roadsoftimes.blogspot.com/p/times.html'>Времена</a></li>
+        <li id='rot-nav-mesta'><a href='https://roadsoftimes.blogspot.com/p/places.html'>Места</a></li>
+        <li id='rot-nav-muzei'><a href='https://roadsoftimes.blogspot.com/p/museums.html'>Музеи</a></li>
+        <li id='rot-nav-catalog'><a href='https://roadsoftimes.blogspot.com/p/catalog.html'>Каталог</a></li>
       </ul>
     </nav>
-    <div class='rot-header-icons' id='rot-toolbar-target'></div>
+    <div class='rot-header-icons' id='rot-toolbar-target'/>
   </div>
 </div>
-<!-- ═══ END HEADER ═══════════════════════════════════════════════ -->
+<!-- &#9552;&#9552;&#9552; END HEADER &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 
 <div id='body-wrapper'><div id='outer-wrapper'><div id='wrap2'>
 
@@ -1300,7 +1289,7 @@ embed, img, object, video {max-width: 100%;}
 <div class='span-16'>
 <div class='menu-primary-container'>
 <b:section class='pagelistmenusblog' id='pagelistmenusblog' showaddelement='no'>
-  <b:widget id='LinkList1' locked='true' title='Edit This Menu' type='LinkList'>
+  <b:widget id='LinkList1' locked='true' title='Edit This Menu' type='LinkList' version='1'>
     <b:includable id='main'>
  <div class='widget-content'>
    <ul class='menus menu-primary'>
@@ -1331,7 +1320,16 @@ embed, img, object, video {max-width: 100%;}
 
     <div id='header-wrapper'>
       <b:section class='header' id='header' maxwidgets='1' showaddelement='no'>
-        <b:widget id='Header1' locked='true' title='GameTown (Header)' type='Header'>
+        <b:widget id='Header1' locked='true' title='Дороги Времён (заголовок)' type='Header' version='1'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'/>
+            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>false</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+          </b:widget-settings>
           <b:includable id='main'>
 
   <b:if cond='data:useImage'>
@@ -1376,6 +1374,15 @@ embed, img, object, video {max-width: 100%;}
   <div class='descriptionwrapper'>
     <p class='description'><span><data:description/></span></p>
   </div>
+</b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
 </b:includable>
           <b:includable id='title'>
 <a expr:href='data:blog.homepageUrl'><data:title/></a>
@@ -1464,40 +1471,40 @@ embed, img, object, video {max-width: 100%;}
  
 <div id='content-wrapper'>
 	
-<!-- ═══ ДОРОГИ ВРЕМЁН: HERO SLIDER ══════════════════════════════ -->
+<!-- &#9552;&#9552;&#9552; ДОРОГИ ВРЕМЁН: HERO SLIDER &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 <b:if cond='data:blog.pageType != &quot;static_page&quot;'>
 <b:if cond='data:blog.pageType != &quot;item&quot;'>
 <div class='rot-hero'>
   <div class='rot-slides'>
-    <div class='rot-slide active' data-geo='Deutsches Panzermuseum, &#1052;&#1102;&#1085;&#1089;&#1090;&#1077;&#1088;'>
+    <div class='rot-slide active' data-geo='Deutsches Panzermuseum, Мюнстер'>
       <img alt='Panzer 38(t)' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbsy8z3wff5_j9tPETK3zwahsqLASMPsKRbryw2-8OoaPkETCWeb4j5M3-5BX9yCBjAeMtiwUnflD4AFTVgzrsceThG-2AZXt6YMd1hq7PzAPmf6NIlLsgieCrMW0HOMVMnIjxGfAbUR00v2hkKL34aKDS6ffdgIvXZPLiHTlID3xC1TCcdrtFy-6OhBQ/s2304/IMG_20260601_104857761_HDR.jpg'/>
     </div>
-    <div class='rot-slide' data-geo='&#1052;&#1091;&#1079;&#1077;&#1081;-&#1079;&#1072;&#1074;&#1086;&#1076; &#1055;&#1077;&#1085;&#1077;&#1084;&#1102;&#1085;&#1076;&#1077;, &#1043;&#1077;&#1088;&#1084;&#1072;&#1085;&#1080;&#1103;'>
-      <img alt='&#1056;&#1072;&#1082;&#1077;&#1090;&#1072; V-2' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwR9h5lwJJTESgPqxEIafbK_sg8rm5TV20-MtcGM_M-3daAmdC1IN9T9mfvWePo8BXWb4kVWrrN61Bs4AqFqXSoQ84u4TsXh-xaJe4oGzNvkish7V0Lu4vLyp9-Y5vkwZhKwBGN5PocQlPs9XpxmeAR5kil6Z9cQRoXWsiQSGx4_W_Eepyuu6RifYphBw/s2304/IMG_20260515_125042651%20(1).jpg'/>
+    <div class='rot-slide' data-geo='Музей-завод Пенемюнде, Германия'>
+      <img alt='Ракета V-2' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwR9h5lwJJTESgPqxEIafbK_sg8rm5TV20-MtcGM_M-3daAmdC1IN9T9mfvWePo8BXWb4kVWrrN61Bs4AqFqXSoQ84u4TsXh-xaJe4oGzNvkish7V0Lu4vLyp9-Y5vkwZhKwBGN5PocQlPs9XpxmeAR5kil6Z9cQRoXWsiQSGx4_W_Eepyuu6RifYphBw/s2304/IMG_20260515_125042651%20(1).jpg'/>
     </div>
-    <div class='rot-slide' data-geo='&#1052;&#1086;&#1088;&#1089;&#1082;&#1086;&#1081; &#1084;&#1091;&#1079;&#1077;&#1081;, &#1042;&#1080;&#1083;&#1100;&#1075;&#1077;&#1083;&#1100;&#1084;&#1089;&#1093;&#1072;&#1092;&#1077;&#1085;'>
-      <img alt='&#1054;&#1088;&#1091;&#1076;&#1080;&#1081;&#1085;&#1072;&#1103; &#1073;&#1072;&#1096;&#1085;&#1103;' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhspFLh3AHnHE4HlQQuwTeziyodYv-0LEZ8t3_JuR4SdrmU2wewzA2XsrO9VcZ7Y1k4sbjbXVyI8fIYbacVLftPIVfa_xYKeS9ayJ1nUNWKrm4JWzOhHSvMRa6_w2R2ChAbF3gI45ZA8sKyrUUd-gZ1GCwGstZvMoAEmOWL0r9NouuGw8SkYIe6niehzDs/s2304/IMG_20260604_113633685.jpg'/>
+    <div class='rot-slide' data-geo='Морской музей, Вильгельмсхафен'>
+      <img alt='Орудийная башня' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhspFLh3AHnHE4HlQQuwTeziyodYv-0LEZ8t3_JuR4SdrmU2wewzA2XsrO9VcZ7Y1k4sbjbXVyI8fIYbacVLftPIVfa_xYKeS9ayJ1nUNWKrm4JWzOhHSvMRa6_w2R2ChAbF3gI45ZA8sKyrUUd-gZ1GCwGstZvMoAEmOWL0r9NouuGw8SkYIe6niehzDs/s2304/IMG_20260604_113633685.jpg'/>
     </div>
   </div>
   <div class='rot-hero-content'>
     <div class='rot-hero-inner'>
-      <p class='rot-hero-eyebrow'>&#1040;&#1074;&#1090;&#1086;&#1088;&#1089;&#1082;&#1080;&#1081; &#1073;&#1083;&#1086;&#1075; &#1086;&#1073; &#1080;&#1089;&#1090;&#1086;&#1088;&#1080;&#1080; &#1045;&#1074;&#1088;&#1086;&#1087;&#1099;</p>
-      <h1 class='rot-hero-title'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080; &#1042;&#1088;&#1077;&#1084;&#1105;&#1085;</h1>
-      <p class='rot-hero-desc'>&#1052;&#1077;&#1089;&#1090;&#1086;, &#1075;&#1076;&#1077; &#1080;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103; &#1086;&#1078;&#1080;&#1074;&#1072;&#1077;&#1090;</p>
+      <p class='rot-hero-eyebrow'>Авторский блог об истории Европы</p>
+      <h1 class='rot-hero-title'>Дороги Времён</h1>
+      <p class='rot-hero-desc'>Место, где история оживает</p>
       <div class='rot-hero-buttons'>
-        <a class='rot-btn rot-btn-primary' id='rot-btn-read' expr:href='data:blog.homepageUrl'>&#1063;&#1080;&#1090;&#1072;&#1090;&#1100; &#8250;</a>
-        <a class='rot-btn rot-btn-outline' href='/p/blog-page.html'>&#1054; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1077;</a>
+        <a class='rot-btn rot-btn-primary' expr:href='data:blog.homepageUrl' id='rot-btn-read'>Читать &#8250;</a>
+        <a class='rot-btn rot-btn-outline' href='/p/blog-page.html'>О проекте</a>
       </div>
     </div>
   </div>
-  <div class='rot-hero-geo' id='rot-hero-geo'>Deutsches Panzermuseum, &#1052;&#1102;&#1085;&#1089;&#1090;&#1077;&#1088;</div>
+  <div class='rot-hero-geo' id='rot-hero-geo'>Deutsches Panzermuseum, Мюнстер</div>
   <div class='rot-arrow rot-arrow-prev' id='rot-prev'>&#8249;</div>
   <div class='rot-arrow rot-arrow-next' id='rot-next'>&#8250;</div>
   <div class='rot-pager' id='rot-pager'><span class='active'>&#160;</span><span>&#160;</span><span>&#160;</span></div>
 </div>
 </b:if>
 </b:if>
-<!-- ═══ END HERO ═════════════════════════════════════════════════ -->
+<!-- &#9552;&#9552;&#9552; END HERO &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 
       <div id='crosscol-wrapper' style='text-align:center'>
         <b:section class='crosscol' id='crosscol' showaddelement='yes'/>
@@ -1506,20 +1513,37 @@ embed, img, object, video {max-width: 100%;}
 <div id='main-wrapper'>
 
         <div class='rot-section-header'>
-  <h2 class='rot-section-title'>&#1055;&#1091;&#1073;&#1083;&#1080;&#1082;&#1072;&#1094;&#1080;&#1080;</h2>
+  <h2 class='rot-section-title'>Публикации</h2>
   <div class='rot-view-switcher'>
-    <button class='rot-view-btn active' id='btn-cards' onclick='rotSetView(&quot;cards&quot;)' title='&#1050;&#1072;&#1088;&#1090;&#1086;&#1095;&#1082;&#1080;'>
-      <svg width='16' height='16' viewBox='0 0 16 16' fill='currentColor'><rect x='1' y='1' width='6' height='6'/><rect x='9' y='1' width='6' height='6'/><rect x='1' y='9' width='6' height='6'/><rect x='9' y='9' width='6' height='6'/></svg>
+    <button class='rot-view-btn active' id='btn-cards' onclick='rotSetView(&quot;cards&quot;)' title='Карточки'>
+      <svg fill='currentColor' height='16' viewBox='0 0 16 16' width='16'><rect height='6' width='6' x='1' y='1'/><rect height='6' width='6' x='9' y='1'/><rect height='6' width='6' x='1' y='9'/><rect height='6' width='6' x='9' y='9'/></svg>
     </button>
-    <button class='rot-view-btn' id='btn-feed' onclick='rotSetView(&quot;feed&quot;)' title='&#1051;&#1077;&#1085;&#1090;&#1072;'>
-      <svg width='16' height='16' viewBox='0 0 16 16' fill='currentColor'><rect x='5' y='1' width='10' height='2'/><rect x='1' y='1' width='3' height='2'/><rect x='5' y='5' width='10' height='2'/><rect x='1' y='5' width='3' height='2'/><rect x='5' y='9' width='10' height='2'/><rect x='1' y='9' width='3' height='2'/><rect x='5' y='13' width='10' height='2'/><rect x='1' y='13' width='3' height='2'/></svg>
+    <button class='rot-view-btn' id='btn-feed' onclick='rotSetView(&quot;feed&quot;)' title='Лента'>
+      <svg fill='currentColor' height='16' viewBox='0 0 16 16' width='16'><rect height='2' width='10' x='5' y='1'/><rect height='2' width='3' x='1' y='1'/><rect height='2' width='10' x='5' y='5'/><rect height='2' width='3' x='1' y='5'/><rect height='2' width='10' x='5' y='9'/><rect height='2' width='3' x='1' y='9'/><rect height='2' width='10' x='5' y='13'/><rect height='2' width='3' x='1' y='13'/></svg>
     </button>
   </div>
 </div>
 <div class='rot-posts-grid'>
 <b:section class='main' id='main' showaddelement='no'>
-          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
-            <b:includable id='main' var='top'>
+  <b:widget id='Blog1' locked='true' title='Сообщения блога' type='Blog' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
   <b:if cond='data:mobile == &quot;false&quot;'>
 
     <!-- posts -->
@@ -1611,14 +1635,14 @@ embed, img, object, video {max-width: 100%;}
   </b:if>
 
 </b:includable>
-            <b:includable id='backlinkDeleteIcon' var='backlink'>
+    <b:includable id='backlinkDeleteIcon' var='backlink'>
   <span expr:class='&quot;item-control &quot; + data:backlink.adminClass'>
     <a expr:href='data:backlink.deleteUrl' expr:title='data:top.deleteBacklinkMsg'>
       <img src='//www.blogger.com/img/icon_delete13.gif'/>
     </a>
   </span>
 </b:includable>
-            <b:includable id='backlinks' var='post'>
+    <b:includable id='backlinks' var='post'>
   <a name='links'/><h4><data:post.backlinksLabel/></h4>
   <b:if cond='data:post.numBacklinks != 0'>
     <dl class='comments-block' id='comments-block'>
@@ -1644,7 +1668,7 @@ embed, img, object, video {max-width: 100%;}
     <a class='comment-link' expr:href='data:post.createLinkUrl' expr:id='data:widget.instanceId + &quot;_backlinks-create-link&quot;' target='_blank'><data:post.createLinkLabel/></a>
   </p>
 </b:includable>
-            <b:includable id='comment-form' var='post'>
+    <b:includable id='comment-form' var='post'>
   <div class='comment-form'>
     <a name='comment-form'/>
     <b:if cond='data:mobile'>
@@ -1668,7 +1692,7 @@ embed, img, object, video {max-width: 100%;}
     </script>
   </div>
 </b:includable>
-            <b:includable id='commentDeleteIcon' var='comment'>
+    <b:includable id='commentDeleteIcon' var='comment'>
   <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
     <b:if cond='data:showCmtPopup'>
       <div class='goog-toggle-button'>
@@ -1681,7 +1705,7 @@ embed, img, object, video {max-width: 100%;}
     </b:if>
   </span>
 </b:includable>
-            <b:includable id='comment_count_picker' var='post'>
+    <b:includable id='comment_count_picker' var='post'>
   <b:if cond='data:post.forceIframeComments'>
     <span class='cmt_count_iframe_holder' expr:data-count='data:post.numComments' expr:data-onclick='data:post.addCommentOnclick' expr:data-url='data:post.canonicalUrl'>
     </span>
@@ -1696,7 +1720,7 @@ embed, img, object, video {max-width: 100%;}
     </b:if>
   </b:if>
 </b:includable>
-            <b:includable id='comment_picker' var='post'>
+    <b:includable id='comment_picker' var='post'>
   <b:if cond='data:post.commentSource == 1'>
     <b:include data='post' name='iframe_comments'/>
   <b:else/>
@@ -1707,7 +1731,7 @@ embed, img, object, video {max-width: 100%;}
     </b:if>
   </b:if>
 </b:includable>
-            <b:includable id='comments' var='post'>
+    <b:includable id='comments' var='post'>
   <div class='comments' id='comments'>
     <a name='comments'/>
     <b:if cond='data:post.allowComments'>
@@ -1823,7 +1847,7 @@ embed, img, object, video {max-width: 100%;}
     </div>
   </div>
 </b:includable>
-            <b:includable id='feedLinks'>
+    <b:includable id='feedLinks'>
   <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
     <b:if cond='data:feedLinks'>
       <div class='blog-feeds'>
@@ -1843,7 +1867,7 @@ embed, img, object, video {max-width: 100%;}
     </div>
   </b:if>
 </b:includable>
-            <b:includable id='feedLinksBody' var='links'>
+    <b:includable id='feedLinksBody' var='links'>
   <div class='feed-links'>
   <data:feedLinksMsg/>
   <b:loop values='data:links' var='f'>
@@ -1851,7 +1875,7 @@ embed, img, object, video {max-width: 100%;}
   </b:loop>
   </div>
 </b:includable>
-            <b:includable id='iframe_comments' var='post'>
+    <b:includable id='iframe_comments' var='post'>
 
   <b:if cond='data:post.allowComments'>
     <script expr:src='data:post.commentSrc' type='text/javascript'/>
@@ -1862,7 +1886,7 @@ embed, img, object, video {max-width: 100%;}
     </b:if>
   </b:if>
 </b:includable>
-            <b:includable id='mobile-index-post' var='post'>
+    <b:includable id='mobile-index-post' var='post'>
   <div class='mobile-date-outer date-outer'>
     <b:if cond='data:post.dateHeader'>
       <div class='date-header'>
@@ -1906,7 +1930,7 @@ embed, img, object, video {max-width: 100%;}
     </div>
   </div>
 </b:includable>
-            <b:includable id='mobile-main' var='top'>
+    <b:includable id='mobile-main' var='top'>
     <!-- posts -->
     <div class='blog-posts hfeed'>
 
@@ -1925,7 +1949,7 @@ embed, img, object, video {max-width: 100%;}
 
    <b:include name='mobile-nextprev'/>
 </b:includable>
-            <b:includable id='mobile-nextprev'>
+    <b:includable id='mobile-nextprev'>
   <div class='blog-pager' id='blog-pager'>
     <b:if cond='data:newerPageUrl'>
       <div class='mobile-link-button' id='blog-pager-newer-link'>
@@ -1950,7 +1974,7 @@ embed, img, object, video {max-width: 100%;}
   </div>
   <div class='clear'/>
 </b:includable>
-            <b:includable id='mobile-post' var='post'>
+    <b:includable id='mobile-post' var='post'>
   <div class='date-outer'>
     <b:if cond='data:post.dateHeader'>
       <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
@@ -2055,7 +2079,7 @@ embed, img, object, video {max-width: 100%;}
     </div>
   </div>
 </b:includable>
-            <b:includable id='nextprev'>
+    <b:includable id='nextprev'>
   <div class='blog-pager' id='blog-pager'>
     <b:if cond='data:newerPageUrl'>
       <span id='blog-pager-newer-link'>
@@ -2080,17 +2104,17 @@ embed, img, object, video {max-width: 100%;}
   </div>
   <div class='clear'/>
 </b:includable>
-            <b:includable id='post' var='post'>
+    <b:includable id='post' var='post'>
 <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot; or data:blog.pageType == &quot;error_page&quot;'>
 
-  <!-- ═══ СТРАНИЦА ПОСТА ═══════════════════════════════════════════ -->
+  <!-- &#9552;&#9552;&#9552; СТРАНИЦА ПОСТА &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
   <article class='rot-single-post'>
     <header class='rot-single-header'>
       <h1 class='rot-single-title'><data:post.title/></h1>
       <div class='rot-single-meta'>
-        <span>&#128197; <data:post.timestamp/></span>
+        <span>📅 <data:post.timestamp/></span>
         <b:if cond='data:post.allowComments'>
-          <span>&#128172; <data:post.numComments/></span>
+          <span>💬 <data:post.numComments/></span>
         </b:if>
         <b:if cond='data:post.labels'>
           <span class='rot-meta-labels'>
@@ -2108,7 +2132,7 @@ embed, img, object, video {max-width: 100%;}
 
 <b:else/>
 
-  <!-- ═══ КАРТОЧКА (главная / архив / метка) ══════════════════════ -->
+  <!-- &#9552;&#9552;&#9552; КАРТОЧКА (главная / архив / метка) &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
   <article class='rot-post-card'>
     <div class='rot-card-thumb'>
       <b:if cond='data:post.labels'>
@@ -2125,12 +2149,12 @@ embed, img, object, video {max-width: 100%;}
     <div class='rot-card-body'>
       <h3 class='rot-card-title'><a class='rot-card-link' expr:href='data:post.url'><data:post.title/></a></h3>
       <div class='rot-card-excerpt'><data:post.snippet/></div>
-      <div style='display:none' expr:id='&quot;summary&quot; + data:post.id'><data:post.body/></div>
+      <div expr:id='&quot;summary&quot; + data:post.id' style='display:none'><data:post.body/></div>
       <script type='text/javascript'>createSummaryAndThumb(&quot;summary<data:post.id/>&quot;);</script>
       <div class='rot-card-meta'>
-        <span>&#128197; <data:post.timestamp/></span>
+        <span>📅 <data:post.timestamp/></span>
         <b:if cond='data:post.allowComments'>
-          <span>&#128172; <data:post.numComments/></span>
+          <span>💬 <data:post.numComments/></span>
         </b:if>
         <b:if cond='data:post.labels'>
           <span class='rot-card-labels'>
@@ -2145,7 +2169,7 @@ embed, img, object, video {max-width: 100%;}
 
 </b:if>
 </b:includable>
-            <b:includable id='postQuickEdit' var='post'>
+    <b:includable id='postQuickEdit' var='post'>
   <b:if cond='data:post.editUrl'>
     <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
       <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
@@ -2154,10 +2178,10 @@ embed, img, object, video {max-width: 100%;}
     </span>
   </b:if>
 </b:includable>
-            <b:includable id='shareButtons' var='post'>
+    <b:includable id='shareButtons' var='post'>
   <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showOrkutButton'><a class='goog-inline-block share-button sb-orkut' expr:href='data:post.sharePostUrl + &quot;&amp;target=orkut&quot;' expr:title='data:top.shareToOrkutMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToOrkutMsg/></span></a></b:if><b:if cond='data:top.showDummy'><div class='goog-inline-block dummy-container'><data:post.dummyTag/></div></b:if>
 </b:includable>
-            <b:includable id='status-message'>
+    <b:includable id='status-message'>
   <b:if cond='data:navMessage'>
   <div class='status-msg-wrap'>
     <div class='status-msg-body'>
@@ -2171,7 +2195,7 @@ embed, img, object, video {max-width: 100%;}
   </div>
   </b:if>
 </b:includable>
-            <b:includable id='threaded-comment-form' var='post'>
+    <b:includable id='threaded-comment-form' var='post'>
   <div class='comment-form'>
     <a name='comment-form'/>
     <b:if cond='data:mobile'>
@@ -2192,7 +2216,7 @@ embed, img, object, video {max-width: 100%;}
     </script>
   </div>
 </b:includable>
-            <b:includable id='threaded_comment_js' var='post'>
+    <b:includable id='threaded_comment_js' var='post'>
   <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
 
   <script type='text/javascript'>
@@ -2371,7 +2395,7 @@ embed, img, object, video {max-width: 100%;}
 // ]]>
   </script>
 </b:includable>
-            <b:includable id='threaded_comments' var='post'>
+    <b:includable id='threaded_comments' var='post'>
   <div class='comments' id='comments'>
     <a name='comments'/>
     <h4><data:post.commentLabelFull/>:</h4>
@@ -2409,14 +2433,133 @@ embed, img, object, video {max-width: 100%;}
     </div>
   </div>
 </b:includable>
-          </b:widget>
-        </b:section>
+  </b:widget>
+</b:section>
 </div><!-- /.rot-posts-grid -->
       </div><!-- /#main-wrapper -->
 
 <div id='museum-wrapper'>
 <b:section class='museum-section' id='museum1' showaddelement='no'>
-  <b:widget id='HTML9' locked='false' title='&#1056;&#1077;&#1082;&#1086;&#1084;&#1077;&#1085;&#1076;&#1091;&#1102; &#1084;&#1091;&#1079;&#1077;&#1081;' type='HTML'>
+  <b:widget id='HTML9' locked='false' title='Рекомендую музей' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.rot-mw *, .rot-mw *::before, .rot-mw *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.rot-mw { font-family: 'PT Sans', sans-serif; color: #c8c0a8; }
+
+.rot-mw .mw-card {
+  background: #0d0d08; border: 1px solid #2a2510; border-radius: 4px;
+  overflow: hidden; display: flex; flex-direction: row;
+}
+
+.rot-mw .mw-photo {
+  width: 200px; min-width: 200px; background: #080806; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  align-self: stretch;
+}
+.rot-mw .mw-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rot-mw .mw-photo .mw-no-photo {
+  font-family: 'Orbitron', sans-serif; font-size: 9px; color: #2a2510; letter-spacing: 2px;
+}
+
+.rot-mw .mw-body {
+  padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;
+  flex: 1; min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .rot-mw .mw-card { flex-direction: column; }
+  .rot-mw .mw-photo { width: 100%; min-width: 0; height: 160px; }
+}
+
+.rot-mw .mw-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #8a6f2e; }
+.rot-mw .mw-name { font-size: 17px; font-weight: 700; color: #e0d8c0; line-height: 1.3; text-decoration: none; display: block; }
+.rot-mw a.mw-name:hover { color: #f0e8d0; text-decoration: underline; }
+.rot-mw .mw-meta {
+  display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0;
+  font-size: 12px; color: #9a8c70;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rot-mw .mw-meta .mw-stars { color: #c8a020; letter-spacing: 1px; margin-right: 4px; }
+.rot-mw .mw-meta .mw-stars .dim { color: #2a2510; }
+.rot-mw .mw-meta .sep { color: #3a3020; }
+.rot-mw .mw-meta b { color: #c8c0a8; font-weight: normal; }
+.rot-mw .mw-meta a { color: #c9a84c; text-decoration: none; }
+.rot-mw .mw-meta a:hover { text-decoration: underline; }
+.rot-mw .mw-meta a.map { color: #70b0a8; }
+.rot-mw .mw-meta a.landing { color: #a0c080; }
+.rot-mw .mw-desc {
+  font-size: 13px; color: #a09880; line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+</style>
+
+<div class="rot-mw" id="rot-mw-root"></div>
+
+<script src="https://cdn.roadsoftimes.com/js/media-runtime.js?v=mp1"></script>
+<script>
+//<![CDATA[
+(function(){
+  var APP_CDN = 'https://cdn.roadsoftimes.com'; // code / html / json manifests
+  var MEDIA_CDN = 'https://media.roadsoftimes.com';
+  var MEDIA_CDN_FALLBACK = 'https://media-roadsoftimes.pages.dev';
+  fetch(APP_CDN + '/museums.json').then(function(r){ return r.json(); }).then(function(data){
+    var r = data.find(function(m){ return m.featured; });
+    if (!r) return;
+
+    function stars(n){
+      if (!n) return '';
+      var s = '';
+      for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? '' : 'dim') + '">★</span>';
+      return s;
+    }
+    function esc(s){
+      return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    var meta = [];
+    if (r.rating)        meta.push('<span class="mw-stars">' + stars(r.rating) + '</span>');
+    if (r.year_founded)  meta.push('🏛 <b>' + r.year_founded + '</b>');
+    if (r.ticket_price)  meta.push('🎟 <b>' + esc(r.ticket_price) + '</b>');
+    if (r.working_hours) meta.push('🕐 <b>' + esc(r.working_hours) + '</b>');
+    if (r.website)      meta.push('<a href="' + esc(r.website) + '" target="_blank" rel="noopener">🌐 Сайт</a>');
+    if (r.map_url)      meta.push('<a class="map" href="' + esc(r.map_url) + '" target="_blank" rel="noopener">📍 Карта</a>');
+    if (r.landing_url)  meta.push('<a class="landing" href="' + esc(r.landing_url) + '" target="_blank" rel="noopener">📖 Читать</a>');
+
+    var metaHtml = meta.length
+      ? '<div class="mw-meta">' + meta.join('<span class="sep"> · </span>') + '</div>'
+      : '';
+    var photoUrls = null;
+    try {
+      if (r.photo && window.RotMediaRuntime) photoUrls = window.RotMediaRuntime.exhibitUrls(r.id, 'museum_photo', r.photo, {
+        primaryOrigin: MEDIA_CDN,
+        fallbackOrigin: MEDIA_CDN_FALLBACK
+      });
+    } catch (error) {
+      console.warn('[museum widget photo] ' + error.message);
+    }
+
+    document.getElementById('rot-mw-root').innerHTML =
+      '<div class="mw-card">' +
+        '<div class="mw-photo"><img src="' + esc(photoUrls ? photoUrls.primary : '') + '" data-museum-photo-fallback="' + esc(photoUrls ? photoUrls.fallback : '') + '" alt=""' + (photoUrls ? '' : ' style="display:none"') + '></div>' +
+        '<div class="mw-body">' +
+          '<div class="mw-label">★ Рекомендую</div>' +
+          (r.landing_url ? '<a class="mw-name" href="' + esc(r.landing_url) + '" target="_blank" rel="noopener">' + esc(r.name||'') + '</a>' : '<div class="mw-name">' + esc(r.name||'') + '</div>') +
+          metaHtml +
+          (r.description ? '<div class="mw-desc">' + esc(r.description) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+    var photo = document.querySelector('#rot-mw-root .mw-photo img');
+    if (photo) photo.addEventListener('error', function(){
+      var fallback = photo.getAttribute('data-museum-photo-fallback');
+      photo.removeAttribute('data-museum-photo-fallback');
+      if (fallback) photo.src = fallback;
+      else photo.style.display = 'none';
+    });
+  });
+})();
+//]]]]><![CDATA[>
+</script>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <div class='widget-content'>
     <data:content/>
@@ -2430,7 +2573,30 @@ embed, img, object, video {max-width: 100%;}
 <!-- Toolbar и Newsfeed: Layout видит здесь, JS переставляет их на место -->
 <div id='floating-widgets'>
 <b:section class='header-toolbar' id='toolbar1' showaddelement='no'>
-  <b:widget id='HTML11' locked='false' title='Тулбар' type='HTML'>
+  <b:widget id='HTML11' locked='false' title='Тулбар' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ═══════════════════════════════════════════════════════════════
+  ВИДЖЕТ: Тулбар (HTML11)
+  Blogger → Макет → «Тулбар» → карандашик
+═══════════════════════════════════════════════════════════════ -->
+
+<div class="rot-toolbar">
+  <a href="https://vk.com/roadsoftimes" target="_blank" title="ВКонтакте">
+    <img src="https://lh4.googleusercontent.com/-jULhsbu-WKQ/VHROFsd45TI/AAAAAAAAEpk/UtkW9cSahig/s32-no/vk32x32.png" alt="VK"/>
+  </a>
+  <a href="https://t.me/roadsoftimes" target="_blank" title="Telegram">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjS2be4Ss3kIPbPaX3ECwhXdxtqeUHNPFO04T_QPgtL5Sgd_ZyM2d1pgceF_KYB6_Get0uhbvXTMQTPoxdgf6SYWTTaCfv7Xpyb37vbH-WNPEACkhbh2qECgJ1Acei0EjMHPug__2ESkEeCUspV5sLcetrPsYPy0H5BCIwR-3991QRdmERpacpDvFKj8Y8/s32/telegram.png" />
+  </a>
+  <a href="https://roadsoftimes.blogspot.com" target="_blank" title="Roads of Times">
+    <img src="https://lh5.googleusercontent.com/-pNOmYgySg8Q/VHrF7fgMvqI/AAAAAAAAErE/hlXNHCLPRj4/s32-no/blogger_32.png" alt="Nebulacast"/>
+  </a>
+  <!-- YouTube — temporarily removed
+  <a href="https://www.youtube.com/user/bizbur08" target="_blank" title="YouTube">
+    <img src="https://lh5.googleusercontent.com/-APenp9Loo7Y/VHrE0zXmg6I/AAAAAAAAEqk/vrdzHwhu91s/s32-no/youtube1_32.png" alt="YouTube"/>
+  </a>
+  -->
+</div>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
@@ -2443,7 +2609,49 @@ embed, img, object, video {max-width: 100%;}
   </b:widget>
 </b:section>
 <b:section class='hero-newsfeed' id='newsfeed1' showaddelement='no'>
-  <b:widget id='HTML12' locked='false' title='Newsfeed' type='HTML'>
+  <b:widget id='HTML12' locked='false' title='Newsfeed' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ═══════════════════════════════════════════════════════════════
+  ВИДЖЕТ: Newsfeed (HTML12)
+  Blogger → Макет → «Newsfeed» → карандашик
+
+  Показывает заголовки последних постов блога, медленно плывущие
+  снизу вверх. При наведении — пауза.
+
+  Фид: /feeds/posts/default?alt=json — берётся с текущего блога.
+  Кол-во постов: max-results=10 (можно изменить).
+═══════════════════════════════════════════════════════════════ -->
+
+<div class="rot-newsfeed">
+  <div class="rot-newsfeed-label">Последние публикации</div>
+  <div class="rot-newsfeed-scroll" id="rot-nf-scroll">
+    <!-- заполняется JS -->
+  </div>
+</div>
+
+<script>
+(function(){
+  fetch('/feeds/posts/default?alt=json&max-results=10')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var entries = data.feed.entry || [];
+      var html = '';
+      entries.forEach(function(e){
+        var title = e.title.$t;
+        var link = '';
+        (e.link || []).forEach(function(l){ if(l.rel === 'alternate') link = l.href; });
+        html += '<a href="' + link + '">' + title + '</a>';
+      });
+      var scroll = document.getElementById('rot-nf-scroll');
+      if(scroll && html){
+        // Дублируем для бесшовного цикла
+        scroll.innerHTML = html + html;
+      }
+    })
+    .catch(function(){});
+})();
+</script>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
@@ -2469,7 +2677,65 @@ embed, img, object, video {max-width: 100%;}
 <div style='clear:both;'/>
 
 <b:section class='sidebar' id='rsidebartop' showaddelement='yes'>
-  <b:widget id='HTML2' locked='false' title='Маршрут' type='HTML'>
+  <b:widget id='HTML2' locked='false' title='Маршрут' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<style>
+.rot-route-title {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #d8c08a;
+}
+
+.rot-status {
+  margin-top: 6px;
+  margin-bottom: 8px;
+  color: #7fd28f;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.rot-progress {
+  height: 8px;
+  background: #111;
+  border: 1px solid #5e543a;
+  margin: 8px 0 10px;
+  overflow: hidden;
+}
+
+.route-complete {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+      90deg,
+      #3d6f45,
+      #5ea76b
+  );
+  box-shadow:
+      0 0 8px rgba(94,167,107,.4),
+      inset 0 0 4px rgba(255,255,255,.15);
+}
+</style>
+
+<div class="rot-route-widget">
+  <div class="rot-map-preview">
+<a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjawpBa-oyvV5yxOphyTHCHG5AA3ElszDPL1rilAxaGK4Jc1Jb8RUpqV9tfUmaT5E4T41L1bLm_O3eD4IkMIyDWGPIru7VkxygGwzL71QufbGYPkHeP3vxrPA4QKj27LuIQ8VUQYFVjXEDG2HjcVnbWoOgInLaO9mwKXO8T6XXjytHbjGXztsxUNYxqZ5c/s2050/Screenshot%202026-10-18%20at%2009.31.46.png">  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjawpBa-oyvV5yxOphyTHCHG5AA3ElszDPL1rilAxaGK4Jc1Jb8RUpqV9tfUmaT5E4T41L1bLm_O3eD4IkMIyDWGPIru7VkxygGwzL71QufbGYPkHeP3vxrPA4QKj27LuIQ8VUQYFVjXEDG2HjcVnbWoOgInLaO9mwKXO8T6XXjytHbjGXztsxUNYxqZ5c/s2050/Screenshot%202026-10-18%20at%2009.31.46.png" alt="Карта экспедиции" /></a>
+  </div>
+<div class="rot-route-title">Германия, октябрь 2026</div>
+<div class="rot-status">✓ Экспедиция завершена</div>
+  <div class="rot-progress">
+    <div class="route-complete">
+</div>
+  </div>
+
+  <ul class="rot-route-points">
+    <li class="done">Kriebstein</li>
+    <li class="done">Meißen</li>
+  </ul>
+
+</div>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
@@ -2480,7 +2746,27 @@ embed, img, object, video {max-width: 100%;}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML8' locked='false' title='&#1062;&#1080;&#1090;&#1072;&#1090;&#1072;' type='HTML'>
+  <b:widget id='HTML8' locked='false' title='Цитата' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ═══════════════════════════════════════════════════════════════
+  ВИДЖЕТ: Цитата («От автора»)
+  Где вставлять: Blogger → Макет → сайдбар → HTML-виджет (карандашик)
+  CSS-классы определены в теме (build_template.py → NEW_CSS).
+  Просто меняй текст цитаты и имя автора.
+═══════════════════════════════════════════════════════════════ -->
+
+<div class="rot-sw">
+  <div class="rot-sw-body">
+    <div class="rot-quote-body">
+      <span class="rot-quote-mark">❝</span>
+      <p class="rot-quote-text">
+        История — это не прошлое. Это настоящее, которое продолжает происходить.
+      </p>
+      <span class="rot-quote-author">— Карл Ясперс</span>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
@@ -2491,7 +2777,93 @@ embed, img, object, video {max-width: 100%;}
   <b:include name='quickedit'/>
 </b:includable>
   </b:widget>
-  <b:widget id='HTML10' locked='false' title='' type='HTML'>
+  <b:widget id='HTML10' locked='false' title='' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ═══════════════════════════════════════════════════════════════
+  ВИДЖЕТ: Метки / Архив (HTML10)
+  Blogger → Макет → «МеткиАрхив» → карандашик
+═══════════════════════════════════════════════════════════════ -->
+
+<div class="rot-tabs-widget">
+  <div class="rot-tabs-nav">
+    <button class="rot-tab-active" id="rot-btn-labels" onclick="rotTab(this,'sidebartab2')">Метки</button>
+    <button id="rot-btn-archive" onclick="rotTab(this,'sidebartab3')">Архив</button>
+  </div>
+</div>
+
+<script>
+function rotTab(btn, showId) {
+  btn.parentNode.querySelectorAll('button').forEach(function(b) {
+    b.classList.remove('rot-tab-active');
+  });
+  btn.classList.add('rot-tab-active');
+  ['sidebartab2','sidebartab3'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = (id === showId) ? 'block' : 'none';
+  });
+  try { localStorage.setItem('rot-sidebar-tab', showId); } catch(e) {}
+}
+
+window.addEventListener('load', function() {
+  var saved;
+  try { saved = localStorage.getItem('rot-sidebar-tab'); } catch(e) {}
+  var active = saved || 'sidebartab2';
+
+  ['sidebartab2','sidebartab3'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = (id === active) ? 'block' : 'none';
+  });
+
+  if (active === 'sidebartab3') {
+    document.getElementById('rot-btn-labels').classList.remove('rot-tab-active');
+    document.getElementById('rot-btn-archive').classList.add('rot-tab-active');
+  }
+
+  // Исправляем месяцы (родительный → именительный) + добавляем счётчик
+  var months = {
+    'января':'январь',
+    'февраля':'февраль',
+    'марта':'март',
+    'апреля':'апрель',
+    'мая':'май',
+    'июня':'июнь',
+    'июля':'июль',
+    'августа':'август',
+    'сентября':'сентябрь',
+    'октября':'октябрь',
+    'ноября':'ноябрь',
+    'декабря':'декабрь'
+  };
+  document.querySelectorAll('#sidebartab3 ul.hierarchy li.archivedate').forEach(function(li) {
+    var link = li.querySelector('a.post-count-link');
+    var countEl = li.querySelector('span.post-count');
+    if (!link) return;
+    var text = link.textContent.trim().toLowerCase();
+    if (months[text]) {
+      var count = countEl ? countEl.textContent.replace(/[()]/g,'').trim() : '';
+      link.textContent = months[text] + (count ? ' (' + count + ')' : '');
+    }
+  });
+
+  // Toggle архива
+  document.querySelectorAll('#sidebartab3 a.toggle').forEach(function(btn) {
+    // Устанавливаем исходный символ (Blogger может рендерить &#9660; как текст)
+    var zippy = btn.querySelector('span');
+    if (zippy) zippy.innerHTML = '&#9660;';
+
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var li = btn.parentNode;
+      var ul = li.querySelector('ul');
+      if (!ul) return;
+      var collapsed = ul.classList.toggle('rot-collapsed');
+      var z = btn.querySelector('span');
+      if (z) z.innerHTML = collapsed ? '&#9658;' : '&#9660;';
+    });
+  });
+});
+</script>]]></b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
     <h2 class='title'><data:title/></h2>
@@ -2510,7 +2882,7 @@ embed, img, object, video {max-width: 100%;}
 
 <script type='text/javascript'>
             jQuery(document).ready(function($){
-                /* GameTown tab init disabled — managed by rot-tabs widget */
+                /* GameTown tab init disabled &#8212; managed by rot-tabs widget */
        
             	$(&quot;ul.tabs-widget-widget-themater_tabs-1432447472-id li a&quot;).click(function() {
             		$(&quot;ul.tabs-widget-widget-themater_tabs-1432447472-id li a&quot;).removeClass(&quot;tabs-widget-current a&quot;); 
@@ -2531,7 +2903,13 @@ embed, img, object, video {max-width: 100%;}
 
 <div class='tabs-widget-content tabs-widget-content-widget-themater_tabs-1432447472-id' id='widget-themater_tabs-1432447472-id1'>
 <b:section class='sidebar' id='sidebartab1' preferred='yes'>
-  <b:widget id='PopularPosts1' locked='false' title='Popular Posts' type='PopularPosts'>
+  <b:widget id='PopularPosts1' locked='false' title='Popular Posts' type='PopularPosts' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>10</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+      <b:widget-setting name='showSnippets'>true</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <div class='widget-content popular-posts'>
     <ul>
@@ -2581,11 +2959,125 @@ embed, img, object, video {max-width: 100%;}
   </div>
 </b:includable>
   </b:widget>
+  <b:widget id='HTML13' locked='false' title='Меню' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ═══════════════════════════════════════════════════════════════
+  ВИДЖЕТ: Выпадающее меню (HTML13)
+  Blogger → Макет → «Меню» → карандашик
+  Редактируй пункты меню прямо здесь — никакого кода не нужно.
+
+  СТРУКТУРА:
+    • Каждый пункт верхнего уровня — <li class="topmenu"> ... </li>
+      (первый = class="topfirst", последний = class="toplast")
+    • Вложенное меню — <ul> внутри <li>
+    • Разделитель — <li><span class="divider"></span></li>
+    • Иконка — <img src="URL"> внутри <a>
+
+  ПРИМЕР ПУНКТА:
+    <li class="topmenu"><a href="#"><span>Категория ›</span></a>
+      <ul>
+        <li><a href="/search/label/Метка">Название</a></li>
+        <li><span class="divider"></span></li>
+        <li><a href="/search/label/Другая">Другой пункт</a></li>
+      </ul>
+    </li>
+═══════════════════════════════════════════════════════════════ -->
+
+<div id="cssmenu">
+<ul id="css3menu1">
+
+<li class="topfirst topmenu"><a href="#"><span>Страны ›</span></a>
+  <ul>
+    <li><a href="/search/label/%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F">🇩🇪 Германия</a></li>
+    <li><a href="/search/label/%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0">🇵🇱 Польша</a></li>
+  </ul>
+</li>
+
+<li class="topmenu"><a href="#"><span>Времена ›</span></a>
+  <ul>
+    <li><a href="/search/label/%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F+%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0">❄️ Холодная война</a></li>
+    <li><a href="/search/label/%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%D1%8C%D0%B5">🏰 Средневековье</a></li>
+  </ul>
+</li>
+
+<li class="toplast topmenu"><a href="#"><span>Категории ›</span></a>
+  <ul>
+    <li><a href="/search/label/%D0%A2%D0%B0%D0%BD%D0%BA%D0%B8">🛡️ Танки</a></li>
+    <li><a href="/search/label/%D0%90%D0%B2%D0%B8%D0%B0%D1%86%D0%B8%D1%8F">✈️ Авиация</a></li>
+    <li><a href="/search/label/%D0%A4%D0%BB%D0%BE%D1%82">⚓ Флот</a></li>
+  </ul>
+</li>
+
+</ul>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='HTML4' locked='false' title='Подписаться' type='HTML' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+          <div class='rot-widget'>
+            <div class='rot-widget-header'>Подписаться</div>
+            <div class='rot-widget-body'>
+              <p class='rot-subscribe-text'>Новые маршруты, экспедиции и артефакты  прямо на почту.</p>
+              <div class='rot-socials'>
+                <a class='rot-social-btn' href='#'>VK</a>
+                <a class='rot-social-btn' href='#'>TG</a>
+                <a class='rot-social-btn' href='#'>YT</a>
+                <a class='rot-social-btn' href='#'>RSS</a>
+              </div>
+            </div>
+          </div>
+        </b:includable>
+  </b:widget>
+  <b:widget id='HTML6' locked='false' title='Цитата' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- ВИДЖЕТ 2: ЦИТАТА -->
+<div class="rot-sw">
+  <h2 class="rot-sw-head"><span class="rot-sw-head-icon">❝</span>От автора</h2>
+  <div class="rot-sw-body">
+    <div class="rot-quote-body">
+      <span class="rot-quote-mark">❝</span>
+      <p class="rot-quote-text">История — это не прошлое. Это настоящее, которое продолжает происходить.</p>
+      <span class="rot-quote-author">— Карл Ясперс</span>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
 </b:section>                                       
 
 <b:section class='sidebar' id='sidebartab2' preferred='yes'>
-  <b:widget id='Label3' locked='false' title='' type='Label'>
-    <b:includable id='main'>
+                                         <b:widget id='Label3' locked='false' title='Метки' type='Label' version='1'>
+                                           <b:widget-settings>
+                                             <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+                                             <b:widget-setting name='display'>CLOUD</b:widget-setting>
+                                             <b:widget-setting name='selectedLabelsList'/>
+                                             <b:widget-setting name='showType'>ALL</b:widget-setting>
+                                             <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+                                           </b:widget-settings>
+                                           <b:includable id='main'>
   <b:if cond='data:title'>
     <h2><data:title/></h2>
   </b:if>
@@ -2622,12 +3114,23 @@ embed, img, object, video {max-width: 100%;}
     <b:include name='quickedit'/>
   </div>
 </b:includable>
-  </b:widget>
-</b:section>                                         
+                                         </b:widget>
+                                       </b:section>                                         
 
 <b:section class='sidebar' id='sidebartab3' preferred='yes'>
-  <b:widget id='BlogArchive2' locked='false' title='' type='BlogArchive'>
-    <b:includable id='main'>
+                                           <b:widget id='BlogArchive2' locked='false' title='Архив блога' type='BlogArchive' version='1'>
+                                             <b:widget-settings>
+                                               <b:widget-setting name='showStyle'>HIERARCHY</b:widget-setting>
+                                               <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+                                               <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+                                               <b:widget-setting name='monthPattern'>MMMM</b:widget-setting>
+                                               <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+                                               <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+                                               <b:widget-setting name='chronological'>false</b:widget-setting>
+                                               <b:widget-setting name='showPosts'>true</b:widget-setting>
+                                               <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+                                             </b:widget-settings>
+                                             <b:includable id='main'>
   <b:if cond='data:title'>
     <h2><data:title/></h2>
   </b:if>
@@ -2648,7 +3151,7 @@ embed, img, object, video {max-width: 100%;}
   <b:include name='quickedit'/>
   </div>
 </b:includable>
-    <b:includable id='flat' var='data'>
+                                             <b:includable id='flat' var='data'>
   <ul class='flat'>
     <b:loop values='data:data' var='i'>
       <li class='archivedate'>
@@ -2657,7 +3160,7 @@ embed, img, object, video {max-width: 100%;}
     </b:loop>
   </ul>
 </b:includable>
-    <b:includable id='interval' var='intervalData'>
+                                             <b:includable id='interval' var='intervalData'>
   <b:loop values='data:intervalData' var='i'>
       <ul class='hierarchy'>
         <li expr:class='&quot;archivedate &quot; + data:i.expclass'>
@@ -2674,7 +3177,7 @@ embed, img, object, video {max-width: 100%;}
       </ul>
   </b:loop>
 </b:includable>
-    <b:includable id='menu' var='data'>
+                                             <b:includable id='menu' var='data'>
   <select expr:id='data:widget.instanceId + &quot;_ArchiveMenu&quot;'>
     <option value=''><data:title/></option>
     <b:loop values='data:data' var='i'>
@@ -2682,14 +3185,14 @@ embed, img, object, video {max-width: 100%;}
     </b:loop>
   </select>
 </b:includable>
-    <b:includable id='posts' var='posts'>
+                                             <b:includable id='posts' var='posts'>
   <ul class='posts'>
     <b:loop values='data:posts' var='i'>
       <li><a expr:href='data:i.url'><data:i.title/></a></li>
     </b:loop>
   </ul>
 </b:includable>
-    <b:includable id='toggle' var='interval'>
+                                             <b:includable id='toggle' var='interval'>
   <b:if cond='data:interval.toggleId'>
   <b:if cond='data:interval.expclass == &quot;expanded&quot;'>
     <a class='toggle' href='javascript:void(0)'>
@@ -2708,8 +3211,8 @@ embed, img, object, video {max-width: 100%;}
   </b:if>
  </b:if>
 </b:includable>
-  </b:widget>
-</b:section>                                        
+                                           </b:widget>
+                                         </b:section>                                        
 </div>
 
 </div>
@@ -2718,9 +3221,7 @@ embed, img, object, video {max-width: 100%;}
 <div style='height:5px;clear:both;'/>
 
 
-        <b:section class='sidebar' id='sidebarright' preferred='yes'>
-
-        </b:section>
+        <b:section class='sidebar' id='sidebarright' preferred='yes'/>
 
 <p/></div>
 
@@ -2730,39 +3231,39 @@ embed, img, object, video {max-width: 100%;}
     </div> <!-- end content-wrapper -->
 
 
-<!-- ═══ CHOOSE PATH (вне grid, полная ширина) ═══════════════════ -->
+<!-- &#9552;&#9552;&#9552; CHOOSE PATH (вне grid, полная ширина) &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 <div class='rot-below-grid'>
 
 <div class='rot-choose-path'>
   <div class='rot-section-header'>
-    <h2 class='rot-section-title'>&#1042;&#1099;&#1073;&#1077;&#1088;&#1080;&#1090;&#1077; &#1089;&#1074;&#1086;&#1081; &#1087;&#1091;&#1090;&#1100;</h2>
+    <h2 class='rot-section-title'>Выберите свой путь</h2>
   </div>
   <div class='rot-path-grid'>
     <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/roads.html'>
-      <span class='rot-path-icon'>&#129517;</span>
-      <div class='rot-path-title'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080;</div>
-      <p class='rot-path-desc'>&#1052;&#1072;&#1088;&#1096;&#1088;&#1091;&#1090;&#1099; &#1080; &#1087;&#1086;&#1077;&#1079;&#1076;&#1082;&#1080;</p>
+      <span class='rot-path-icon'>🧭</span>
+      <div class='rot-path-title'>Дороги</div>
+      <p class='rot-path-desc'>Маршруты и поездки</p>
     </a>
     <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/times.html'>
-      <span class='rot-path-icon'>&#128220;</span>
-      <div class='rot-path-title'>&#1042;&#1088;&#1077;&#1084;&#1077;&#1085;&#1072;</div>
-      <p class='rot-path-desc'>&#1048;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103; &#1080; &#1089;&#1086;&#1073;&#1099;&#1090;&#1080;&#1103;</p>
+      <span class='rot-path-icon'>📜</span>
+      <div class='rot-path-title'>Времена</div>
+      <p class='rot-path-desc'>История и события</p>
     </a>
     <a class='rot-path-card' expr:href='data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;'>
-      <span class='rot-path-icon'>&#127963;&#65039;</span>
-      <div class='rot-path-title'>&#1052;&#1091;&#1079;&#1077;&#1080;</div>
-      <p class='rot-path-desc'>&#1050;&#1086;&#1083;&#1083;&#1077;&#1082;&#1094;&#1080;&#1080; &#1080; &#1074;&#1099;&#1089;&#1090;&#1072;&#1074;&#1082;&#1080;</p>
+      <span class='rot-path-icon'>🏛&#65039;</span>
+      <div class='rot-path-title'>Музеи</div>
+      <p class='rot-path-desc'>Коллекции и выставки</p>
     </a>
     <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/catalog.html'>
       <span class='rot-path-icon'>&#9881;&#65039;</span>
-      <div class='rot-path-title'>&#1050;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;</div>
-      <p class='rot-path-desc'>&#1058;&#1077;&#1093;&#1085;&#1080;&#1082;&#1072; &#1080; &#1072;&#1088;&#1090;&#1077;&#1092;&#1072;&#1082;&#1090;&#1099;</p>
+      <div class='rot-path-title'>Каталог</div>
+      <p class='rot-path-desc'>Техника и артефакты</p>
     </a>
   </div>
 </div>
 
 </div><!-- /.rot-below-grid -->
-<!-- ═══ END EXTRA BLOCKS ══════════════════════════════════════════ -->
+<!-- &#9552;&#9552;&#9552; END EXTRA BLOCKS &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 <div style='clear:both;'/>
 <div id='footer-widgets-container'>
 <div class='clearfix' id='footer-widgets'>
@@ -2771,7 +3272,14 @@ embed, img, object, video {max-width: 100%;}
 <ul class='widget-container'>
 <li>
 <b:section class='footersec' id='footersec1' showaddelement='yes'>
-  <b:widget id='Label1' locked='false' title='Labels' type='Label'>
+  <b:widget id='Label1' locked='false' title='Labels' type='Label' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title'>
     <h2><data:title/></h2>
@@ -2820,6 +3328,9 @@ embed, img, object, video {max-width: 100%;}
 <li>
 <b:section class='footersec' id='footersec2' showaddelement='yes'>
   <b:widget id='Text1' locked='false' title='Text Widget' type='Text'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
     <b:includable id='main'>
   <!-- only display title if it's non-empty -->
   <b:if cond='data:title != &quot;&quot;'>
@@ -2841,7 +3352,11 @@ embed, img, object, video {max-width: 100%;}
 <ul class='widget-container'>
 <li>
 <b:section class='footersec' id='footersec3' showaddelement='yes'>
-  <b:widget id='PageList1' locked='false' title='Pages' type='PageList'>
+  <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://roadsoftimes.blogspot.com/","position":0,"title":"Home"}}]]></b:widget-setting>
+      <b:widget-setting name='homeTitle'>Home</b:widget-setting>
+    </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title'><h2><data:title/></h2></b:if>
   <div class='widget-content'>
@@ -2883,31 +3398,31 @@ embed, img, object, video {max-width: 100%;}
 <div id='footer-container'>
 <div class='rot-footer-top'>
   <div>
-    <span class='rot-footer-logo-title'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080; &#1042;&#1088;&#1077;&#1084;&#1105;&#1085;</span>
-    <span class='rot-footer-logo-sub'>&#1055;&#1091;&#1090;&#1077;&#1096;&#1077;&#1089;&#1090;&#1074;&#1080;&#1103; &#183; &#1052;&#1091;&#1079;&#1077;&#1080; &#183; &#1048;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103;</span>
-    <p class='rot-footer-desc'>&#1040;&#1074;&#1090;&#1086;&#1088;&#1089;&#1082;&#1080;&#1081; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090; &#1086; &#1074;&#1086;&#1077;&#1085;&#1085;&#1086;&#1081; &#1080;&#1089;&#1090;&#1086;&#1088;&#1080;&#1080;, &#1084;&#1091;&#1079;&#1077;&#1103;&#1093; &#1080; &#1087;&#1091;&#1090;&#1077;&#1096;&#1077;&#1089;&#1090;&#1074;&#1080;&#1103;&#1093; &#1087;&#1086; &#1045;&#1074;&#1088;&#1086;&#1087;&#1077;.</p>
+    <span class='rot-footer-logo-title'>Дороги Времён</span>
+    <span class='rot-footer-logo-sub'>Путешествия &#183; Музеи &#183; История</span>
+    <p class='rot-footer-desc'>Авторский проект о военной истории, музеях и путешествиях по Европе.</p>
   </div>
   <div>
-    <p class='rot-footer-col-title'>&#1053;&#1072;&#1074;&#1080;&#1075;&#1072;&#1094;&#1080;&#1103;</p>
+    <p class='rot-footer-col-title'>Навигация</p>
     <ul class='rot-footer-links'>
-      <li><a expr:href='data:blog.homepageUrl'>&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103;</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/roads.html'>&#1044;&#1086;&#1088;&#1086;&#1075;&#1080;</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/times.html'>&#1042;&#1088;&#1077;&#1084;&#1077;&#1085;&#1072;</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/places.html'>&#1052;&#1077;&#1089;&#1090;&#1072;</a></li>
-      <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;'>&#1052;&#1091;&#1079;&#1077;&#1080;</a></li>
-      <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B0%D1%82%D1%8B&quot;'>&#1069;&#1082;&#1089;&#1087;&#1086;&#1085;&#1072;&#1090;&#1099;</a></li>
+      <li><a expr:href='data:blog.homepageUrl'>Главная</a></li>
+      <li><a href='https://roadsoftimes.blogspot.com/p/roads.html'>Дороги</a></li>
+      <li><a href='https://roadsoftimes.blogspot.com/p/times.html'>Времена</a></li>
+      <li><a href='https://roadsoftimes.blogspot.com/p/places.html'>Места</a></li>
+      <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;'>Музеи</a></li>
+      <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B0%D1%82%D1%8B&quot;'>Экспонаты</a></li>
     </ul>
   </div>
   <div>
-    <p class='rot-footer-col-title'>&#1048;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1080;&#1103;</p>
+    <p class='rot-footer-col-title'>Информация</p>
     <ul class='rot-footer-links'>
-      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page.html'>&#1054; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1077;</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page_11.html'>&#1050;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1099;</a></li>
+      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page.html'>О проекте</a></li>
+      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page_11.html'>Контакты</a></li>
       <li><a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>RSS</a></li>
     </ul>
   </div>
   <div>
-    <p class='rot-footer-col-title'>&#1057;&#1083;&#1077;&#1076;&#1080;&#1090;&#1077; &#1079;&#1072; &#1085;&#1072;&#1084;&#1080;</p>
+    <p class='rot-footer-col-title'>Следите за нами</p>
     <ul class='rot-footer-links'>
       <li><a href='https://vk.com/roadsoftimes' target='_blank'>VK</a></li>
       <li><a href='https://t.me/roadsoftimes' target='_blank'>Telegram</a></li>
@@ -2917,8 +3432,8 @@ embed, img, object, video {max-width: 100%;}
 </div>
 <div class='rot-footer-bottom-bar'>
   <div class='rot-footer-bottom'>
-    <span>&#169; 2026 &#1044;&#1086;&#1088;&#1086;&#1075;&#1080; &#1042;&#1088;&#1077;&#1084;&#1105;&#1085;</span>
-    <div><a href='https://vk.com/roadsoftimes' target='_blank' style='color:#998f7e;margin-right:10px'>VK</a><a href='https://t.me/roadsoftimes' target='_blank' style='color:#998f7e;margin-right:10px'>TG</a><a href='#' style='color:#998f7e'>YT</a></div>
+    <span>&#169; 2026 Дороги Времён</span>
+    <div><a href='https://vk.com/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>VK</a><a href='https://t.me/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>TG</a><a href='#' style='color:#998f7e'>YT</a></div>
   </div>
 </div>
 <div id='footer'><div id='copyrights'>&#160;</div></div><!-- #footer -->
@@ -2993,24 +3508,24 @@ embed, img, object, video {max-width: 100%;}
 
 <script>
 function rotSetView(v){
-  var grid = document.querySelector('.rot-posts-grid');
-  var btnCards = document.getElementById('btn-cards');
-  var btnFeed  = document.getElementById('btn-feed');
+  var grid = document.querySelector(&#39;.rot-posts-grid&#39;);
+  var btnCards = document.getElementById(&#39;btn-cards&#39;);
+  var btnFeed  = document.getElementById(&#39;btn-feed&#39;);
   if(!grid) return;
-  if(v === 'feed'){
-    grid.classList.add('view-feed');
-    if(btnCards) btnCards.classList.remove('active');
-    if(btnFeed)  btnFeed.classList.add('active');
+  if(v === &#39;feed&#39;){
+    grid.classList.add(&#39;view-feed&#39;);
+    if(btnCards) btnCards.classList.remove(&#39;active&#39;);
+    if(btnFeed)  btnFeed.classList.add(&#39;active&#39;);
   } else {
-    grid.classList.remove('view-feed');
-    if(btnCards) btnCards.classList.add('active');
-    if(btnFeed)  btnFeed.classList.remove('active');
+    grid.classList.remove(&#39;view-feed&#39;);
+    if(btnCards) btnCards.classList.add(&#39;active&#39;);
+    if(btnFeed)  btnFeed.classList.remove(&#39;active&#39;);
   }
-  try{ localStorage.setItem('rot-view', v); } catch(e){}
+  try{ localStorage.setItem(&#39;rot-view&#39;, v); } catch(e){}
 }
 (function(){
   var saved;
-  try{ saved = localStorage.getItem('rot-view'); } catch(e){}
+  try{ saved = localStorage.getItem(&#39;rot-view&#39;); } catch(e){}
   if(saved) rotSetView(saved);
 })();
 </script>
@@ -3021,12 +3536,12 @@ function rotSetView(v){
   if(!m) return;
   var label = decodeURIComponent(m[1]);
   if(!label) return;
-  var grid = document.querySelector('.rot-posts-grid .blog-posts.hfeed');
+  var grid = document.querySelector(&#39;.rot-posts-grid .blog-posts.hfeed&#39;);
   if(!grid) return;
-  var banner = document.createElement('div');
-  banner.className = 'rot-label-banner';
-  banner.innerHTML = '\u0420\u0430\u0437\u0434\u0435\u043b: <span>' + label + '</span>';
-  banner.style.display = 'block';
+  var banner = document.createElement(&#39;div&#39;);
+  banner.className = &#39;rot-label-banner&#39;;
+  banner.innerHTML = &#39;\u0420\u0430\u0437\u0434\u0435\u043b: <span>&#39; + label + &#39;</span>&#39;;
+  banner.style.display = &#39;block&#39;;
   grid.insertBefore(banner, grid.firstChild);
 })();
 </script>
@@ -3035,25 +3550,25 @@ function rotSetView(v){
 (function(){
   var path = location.pathname + location.search;
   var map = [
-    ['rot-nav-dorogi',   'roads'],
-    ['rot-nav-vremena',  'times'],
-    ['rot-nav-mesta',    'places'],
-    ['rot-nav-muzei',    'museums'],
-    ['rot-nav-catalog',  'catalog']
+    [&#39;rot-nav-dorogi&#39;,   &#39;roads&#39;],
+    [&#39;rot-nav-vremena&#39;,  &#39;times&#39;],
+    [&#39;rot-nav-mesta&#39;,    &#39;places&#39;],
+    [&#39;rot-nav-muzei&#39;,    &#39;museums&#39;],
+    [&#39;rot-nav-catalog&#39;,  &#39;catalog&#39;]
   ];
   var matched = false;
   map.forEach(function(pair){
     var label = encodeURIComponent(pair[1]);
     if(path.indexOf(label) !== -1 || path.indexOf(pair[1]) !== -1){
       var el = document.getElementById(pair[0]);
-      if(el){ el.classList.add('rot-nav-active'); matched = true; }
+      if(el){ el.classList.add(&#39;rot-nav-active&#39;); matched = true; }
     }
   });
-  // Главная — только если это реально главная или архив, не статические страницы /p/
+  // Главная &#8212; только если это реально главная или архив, не статические страницы /p/
   if(!matched){
-    if(path.indexOf('/p/') === -1){
-      var home = document.getElementById('rot-nav-home');
-      if(home) home.classList.add('rot-nav-active');
+    if(path.indexOf(&#39;/p/&#39;) === -1){
+      var home = document.getElementById(&#39;rot-nav-home&#39;);
+      if(home) home.classList.add(&#39;rot-nav-active&#39;);
     }
   }
 })();
@@ -3062,23 +3577,23 @@ function rotSetView(v){
 <script>
 (function(){
   function initMenuToggle(){
-    var btn  = document.getElementById('rot-menu-toggle');
-    var menu = document.getElementById('rot-dropmenu');
+    var btn  = document.getElementById(&#39;rot-menu-toggle&#39;);
+    var menu = document.getElementById(&#39;rot-dropmenu&#39;);
     if(!btn || !menu){ return; }
-    btn.addEventListener('click', function(e){
+    btn.addEventListener(&#39;click&#39;, function(e){
       e.stopPropagation();
-      var open = menu.classList.toggle('rot-menu-open');
-      btn.classList.toggle('rot-menu-open', open);
+      var open = menu.classList.toggle(&#39;rot-menu-open&#39;);
+      btn.classList.toggle(&#39;rot-menu-open&#39;, open);
     });
-    document.addEventListener('click', function(e){
+    document.addEventListener(&#39;click&#39;, function(e){
       if(!menu.contains(e.target)){
-        menu.classList.remove('rot-menu-open');
-        btn.classList.remove('rot-menu-open');
+        menu.classList.remove(&#39;rot-menu-open&#39;);
+        btn.classList.remove(&#39;rot-menu-open&#39;);
       }
     });
   }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', initMenuToggle);
+  if(document.readyState === &#39;loading&#39;){
+    document.addEventListener(&#39;DOMContentLoaded&#39;, initMenuToggle);
   } else {
     initMenuToggle();
   }
@@ -3089,53 +3604,53 @@ function rotSetView(v){
 (function(){
   // Переставляем toolbar в хедер, newsfeed в hero, dropmenu под хедер
   function placeWidgets(){
-    var toolbar = document.getElementById('toolbar1');
-    var target  = document.getElementById('rot-toolbar-target');
+    var toolbar = document.getElementById(&#39;toolbar1&#39;);
+    var target  = document.getElementById(&#39;rot-toolbar-target&#39;);
     if(toolbar){ if(target) target.appendChild(toolbar); }
 
-    var newsfeed = document.getElementById('newsfeed1');
-    var hero     = document.querySelector('.rot-hero');
+    var newsfeed = document.getElementById(&#39;newsfeed1&#39;);
+    var hero     = document.querySelector(&#39;.rot-hero&#39;);
     if(newsfeed){ if(hero){
       hero.insertBefore(newsfeed, hero.firstChild);
     }}
 
   }
   function alignNewsfeed(){
-    var hero     = document.querySelector('.rot-hero');
-    var newsfeed = document.getElementById('newsfeed1');
+    var hero     = document.querySelector(&#39;.rot-hero&#39;);
+    var newsfeed = document.getElementById(&#39;newsfeed1&#39;);
     if(!hero){ return; } if(!newsfeed){ return; }
-    var btn = hero.querySelector('.rot-hero-buttons a');
+    var btn = hero.querySelector(&#39;.rot-hero-buttons a&#39;);
     if(!btn){ return; }
     var heroRect = hero.getBoundingClientRect();
     var btnRect  = btn.getBoundingClientRect();
-    var scrollEl = newsfeed.querySelector('.rot-newsfeed-scroll');
-    if(scrollEl){ scrollEl.style.marginLeft = (btnRect.left - heroRect.left - 10) + 'px'; }
+    var scrollEl = newsfeed.querySelector(&#39;.rot-newsfeed-scroll&#39;);
+    if(scrollEl){ scrollEl.style.marginLeft = (btnRect.left - heroRect.left - 10) + &#39;px&#39;; }
   }
   function initWidgets(){
     placeWidgets();
     requestAnimationFrame(function(){ requestAnimationFrame(alignNewsfeed); });
   }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', initWidgets);
+  if(document.readyState === &#39;loading&#39;){
+    document.addEventListener(&#39;DOMContentLoaded&#39;, initWidgets);
   } else {
     initWidgets();
   }
-  window.addEventListener('resize', alignNewsfeed);
+  window.addEventListener(&#39;resize&#39;, alignNewsfeed);
 })();
 </script>
 
 <script>
 (function(){
-  var btn = document.getElementById('rot-btn-read');
+  var btn = document.getElementById(&#39;rot-btn-read&#39;);
   if(!btn){ return; }
-  fetch('/feeds/posts/default?alt=json&amp;max-results=1')
+  fetch(&#39;/feeds/posts/default?alt=json&amp;max-results=1&#39;)
     .then(function(r){ return r.json(); })
     .then(function(data){
       var entries = data.feed.entry;
       if(!entries || !entries.length){ return; }
       var links = entries[0].link || [];
       links.forEach(function(l){
-        if(l.rel === 'alternate'){ btn.href = l.href; }
+        if(l.rel === &#39;alternate&#39;){ btn.href = l.href; }
       });
     })
     .catch(function(){});
