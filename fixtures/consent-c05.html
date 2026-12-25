@@ -7,19 +7,21 @@
     <style>
       body { margin: 0; background: #111; color: #d7bf7b; font-family: sans-serif; }
       .rot-posts-grid.view-feed .card { display: block; }
-      .rot-media-placeholder { border: 1px solid #8a6f2e; padding: 12px; }
       #rot-privacy-notice[hidden] { display: none !important; }
       #rot-privacy-notice {
         position: fixed;
         inset: 8% 1rem auto;
+        z-index: 60;
         background: #1a1a0e;
         color: #d7bf7b;
         border: 1px solid #8a6f2e;
         padding: 1rem;
         max-width: 42rem;
+        max-height: 80vh;
+        overflow: auto;
       }
     </style>
-    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=c05" />
+    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=c05-notice" />
   </head>
   <body>
     <div class="rot-view-switcher">
@@ -48,26 +50,55 @@
         "preferences": true,
         "rememberObserverLocation": false,
         "analytics": false,
-        "media": true,
+        "media": false,
         "ads": false
       },
       "providers": {
         "preferences": [],
         "rememberObserverLocation": [],
         "analytics": [],
-        "media": ["youtube"],
+        "media": [],
         "ads": []
       }
     }
     </script>
     <div id="rot-privacy-notice" hidden="hidden">
-      <p>Черновик для проверки. Не утверждён для публикации.</p>
+      <h1>Уведомление о конфиденциальности</h1>
+      <p>Последнее обновление: 25 декабря 2026 г.</p>
+      <h2>О сайте</h2>
+      <p>«Дороги Времён» — проект IncusLuminis, посвящённый путешествиям, музеям и истории.</p>
+      <p>По вопросам конфиденциальности обращайтесь: <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.</p>
+      <h2>Как работает сайт</h2>
+      <p>Страницы сайта публикуются на платформе Blogger (Google). Витрина музеев и связанные материалы загружаются с cdn.roadsoftimes.com и media.roadsoftimes.com. Для оформления используются Google Fonts, а для комментариев — функции Blogger.</p>
+      <p>При использовании этих сервисов их поставщикам могут передаваться технические данные, включая IP-адрес, сведения о браузере и запрашиваемой странице. Если вы оставляете комментарий, его содержание и отображаемое имя могут быть доступны другим посетителям.</p>
+      <p>Подробнее: <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a> и <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Cloudflare</a>.</p>
+      <h2>Настройки интерфейса</h2>
+      <p>Сайт предлагает запоминать выбранный вид публикаций («Карточки» или «Лента») и вкладку боковой панели («Метки» или «Архив»).</p>
+      <p>Для этого используются две записи в локальном хранилище браузера:</p>
+      <ul>
+        <li><code>il-consent-v1</code> — ваше решение, включая отказ. Срок действия решения — до 180 дней.</li>
+        <li><code>rot-ui-settings</code> — выбранные настройки интерфейса, сохраняемые только с вашего разрешения на срок действия решения.</li>
+      </ul>
+      <p>Эти записи не содержат идентификатора посетителя. При отказе сайт остаётся доступным, а выбранные настройки действуют до конца текущего визита.</p>
+      <p>Отозвать разрешение можно в разделе «Настройки конфиденциальности»; сохранённые настройки удаляются, текущий вид страницы сохраняется до окончания визита. Если локальное хранилище недоступно, решение и настройки могут не сохраниться.</p>
+      <h2>Видео YouTube</h2>
+      <p>Некоторые публикации содержат встроенные плееры YouTube, которые загружаются средствами Blogger.</p>
+      <p>Запросы к сервисам YouTube могут отправляться уже при открытии страницы, до взаимодействия с плеером или с диалогом настройки конфиденциальности. В частности, Google может получать IP-адрес и адрес посещённой страницы, а также использовать cookies и другие технологии согласно собственным правилам.</p>
+      <p>Диалог запоминания настроек сайта не управляет этими запросами.</p>
+      <p>Подробнее: <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.</p>
+      <h2>Статистика посещений</h2>
+      <p>Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта проверяется.</p>
+      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
+      <p>Подробнее: <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.</p>
+      <h2>Ваши права и связь с нами</h2>
+      <p>Вы можете изменить решение о запоминании настроек в любое время через «Настройки конфиденциальности» или удалить соответствующие данные сайта в браузере.</p>
+      <p>По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>. Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган по защите персональных данных.</p>
       <p><button type="button" data-notice-close="privacy">Закрыть</button></p>
     </div>
-    <script src="../consent/vendor/consent-core.js?v=c05"></script>
-    <script src="../consent/vendor/preferences-store.js?v=c05"></script>
-    <script src="../consent/vendor/consent-ui.js?v=c05"></script>
-    <script src="../consent/roads-consent.js?v=c05-item"></script>
+    <script src="../consent/vendor/consent-core.js?v=c05-notice"></script>
+    <script src="../consent/vendor/preferences-store.js?v=c05-notice"></script>
+    <script src="../consent/vendor/consent-ui.js?v=c05-notice"></script>
+    <script src="../consent/roads-consent.js?v=c05-notice"></script>
     <script>
       function rotApplyView(v) {
         var grid = document.querySelector('.rot-posts-grid');

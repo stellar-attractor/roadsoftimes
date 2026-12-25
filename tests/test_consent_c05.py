@@ -1,6 +1,5 @@
 """C05 Consent V1 checks against the canonical Roads Blogger XML."""
 import hashlib
-import re
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -13,7 +12,7 @@ VENDOR = {
     "preferences-store.js": "582467c6c5198af42d2d69541f55a5615998f918fcecaf0a1cf396b1debf7e4e",
     "consent-ui.js": "c1ddb3634d70abfb216fb8753959c6f8ad0f01b8504d64f1f344dc856d28bfae",
     "consent-ui.css": "7775f5e866ab8acd0fd502473f25c5747f3715b5eb288a9970da76d4ce80a621",
-    "roadsoftimes.json": "8f21eed6a490a1b57e8c545e12b7ae43cd6ff557406acc43bdda67c86b675658",
+    "roadsoftimes.json": "0ad5118bba8cb55d9c25d6a5125e148c7ef36c1fa90834f4b1b25901f07264a9",
 }
 BLOGGER_NS = "http://www.google.com/2005/gml/b"
 
@@ -42,6 +41,8 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertIn(css, self.xml)
         manifest = (REPO / "consent" / "vendor" / "roadsoftimes.json").read_text(encoding="utf-8")
         self.assertIn(manifest, self.xml)
+        adapter = (REPO / "consent" / "roads-consent.js").read_text(encoding="utf-8")
+        self.assertIn(adapter, self.xml)
 
     def test_legacy_google_integrations_removed(self):
         self.assertNotIn("plusone.js", self.xml)
@@ -76,19 +77,37 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertGreater(notice, 0)
         self.assertGreater(adapter, notice)
         self.assertGreater(footer, 0)
-        self.assertIn("isOwnedPlayer", self.xml)
-        self.assertIn("data-rot-owned-player", self.xml)
         self.assertIn("data-notice-close='privacy'", self.xml)
-        self.assertNotIn('if (!consent.isAllowed("media"))', self.xml)
+        self.assertNotIn("scanYoutube", self.xml)
+        self.assertNotIn("isOwnedPlayer", self.xml)
+        self.assertNotIn("Плеер не загружается", self.xml)
 
-    def test_privacy_draft_stays_unapproved(self):
+    def test_approved_notice_and_preference_only_scope(self):
         notice = (REPO / "docs" / "consent" / "privacy-notice-draft.html").read_text(encoding="utf-8")
-        self.assertIn("Черновик для проверки", notice)
-        self.assertIn("не утверждены владельцем", notice)
-        self.assertNotIn("incusluminis@gmail.com", notice)
+        self.assertIn("Последнее обновление: 25 декабря 2026 г.", notice)
+        self.assertIn("проект IncusLuminis", notice)
+        self.assertIn("incusluminis@gmail.com", notice)
+        self.assertIn("Диалог запоминания настроек сайта не управляет этими запросами.", notice)
+        collapsed = " ".join(notice.split())
+        self.assertIn(
+            "По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу",
+            collapsed,
+        )
+        self.assertIn(
+            "Вы также вправе обратиться в компетентный орган по защите персональных данных.",
+            collapsed,
+        )
+        self.assertNotIn("Черновик для проверки", notice)
+        self.assertNotIn("не утверждены владельцем", notice)
         self.assertNotIn("contact@mortain.band", notice)
-        self.assertIn("Черновик для проверки", self.xml)
+        self.assertIn("проект IncusLuminis", self.xml)
+        self.assertIn("incusluminis@gmail.com", self.xml)
+        self.assertIn("Диалог запоминания настроек сайта не управляет этими запросами.", self.xml)
+        self.assertNotIn("Черновик для проверки", self.xml)
         self.assertIn("Настройки конфиденциальности", self.xml)
+        self.assertIn('"media": false', self.xml)
+        self.assertNotIn('"media": ["youtube"]', self.xml)
+        self.assertNotIn("загрузка видео YouTube включаются только по вашему выбору", self.xml)
 
     def test_december_backup_is_unchanged(self):
         digest = sha256_bytes(BACKUP.read_bytes())

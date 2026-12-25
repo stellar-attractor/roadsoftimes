@@ -266,14 +266,3 @@ test('cross-tab withdrawal clears owned settings and keeps the live view', () =>
   assert.equal(storage.getItem('rot-ui-settings'), null);
   assert.equal(runtime.consent.getDecision().choices.preferences, false);
 });
-
-test('youtube helper extracts the allowed provider id', () => {
-  const runtimeContext = { window: {}, document: { getElementById() { return null; } } };
-  runtimeContext.window = runtimeContext;
-  vm.createContext(runtimeContext);
-  vm.runInContext(adapterSource, runtimeContext);
-  assert.equal(
-    runtimeContext.RoadsConsentFactory.youtubeIdFromUrl('https://www.youtube.com/embed/yAxBBdmWYAA?si=1'),
-    'yAxBBdmWYAA'
-  );
-});

@@ -301,51 +301,33 @@ function clickText(document, text, occurrence) {
   return node;
 }
 
-test('authorized player survives the observer and a later revoke', () => {
+test('native YouTube iframe stays in place after boot, accept, and reject', () => {
   const storage = createMemoryStorage();
   const page = bootPage(storage, { noticeBeforeBoot: true });
   const document = page.document;
-  assert.equal(document.querySelectorAll('iframe').length, 0);
-  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
-  clickText(document, 'Принять');
-  clickText(document, 'Загрузить это видео YouTube');
   assert.equal(document.querySelectorAll('iframe').length, 1);
-  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
-  assert.equal(document.querySelector('iframe').getAttribute('data-rot-owned-player'), 'true');
+  assert.equal(document.querySelector('iframe').getAttribute('src'), 'https://www.youtube.com/embed/yAxBBdmWYAA');
+  assert.equal(document.querySelectorAll('.rot-media-host').length, 0);
+  assert.equal(document.querySelectorAll('[data-load-media]').length, 0);
+  clickText(document, 'Принять');
+  assert.equal(document.querySelectorAll('iframe').length, 1);
   clickText(document, 'Настройки конфиденциальности');
   clickText(document, 'Отклонить');
-  assert.equal(document.querySelectorAll('iframe').length, 0);
-  clickText(document, 'Загрузить это видео YouTube');
   assert.equal(document.querySelectorAll('iframe').length, 1);
-  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
+  assert.equal(document.querySelector('iframe').getAttribute('src'), 'https://www.youtube.com/embed/yAxBBdmWYAA');
   assert.equal(page.runtime.consent.getDecision().choices.media, false);
   assert.equal(JSON.parse(storage.getItem('il-consent-v1')).choices.media, false);
 });
 
-test('fresh explicit click loads one video without a global media grant', () => {
+test('settings expose interface preferences and no media toggle', () => {
   const storage = createMemoryStorage();
-  const page = bootPage(storage, { noticeBeforeBoot: true });
-  const document = page.document;
-  assert.equal(document.querySelectorAll('iframe').length, 0);
-  clickText(document, 'Загрузить это видео YouTube');
-  assert.equal(document.querySelectorAll('iframe').length, 1);
-  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
-  assert.equal(page.runtime.consent.getDecision().status, 'undecided');
-  assert.equal(page.runtime.consent.getDecision().choices.media, false);
-  assert.equal(storage.getItem('il-consent-v1'), null);
-});
-
-test('reject then explicit click loads one video without changing stored consent', () => {
-  const storage = createMemoryStorage();
-  const page = bootPage(storage, { noticeBeforeBoot: true });
-  const document = page.document;
-  clickText(document, 'Отклонить');
-  assert.equal(document.querySelectorAll('iframe').length, 0);
-  clickText(document, 'Загрузить это видео YouTube');
-  assert.equal(document.querySelectorAll('iframe').length, 1);
-  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
-  assert.equal(page.runtime.consent.getDecision().choices.media, false);
-  assert.equal(JSON.parse(storage.getItem('il-consent-v1')).choices.media, false);
+  const { document } = bootPage(storage, { noticeBeforeBoot: true });
+  clickText(document, 'Настроить');
+  const purposes = document.querySelectorAll('input').map((item) => item.getAttribute('data-purpose'));
+  const labels = document.querySelectorAll('span').map((item) => item.textContent);
+  assert.deepEqual(purposes, ['preferences']);
+  assert.equal(labels.some((text) => text.includes('Запоминать вид ленты')), true);
+  assert.equal(labels.some((text) => /YouTube|медиа|видео/i.test(text)), false);
 });
 
 test('privacy notice opens after boot from footer and settings', () => {

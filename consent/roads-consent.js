@@ -11,7 +11,7 @@
 
   var COPY = {
     banner:
-      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив», а также загрузка видео YouTube включаются только по вашему выбору. Решение можно изменить позже.",
+      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив» включается только по вашему выбору. Решение можно изменить позже.",
     accept: "Принять",
     reject: "Отклонить",
     manage: "Настроить",
@@ -19,11 +19,10 @@
     cancel: "Отмена",
     settingsTitle: "Настройки конфиденциальности",
     footer: "Настройки конфиденциальности",
-    noticeMissing: "Черновик уведомления ещё не утверждён.",
+    noticeMissing: "Уведомление о конфиденциальности недоступно.",
     noticeLink: "Уведомление о конфиденциальности",
     purposes: {
-      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве.",
-      media: "Загружать выбранные видео YouTube."
+      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве."
     }
   };
 
@@ -81,44 +80,6 @@
       storage.removeItem(LEGACY_VIEW_KEY);
       storage.removeItem(LEGACY_TAB_KEY);
     } catch (err) {}
-  }
-
-  function youtubeIdFromUrl(url) {
-    if (typeof url !== "string" || !url) {
-      return null;
-    }
-    var match = url.match(
-      /(?:youtube\.com\/(?:embed\/|watch\?v=)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-    );
-    return match ? match[1] : null;
-  }
-
-  function classContains(node, className) {
-    if (!node || !className) {
-      return false;
-    }
-    var value = node.className;
-    if (typeof value !== "string") {
-      return false;
-    }
-    return (" " + value + " ").indexOf(" " + className + " ") !== -1;
-  }
-
-  function isOwnedPlayer(iframe) {
-    if (!iframe) {
-      return false;
-    }
-    if (iframe.getAttribute && iframe.getAttribute("data-rot-owned-player") === "true") {
-      return true;
-    }
-    var node = iframe.parentNode;
-    while (node) {
-      if (classContains(node, "rot-media-host")) {
-        return true;
-      }
-      node = node.parentNode;
-    }
-    return false;
   }
 
   function noticeNode() {
@@ -189,8 +150,6 @@
         }
       ]
     });
-    var media = api.createMediaGate({ consent: consent });
-
     var live = {
       view: DEFAULT_VIEW,
       sidebarTab: DEFAULT_TAB
@@ -200,7 +159,6 @@
       tabChanged: false
     };
     var lastWritePersisted = false;
-    var placeholders = [];
 
     function canRestore() {
       var decision = consent.getDecision();
@@ -287,111 +245,6 @@
       lastWritePersisted = false;
     }
 
-    function watchYoutube(iframe) {
-      if (isOwnedPlayer(iframe)) {
-        return;
-      }
-      var src = iframe.getAttribute("src") || iframe.src || "";
-      var videoId = youtubeIdFromUrl(src);
-      if (!videoId) {
-        return;
-      }
-      var itemId = "yt-" + videoId + "-" + placeholders.length;
-      var host = document.createElement("div");
-      host.className = "rot-media-host";
-      host.setAttribute("data-media-item", itemId);
-      host.setAttribute("data-media-provider", "youtube");
-      host.setAttribute("data-media-src", src);
-
-      var placeholder = document.createElement("div");
-      placeholder.className = "rot-media-placeholder";
-      var text = document.createElement("p");
-      text.textContent =
-        "Это видео размещено на YouTube. Плеер не загружается, пока вы сами не выберете его открыть.";
-      var load = document.createElement("button");
-      load.type = "button";
-      load.setAttribute("data-load-media", "true");
-      load.textContent = "Загрузить это видео YouTube";
-      var link = document.createElement("a");
-      link.href = "https://www.youtube.com/watch?v=" + videoId;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Смотреть на YouTube";
-      placeholder.appendChild(text);
-      placeholder.appendChild(load);
-      placeholder.appendChild(link);
-      host.appendChild(placeholder);
-
-      if (iframe.parentNode) {
-        iframe.parentNode.replaceChild(host, iframe);
-      }
-      placeholders.push({
-        itemId: itemId,
-        videoId: videoId,
-        src: src,
-        host: host,
-        placeholder: placeholder
-      });
-      load.addEventListener("click", function () {
-        media.requestItem(itemId, "youtube");
-        adapter.start(itemId, "youtube");
-      });
-    }
-
-    function scanYoutube(rootNode) {
-      var scope = rootNode && rootNode.querySelectorAll ? rootNode : document;
-      var frames = scope.querySelectorAll
-        ? scope.querySelectorAll("iframe[src*='youtube.com'], iframe[src*='youtu.be'], iframe[src*='youtube-nocookie.com']")
-        : [];
-      Array.prototype.forEach.call(frames, watchYoutube);
-    }
-
-    var adapter = api.createMediaAdapter({
-      gate: media,
-      onStart: function (itemId) {
-        var item = placeholders.filter(function (entry) {
-          return entry.itemId === itemId;
-        })[0];
-        if (!item) {
-          return;
-        }
-        var iframe = document.createElement("iframe");
-        iframe.setAttribute("data-rot-owned-player", "true");
-        iframe.src = item.src.replace("youtube.com/embed/", "youtube-nocookie.com/embed/");
-        iframe.title = "YouTube video player";
-        iframe.allow =
-          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        iframe.width = "560";
-        iframe.height = "315";
-        while (item.host.firstChild) {
-          item.host.removeChild(item.host.firstChild);
-        }
-        item.host.appendChild(iframe);
-      },
-      onStop: function (itemId) {
-        var item = placeholders.filter(function (entry) {
-          return entry.itemId === itemId;
-        })[0];
-        if (!item) {
-          return;
-        }
-        while (item.host.firstChild) {
-          item.host.removeChild(item.host.firstChild);
-        }
-        var restored = item.placeholder.cloneNode(true);
-        item.host.appendChild(restored);
-        var load = restored.querySelector("[data-load-media]");
-        if (load) {
-          load.addEventListener("click", function () {
-            media.requestItem(itemId, "youtube");
-            adapter.start(itemId, "youtube");
-          });
-        }
-      }
-    });
-
     consent.subscribe(function (decision) {
       var allowed =
         decision.status === "decided" &&
@@ -407,11 +260,6 @@
         applyLiveView();
         applyLiveTab();
       }
-      placeholders.forEach(function (item) {
-        if (!media.isItemAllowed(item.itemId, "youtube")) {
-          adapter.stop(item.itemId, "youtube");
-        }
-      });
     });
 
     restoreAuthorizedSettings();
@@ -419,8 +267,6 @@
     return {
       consent: consent,
       store: store,
-      media: media,
-      adapter: adapter,
       storage: storage,
       copy: COPY,
       getLiveSettings: currentSettings,
@@ -480,7 +326,6 @@
         }
         return decision;
       },
-      scanYoutube: scanYoutube,
       statusText: function () {
         var decision = consent.getDecision();
         if (decision.status === "decided" && decision.choices.preferences) {
@@ -542,29 +387,12 @@
     root.RoadsConsent = runtime;
     if (document.body) {
       mountUi(runtime);
-      runtime.scanYoutube(document);
-      if (typeof MutationObserver === "function") {
-        var observer = new MutationObserver(function (records) {
-          records.forEach(function (record) {
-            Array.prototype.forEach.call(record.addedNodes || [], function (node) {
-              if (node && node.querySelectorAll) {
-                runtime.scanYoutube(node);
-              }
-              if (node && node.tagName === "IFRAME") {
-                runtime.scanYoutube(node.parentNode || document);
-              }
-            });
-          });
-        });
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-      }
     }
     return runtime;
   }
 
   root.RoadsConsentFactory = {
     createRuntime: createRuntime,
-    youtubeIdFromUrl: youtubeIdFromUrl,
     SETTINGS_KEY: SETTINGS_KEY,
     LEGACY_VIEW_KEY: LEGACY_VIEW_KEY,
     LEGACY_TAB_KEY: LEGACY_TAB_KEY

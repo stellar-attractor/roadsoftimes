@@ -5,14 +5,14 @@
     "preferences": true,
     "rememberObserverLocation": false,
     "analytics": false,
-    "media": true,
+    "media": false,
     "ads": false
   },
   "providers": {
     "preferences": [],
     "rememberObserverLocation": [],
     "analytics": [],
-    "media": ["youtube"],
+    "media": [],
     "ads": []
   }
 }

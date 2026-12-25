@@ -3618,69 +3618,101 @@ window.addEventListener('load', function() {
     "preferences": true,
     "rememberObserverLocation": false,
     "analytics": false,
-    "media": true,
+    "media": false,
     "ads": false
   },
   "providers": {
     "preferences": [],
     "rememberObserverLocation": [],
     "analytics": [],
-    "media": ["youtube"],
+    "media": [],
     "ads": []
   }
 }
 </script>
 <div id='rot-privacy-notice' hidden='hidden'>
-      <p>Черновик для проверки. Не утверждён для публикации.</p>
       <h1>Уведомление о конфиденциальности</h1>
-      <p>Последнее обновление: 25 декабря 2026.</p>
+      <p>Последнее обновление: 25 декабря 2026 г.</p>
 
-      <h2>Об этом сайте</h2>
-      <p>
-        «Дороги Времён» — сайт о путешествиях, музеях и истории. Формулировка проекта
-        и контакт для обращений по конфиденциальности ещё не утверждены владельцем
-        и в этот черновик не подставляются.
-      </p>
+      <h2>О сайте</h2>
+      <p>«Дороги Времён» — проект IncusLuminis, посвящённый путешествиям, музеям и истории.</p>
+      <p>По вопросам конфиденциальности обращайтесь: <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.</p>
 
-      <h2>Доставка сайта</h2>
+      <h2>Как работает сайт</h2>
       <p>
-        Публичные страницы отдаёт Blogger. Витрина музеев и связанные файлы
-        загружаются с <code>cdn.roadsoftimes.com</code> и
-        <code>media.roadsoftimes.com</code>. Для текущего оформления страниц
-        используются шрифты Google Fonts. Служебные комментарии Blogger могут
-        открывать редактор комментариев на стороне Blogger.
+        Страницы сайта публикуются на платформе Blogger (Google). Витрина музеев и связанные материалы
+        загружаются с cdn.roadsoftimes.com и media.roadsoftimes.com. Для оформления используются Google Fonts,
+        а для комментариев — функции Blogger.
       </p>
       <p>
-        Cloudflare Web Analytics / RUM для связанных хостов остаётся на отдельной
-        проверке. Выбор настроек на этом сайте относится только к необязательному
-        сохранению вида интерфейса и к загрузке YouTube. Живая аналитика или иная
-        сторонняя обработка, если она есть, этим выбором не управляется.
+        При использовании этих сервисов их поставщикам могут передаваться технические данные, включая IP-адрес,
+        сведения о браузере и запрашиваемой странице. Если вы оставляете комментарий, его содержание и
+        отображаемое имя могут быть доступны другим посетителям.
+      </p>
+      <p>
+        Подробнее:
+        <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a>
+        и
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Cloudflare</a>.
       </p>
 
-      <h2>Локальное хранение</h2>
+      <h2>Настройки интерфейса</h2>
       <p>
-        Если вы разрешаете запоминать настройки интерфейса, сайт сохраняет запись
-        <code>il-consent-v1</code> с решением о согласии и запись
-        <code>rot-ui-settings</code> с двумя полями: вид «Карточки / Лента» и
-        вкладка «Метки / Архив». Идентификатор посетителя не создаётся. Срок
-        решения — до 180 дней. Отказ или отзыв удаляет принадлежащие сайту
-        необязательные записи и сохраняет текущий вид страницы до конца визита.
-        Следующий визит начинается со значений по умолчанию. Если запись в
-        браузере недоступна, настройки могут не сохраниться.
+        Сайт предлагает запоминать выбранный вид публикаций («Карточки» или «Лента») и вкладку боковой панели
+        («Метки» или «Архив»).
+      </p>
+      <p>Для этого используются две записи в локальном хранилище браузера:</p>
+      <ul>
+        <li><code>il-consent-v1</code> — ваше решение, включая отказ. Срок действия решения — до 180 дней.</li>
+        <li><code>rot-ui-settings</code> — выбранные настройки интерфейса, сохраняемые только с вашего разрешения на срок действия решения.</li>
+      </ul>
+      <p>
+        Эти записи не содержат идентификатора посетителя. При отказе сайт остаётся доступным, а выбранные
+        настройки действуют до конца текущего визита.
+      </p>
+      <p>
+        Отозвать разрешение можно в разделе «Настройки конфиденциальности»; сохранённые настройки удаляются,
+        текущий вид страницы сохраняется до окончания визита. Если локальное хранилище недоступно, решение и
+        настройки могут не сохраниться.
       </p>
 
       <h2>Видео YouTube</h2>
+      <p>Некоторые публикации содержат встроенные плееры YouTube, которые загружаются средствами Blogger.</p>
       <p>
-        Некоторые опубликованные записи содержат встроенный плеер YouTube.
-        Обычная ссылка «Смотреть на YouTube» остаётся доступной без загрузки
-        плеера. Категорийное разрешение само по себе не запускает видео.
+        Запросы к сервисам YouTube могут отправляться уже при открытии страницы, до взаимодействия с плеером
+        или с диалогом настройки конфиденциальности. В частности, Google может получать IP-адрес и адрес
+        посещённой страницы, а также использовать cookies и другие технологии согласно собственным правилам.
+      </p>
+      <p>Диалог запоминания настроек сайта не управляет этими запросами.</p>
+      <p>
+        Подробнее:
+        <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.
       </p>
 
-      <h2>Ваш выбор</h2>
+      <h2>Статистика посещений</h2>
       <p>
-        Отозвать запоминание настроек и загрузку YouTube можно в любой момент
-        через «Настройки конфиденциальности». Этот черновик не является
-        юридически утверждённым уведомлением.
+        Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики
+        посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта
+        проверяется.
+      </p>
+      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
+      <p>
+        Подробнее:
+        <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.
+      </p>
+
+      <h2>Ваши права и связь с нами</h2>
+      <p>
+        Вы можете изменить решение о запоминании настроек в любое время через «Настройки конфиденциальности»
+        или удалить соответствующие данные сайта в браузере.
+      </p>
+      <p>
+        По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и
+        электронную переписку, обращайтесь по адресу
+        <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.
+        Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих
+        политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган
+        по защите персональных данных.
       </p>
     <p><button type='button' data-notice-close='privacy' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p></div>
 <script type='text/javascript'>
@@ -5071,7 +5103,7 @@ window.addEventListener('load', function() {
 
   var COPY = {
     banner:
-      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив», а также загрузка видео YouTube включаются только по вашему выбору. Решение можно изменить позже.",
+      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив» включается только по вашему выбору. Решение можно изменить позже.",
     accept: "Принять",
     reject: "Отклонить",
     manage: "Настроить",
@@ -5079,11 +5111,10 @@ window.addEventListener('load', function() {
     cancel: "Отмена",
     settingsTitle: "Настройки конфиденциальности",
     footer: "Настройки конфиденциальности",
-    noticeMissing: "Черновик уведомления ещё не утверждён.",
+    noticeMissing: "Уведомление о конфиденциальности недоступно.",
     noticeLink: "Уведомление о конфиденциальности",
     purposes: {
-      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве.",
-      media: "Загружать выбранные видео YouTube."
+      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве."
     }
   };
 
@@ -5141,44 +5172,6 @@ window.addEventListener('load', function() {
       storage.removeItem(LEGACY_VIEW_KEY);
       storage.removeItem(LEGACY_TAB_KEY);
     } catch (err) {}
-  }
-
-  function youtubeIdFromUrl(url) {
-    if (typeof url !== "string" || !url) {
-      return null;
-    }
-    var match = url.match(
-      /(?:youtube\.com\/(?:embed\/|watch\?v=)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-    );
-    return match ? match[1] : null;
-  }
-
-  function classContains(node, className) {
-    if (!node || !className) {
-      return false;
-    }
-    var value = node.className;
-    if (typeof value !== "string") {
-      return false;
-    }
-    return (" " + value + " ").indexOf(" " + className + " ") !== -1;
-  }
-
-  function isOwnedPlayer(iframe) {
-    if (!iframe) {
-      return false;
-    }
-    if (iframe.getAttribute && iframe.getAttribute("data-rot-owned-player") === "true") {
-      return true;
-    }
-    var node = iframe.parentNode;
-    while (node) {
-      if (classContains(node, "rot-media-host")) {
-        return true;
-      }
-      node = node.parentNode;
-    }
-    return false;
   }
 
   function noticeNode() {
@@ -5249,8 +5242,6 @@ window.addEventListener('load', function() {
         }
       ]
     });
-    var media = api.createMediaGate({ consent: consent });
-
     var live = {
       view: DEFAULT_VIEW,
       sidebarTab: DEFAULT_TAB
@@ -5260,7 +5251,6 @@ window.addEventListener('load', function() {
       tabChanged: false
     };
     var lastWritePersisted = false;
-    var placeholders = [];
 
     function canRestore() {
       var decision = consent.getDecision();
@@ -5347,111 +5337,6 @@ window.addEventListener('load', function() {
       lastWritePersisted = false;
     }
 
-    function watchYoutube(iframe) {
-      if (isOwnedPlayer(iframe)) {
-        return;
-      }
-      var src = iframe.getAttribute("src") || iframe.src || "";
-      var videoId = youtubeIdFromUrl(src);
-      if (!videoId) {
-        return;
-      }
-      var itemId = "yt-" + videoId + "-" + placeholders.length;
-      var host = document.createElement("div");
-      host.className = "rot-media-host";
-      host.setAttribute("data-media-item", itemId);
-      host.setAttribute("data-media-provider", "youtube");
-      host.setAttribute("data-media-src", src);
-
-      var placeholder = document.createElement("div");
-      placeholder.className = "rot-media-placeholder";
-      var text = document.createElement("p");
-      text.textContent =
-        "Это видео размещено на YouTube. Плеер не загружается, пока вы сами не выберете его открыть.";
-      var load = document.createElement("button");
-      load.type = "button";
-      load.setAttribute("data-load-media", "true");
-      load.textContent = "Загрузить это видео YouTube";
-      var link = document.createElement("a");
-      link.href = "https://www.youtube.com/watch?v=" + videoId;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Смотреть на YouTube";
-      placeholder.appendChild(text);
-      placeholder.appendChild(load);
-      placeholder.appendChild(link);
-      host.appendChild(placeholder);
-
-      if (iframe.parentNode) {
-        iframe.parentNode.replaceChild(host, iframe);
-      }
-      placeholders.push({
-        itemId: itemId,
-        videoId: videoId,
-        src: src,
-        host: host,
-        placeholder: placeholder
-      });
-      load.addEventListener("click", function () {
-        media.requestItem(itemId, "youtube");
-        adapter.start(itemId, "youtube");
-      });
-    }
-
-    function scanYoutube(rootNode) {
-      var scope = rootNode && rootNode.querySelectorAll ? rootNode : document;
-      var frames = scope.querySelectorAll
-        ? scope.querySelectorAll("iframe[src*='youtube.com'], iframe[src*='youtu.be'], iframe[src*='youtube-nocookie.com']")
-        : [];
-      Array.prototype.forEach.call(frames, watchYoutube);
-    }
-
-    var adapter = api.createMediaAdapter({
-      gate: media,
-      onStart: function (itemId) {
-        var item = placeholders.filter(function (entry) {
-          return entry.itemId === itemId;
-        })[0];
-        if (!item) {
-          return;
-        }
-        var iframe = document.createElement("iframe");
-        iframe.setAttribute("data-rot-owned-player", "true");
-        iframe.src = item.src.replace("youtube.com/embed/", "youtube-nocookie.com/embed/");
-        iframe.title = "YouTube video player";
-        iframe.allow =
-          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        iframe.width = "560";
-        iframe.height = "315";
-        while (item.host.firstChild) {
-          item.host.removeChild(item.host.firstChild);
-        }
-        item.host.appendChild(iframe);
-      },
-      onStop: function (itemId) {
-        var item = placeholders.filter(function (entry) {
-          return entry.itemId === itemId;
-        })[0];
-        if (!item) {
-          return;
-        }
-        while (item.host.firstChild) {
-          item.host.removeChild(item.host.firstChild);
-        }
-        var restored = item.placeholder.cloneNode(true);
-        item.host.appendChild(restored);
-        var load = restored.querySelector("[data-load-media]");
-        if (load) {
-          load.addEventListener("click", function () {
-            media.requestItem(itemId, "youtube");
-            adapter.start(itemId, "youtube");
-          });
-        }
-      }
-    });
-
     consent.subscribe(function (decision) {
       var allowed =
         decision.status === "decided" &&
@@ -5467,11 +5352,6 @@ window.addEventListener('load', function() {
         applyLiveView();
         applyLiveTab();
       }
-      placeholders.forEach(function (item) {
-        if (!media.isItemAllowed(item.itemId, "youtube")) {
-          adapter.stop(item.itemId, "youtube");
-        }
-      });
     });
 
     restoreAuthorizedSettings();
@@ -5479,8 +5359,6 @@ window.addEventListener('load', function() {
     return {
       consent: consent,
       store: store,
-      media: media,
-      adapter: adapter,
       storage: storage,
       copy: COPY,
       getLiveSettings: currentSettings,
@@ -5540,7 +5418,6 @@ window.addEventListener('load', function() {
         }
         return decision;
       },
-      scanYoutube: scanYoutube,
       statusText: function () {
         var decision = consent.getDecision();
         if (decision.status === "decided" && decision.choices.preferences) {
@@ -5602,29 +5479,12 @@ window.addEventListener('load', function() {
     root.RoadsConsent = runtime;
     if (document.body) {
       mountUi(runtime);
-      runtime.scanYoutube(document);
-      if (typeof MutationObserver === "function") {
-        var observer = new MutationObserver(function (records) {
-          records.forEach(function (record) {
-            Array.prototype.forEach.call(record.addedNodes || [], function (node) {
-              if (node && node.querySelectorAll) {
-                runtime.scanYoutube(node);
-              }
-              if (node && node.tagName === "IFRAME") {
-                runtime.scanYoutube(node.parentNode || document);
-              }
-            });
-          });
-        });
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-      }
     }
     return runtime;
   }
 
   root.RoadsConsentFactory = {
     createRuntime: createRuntime,
-    youtubeIdFromUrl: youtubeIdFromUrl,
     SETTINGS_KEY: SETTINGS_KEY,
     LEGACY_VIEW_KEY: LEGACY_VIEW_KEY,
     LEGACY_TAB_KEY: LEGACY_TAB_KEY
