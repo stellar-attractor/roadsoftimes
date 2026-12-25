@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roads C05 consent fixture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=footer-link" />
+    <style>
+      body { margin: 0; background: #0f0e09; color: #e0dbcd; font-family: 'PT Sans', Arial, sans-serif; }
+      .rot-posts-grid.view-feed .card { display: block; }
+      .il-consent-banner,
+      .il-consent-settings,
+      #rot-privacy-notice{
+        background:#1a1a0e;
+        color:#e0dbcd;
+        border:1px solid #3a3520;
+        font-family:'PT Sans',Arial,sans-serif;
+      }
+      .il-consent-banner h2,
+      .il-consent-settings h2,
+      #rot-privacy-notice h1,
+      #rot-privacy-notice h2{
+        font-family:'Oswald',sans-serif;
+        font-weight:500;
+        letter-spacing:1px;
+        text-transform:uppercase;
+        color:#fbfaf6;
+      }
+      .il-consent-banner p,
+      .il-consent-settings,
+      .il-consent-purpose,
+      #rot-privacy-notice p,
+      #rot-privacy-notice li{ color:#e0dbcd; }
+      .il-consent-settings a,
+      #rot-privacy-notice a{ color:#d7bf7b; }
+      .il-consent-actions button,
+      .il-consent-footer-button,
+      #rot-privacy-notice button{
+        background:transparent;
+        color:#e0dbcd;
+        border:1px solid #7a7060;
+        font-family:'Oswald',sans-serif;
+        font-size:13px;
+        letter-spacing:1.5px;
+        text-transform:uppercase;
+      }
+      .il-consent-settings{ max-height:80vh; overflow:auto; }
+      #rot-privacy-notice{
+        position:fixed;
+        inset:8% 1rem auto;
+        z-index:60;
+        max-width:42rem;
+        margin:0 auto;
+        padding:1rem;
+        max-height:80vh;
+        overflow:auto;
+      }
+      #rot-privacy-notice[hidden]{ display:none !important; }
+      #footer-container{background:#1e1d14;border-top:2px solid #3a3520;margin-top:48px;padding:36px 15px 0}
+      .rot-footer-top{max-width:1100px;margin:0 auto;padding-bottom:28px}
+      .rot-footer-col-title{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:2px;color:#c8a85a;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #252418}
+      .rot-footer-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+      .rot-footer-links a{font-size:12px;color:#ada598;transition:color .2s}
+      .rot-footer-links a:hover{color:#d7bf7b}
+    </style>
+  </head>
+  <body>
+    <div class="rot-view-switcher">
+      <button id="btn-cards" onclick="rotSetView('cards')">Карточки</button>
+      <button id="btn-feed" onclick="rotSetView('feed')">Лента</button>
+    </div>
+    <div class="rot-posts-grid">
+      <article class="card">Карточка</article>
+    </div>
+    <div class="rot-tabs-nav">
+      <button id="rot-btn-labels" onclick="rotTab(this,'sidebartab2')">Метки</button>
+      <button id="rot-btn-archive" onclick="rotTab(this,'sidebartab3')">Архив</button>
+    </div>
+    <div id="sidebartab2">Метки</div>
+    <div id="sidebartab3" style="display:none">Архив</div>
+    <div class="rot-single-body">
+      <iframe src="https://www.youtube.com/embed/yAxBBdmWYAA" title="YouTube video player"></iframe>
+    </div>
+    <div id="footer-container">
+      <div class="rot-footer-top">
+        <p class="rot-footer-col-title">Информация</p>
+        <ul class="rot-footer-links">
+          <li><a href="#rot-privacy-notice" data-notice="privacy">Уведомление о конфиденциальности</a></li>
+          <li><span id="rot-consent-footer"></span></li>
+        </ul>
+      </div>
+    </div>
+    <script type="application/json" id="il-consent-manifest">
+    {
+      "siteId": "roadsoftimes",
+      "policyVersion": "2026-12-v1",
+      "availablePurposes": {
+        "preferences": true,
+        "rememberObserverLocation": false,
+        "analytics": false,
+        "media": false,
+        "ads": false
+      },
+      "providers": {
+        "preferences": [],
+        "rememberObserverLocation": [],
+        "analytics": [],
+        "media": [],
+        "ads": []
+      }
+    }
+    </script>
+    <div id="rot-privacy-notice" hidden="hidden">
+      <h1>Уведомление о конфиденциальности</h1>
+      <p>Последнее обновление: 25 декабря 2026 г.</p>
+      <h2>О сайте</h2>
+      <p>«Дороги Времён» — проект IncusLuminis, посвящённый путешествиям, музеям и истории.</p>
+      <p>По вопросам конфиденциальности обращайтесь: <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.</p>
+      <h2>Как работает сайт</h2>
+      <p>Страницы сайта публикуются на платформе Blogger (Google). Витрина музеев и связанные материалы загружаются с cdn.roadsoftimes.com и media.roadsoftimes.com. Для оформления используются Google Fonts, а для комментариев — функции Blogger.</p>
+      <p>При использовании этих сервисов их поставщикам могут передаваться технические данные, включая IP-адрес, сведения о браузере и запрашиваемой странице. Если вы оставляете комментарий, его содержание и отображаемое имя могут быть доступны другим посетителям.</p>
+      <p>Подробнее: <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a> и <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Cloudflare</a>.</p>
+      <h2>Настройки интерфейса</h2>
+      <p>Сайт предлагает запоминать выбранный вид публикаций («Карточки» или «Лента») и вкладку боковой панели («Метки» или «Архив»).</p>
+      <p>Для этого используются две записи в локальном хранилище браузера:</p>
+      <ul>
+        <li><code>il-consent-v1</code> — ваше решение, включая отказ. Срок действия решения — до 180 дней.</li>
+        <li><code>rot-ui-settings</code> — выбранные настройки интерфейса, сохраняемые только с вашего разрешения на срок действия решения.</li>
+      </ul>
+      <p>Эти записи не содержат идентификатора посетителя. При отказе сайт остаётся доступным, а выбранные настройки действуют до конца текущего визита.</p>
+      <p>Отозвать разрешение можно в разделе «Настройки конфиденциальности»; сохранённые настройки удаляются, текущий вид страницы сохраняется до окончания визита. Если локальное хранилище недоступно, решение и настройки могут не сохраниться.</p>
+      <h2>Видео YouTube</h2>
+      <p>Некоторые публикации содержат встроенные плееры YouTube, которые загружаются средствами Blogger.</p>
+      <p>Запросы к сервисам YouTube могут отправляться уже при открытии страницы, до взаимодействия с плеером или с диалогом настройки конфиденциальности. В частности, Google может получать IP-адрес и адрес посещённой страницы, а также использовать cookies и другие технологии согласно собственным правилам.</p>
+      <p>Диалог запоминания настроек сайта не управляет этими запросами.</p>
+      <p>Подробнее: <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.</p>
+      <h2>Статистика посещений</h2>
+      <p>Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта проверяется.</p>
+      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
+      <p>Подробнее: <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.</p>
+      <h2>Ваши права и связь с нами</h2>
+      <p>Вы можете изменить решение о запоминании настроек в любое время через «Настройки конфиденциальности» или удалить соответствующие данные сайта в браузере.</p>
+      <p>По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>. Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган по защите персональных данных.</p>
+      <p><button type="button" data-notice-close="privacy">Закрыть</button></p>
+    </div>
+    <script src="../consent/vendor/consent-core.js?v=footer-link"></script>
+    <script src="../consent/vendor/preferences-store.js?v=footer-link"></script>
+    <script src="../consent/vendor/consent-ui.js?v=footer-link"></script>
+    <script src="../consent/roads-consent.js?v=footer-link"></script>
+    <script>
+      function rotApplyView(v) {
+        var grid = document.querySelector('.rot-posts-grid');
+        if (!grid) return;
+        grid.classList.toggle('view-feed', v === 'feed');
+      }
+      function rotSetView(v) {
+        rotApplyView(v);
+        if (window.RoadsConsent) window.RoadsConsent.setView(v);
+      }
+      function rotApplySidebarTab(showId) {
+        document.getElementById('sidebartab2').style.display = showId === 'sidebartab2' ? 'block' : 'none';
+        document.getElementById('sidebartab3').style.display = showId === 'sidebartab3' ? 'block' : 'none';
+      }
+      function rotTab(btn, showId) {
+        rotApplySidebarTab(showId);
+        if (window.RoadsConsent) window.RoadsConsent.setSidebarTab(showId);
+      }
+      if (window.RoadsConsent) {
+        rotApplyView(window.RoadsConsent.restoreView());
+        rotApplySidebarTab(window.RoadsConsent.restoreSidebarTab());
+      }
+    </script>
+  </body>
+</html>

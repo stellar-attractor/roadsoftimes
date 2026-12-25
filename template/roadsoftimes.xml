@@ -585,6 +585,170 @@ body.rot-page-error_page .rot-single-body{display:block!important}
   .rot-logo-sub{display:none}
 }
 
+
+.il-consent-banner,
+.il-consent-settings {
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  color: #1b1b1b;
+  background: #f7f4ee;
+  border: 1px solid #8a8175;
+}
+
+.il-consent-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  padding: 1rem;
+  max-width: 42rem;
+}
+
+.il-consent-banner[hidden],
+.il-consent-settings[hidden] {
+  display: none !important;
+}
+
+.il-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.il-consent-actions button,
+.il-consent-footer-button {
+  min-height: 2.75rem;
+  min-width: 8.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #1b1b1b;
+  background: #fff;
+  color: #1b1b1b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.il-consent-actions button:focus,
+.il-consent-footer-button:focus,
+.il-consent-settings input:focus {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.il-consent-settings {
+  position: fixed;
+  inset: 10% 1rem auto;
+  z-index: 50;
+  margin: 0 auto;
+  max-width: 36rem;
+  padding: 1rem;
+}
+
+.il-consent-purpose {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.6rem 0;
+}
+
+.il-consent-footer-button {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .il-consent-banner,
+  .il-consent-settings {
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .il-consent-actions button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Consent V1 on the dark Roads theme. Must follow vendor CSS. */
+.il-consent-banner,
+.il-consent-settings,
+#rot-privacy-notice{
+  background:#1a1a0e;
+  color:#e0dbcd;
+  border:1px solid #3a3520;
+  font-family:'PT Sans',Arial,sans-serif;
+}
+.il-consent-banner h2,
+.il-consent-settings h2,
+#rot-privacy-notice h1,
+#rot-privacy-notice h2{
+  font-family:'Oswald',sans-serif;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#fbfaf6;
+}
+.il-consent-banner p,
+.il-consent-settings,
+.il-consent-purpose,
+#rot-privacy-notice p,
+#rot-privacy-notice li{
+  color:#e0dbcd;
+}
+.il-consent-settings a,
+#rot-privacy-notice a{
+  color:#d7bf7b;
+}
+.il-consent-actions button,
+.il-consent-footer-button,
+#rot-privacy-notice button{
+  background:transparent;
+  color:#e0dbcd;
+  border:1px solid #7a7060;
+  font-family:'Oswald',sans-serif;
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.il-consent-actions button:hover,
+.il-consent-footer-button:hover,
+#rot-privacy-notice button:hover{
+  border-color:#8a6f2e;
+  color:#d7bf7b;
+}
+.il-consent-actions button:focus,
+.il-consent-footer-button:focus,
+.il-consent-settings input:focus,
+#rot-privacy-notice button:focus{
+  outline:2px solid #c9a84c;
+  outline-offset:2px;
+}
+.il-consent-settings{
+  max-height:80vh;
+  overflow:auto;
+}
+#rot-privacy-notice{
+  position:fixed;
+  inset:8% 1rem auto;
+  z-index:60;
+  max-width:42rem;
+  margin:0 auto;
+  padding:1rem;
+  max-height:80vh;
+  overflow:auto;
+}
+#rot-privacy-notice[hidden]{display:none!important}
+#rot-privacy-notice h1{font-size:22px;margin:0 0 12px}
+#rot-privacy-notice h2{font-size:16px;margin:18px 0 8px}
+#rot-privacy-notice p,
+#rot-privacy-notice ul{margin:0 0 10px}
+#rot-privacy-notice ul{padding-left:1.2rem}
+.rot-footer-links .il-consent-footer-link{
+  font-size:12px;
+  color:#ada598;
+}
+.rot-footer-links .il-consent-footer-link:hover{
+  color:#d7bf7b;
+}
 ]]></b:skin>
 
 <script src='https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js' type='text/javascript'/>
@@ -1248,9 +1412,6 @@ embed, img, object, video {max-width: 100%;}
 </style>
 <![endif]-->
 
-<script src='http://apis.google.com/js/plusone.js' type='text/javascript'>
-{lang: &#39;en-US&#39;}
-</script>
 
 </head>
 
@@ -1613,18 +1774,6 @@ embed, img, object, video {max-width: 100%;}
     <!-- feed links -->
     
 
-    <b:if cond='data:top.showStars'>
-      <script src='//www.google.com/jsapi' type='text/javascript'/>
-      <script type='text/javascript'>
-        google.load(&quot;annotations&quot;, &quot;1&quot;, {&quot;locale&quot;: &quot;<data:top.languageCode/>&quot;});
-        function initialize() {
-          google.annotations.setApplicationId(<data:top.blogspotReviews/>);
-          google.annotations.createAll();
-          google.annotations.fetch();
-        }
-        google.setOnLoadCallback(initialize);
-      </script>
-    </b:if>
 
   <b:else/>
     <b:include name='mobile-main'/>
@@ -2792,32 +2941,33 @@ embed, img, object, video {max-width: 100%;}
 </div>
 
 <script>
-function rotTab(btn, showId) {
-  btn.parentNode.querySelectorAll('button').forEach(function(b) {
-    b.classList.remove('rot-tab-active');
-  });
-  btn.classList.add('rot-tab-active');
-  ['sidebartab2','sidebartab3'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.style.display = (id === showId) ? 'block' : 'none';
-  });
-  try { localStorage.setItem('rot-sidebar-tab', showId); } catch(e) {}
-}
-
-window.addEventListener('load', function() {
-  var saved;
-  try { saved = localStorage.getItem('rot-sidebar-tab'); } catch(e) {}
-  var active = saved || 'sidebartab2';
-
+function rotApplySidebarTab(showId) {
+  var active = showId === 'sidebartab3' ? 'sidebartab3' : 'sidebartab2';
   ['sidebartab2','sidebartab3'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.style.display = (id === active) ? 'block' : 'none';
   });
-
-  if (active === 'sidebartab3') {
-    document.getElementById('rot-btn-labels').classList.remove('rot-tab-active');
-    document.getElementById('rot-btn-archive').classList.add('rot-tab-active');
+  var labels = document.getElementById('rot-btn-labels');
+  var archive = document.getElementById('rot-btn-archive');
+  if (labels && archive) {
+    labels.classList.toggle('rot-tab-active', active === 'sidebartab2');
+    archive.classList.toggle('rot-tab-active', active === 'sidebartab3');
   }
+}
+
+function rotTab(btn, showId) {
+  rotApplySidebarTab(showId);
+  if (window.RoadsConsent) {
+    window.RoadsConsent.setSidebarTab(showId);
+  }
+}
+
+window.addEventListener('load', function() {
+  var active = 'sidebartab2';
+  if (window.RoadsConsent) {
+    active = window.RoadsConsent.restoreSidebarTab() || 'sidebartab2';
+  }
+  rotApplySidebarTab(active);
 
   // Исправляем месяцы (родительный → именительный) + добавляем счётчик
   var months = {
@@ -2862,7 +3012,8 @@ window.addEventListener('load', function() {
     });
   });
 });
-</script>]]></b:widget-setting>
+</script>
+]]></b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'>
@@ -3418,6 +3569,8 @@ window.addEventListener('load', function() {
     <ul class='rot-footer-links'>
       <li><a href='https://roadsoftimes.blogspot.com/p/blog-page.html'>О проекте</a></li>
       <li><a href='https://roadsoftimes.blogspot.com/p/blog-page_11.html'>Контакты</a></li>
+      <li><a href='#rot-privacy-notice' data-notice='privacy'>Уведомление о конфиденциальности</a></li>
+      <li><span id='rot-consent-footer'></span></li>
       <li><a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>RSS</a></li>
     </ul>
   </div>
@@ -3506,8 +3659,1912 @@ window.addEventListener('load', function() {
 //]]>
 </script>
 
+<script type='application/json' id='il-consent-manifest'>
+{
+  "siteId": "roadsoftimes",
+  "policyVersion": "2026-12-v1",
+  "availablePurposes": {
+    "preferences": true,
+    "rememberObserverLocation": false,
+    "analytics": false,
+    "media": false,
+    "ads": false
+  },
+  "providers": {
+    "preferences": [],
+    "rememberObserverLocation": [],
+    "analytics": [],
+    "media": [],
+    "ads": []
+  }
+}
+</script>
+<div id='rot-privacy-notice' hidden='hidden'>
+      <h1>Уведомление о конфиденциальности</h1>
+      <p>Последнее обновление: 25 декабря 2026 г.</p>
+
+      <h2>О сайте</h2>
+      <p>«Дороги Времён» — проект IncusLuminis, посвящённый путешествиям, музеям и истории.</p>
+      <p>По вопросам конфиденциальности обращайтесь: <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.</p>
+
+      <h2>Как работает сайт</h2>
+      <p>
+        Страницы сайта публикуются на платформе Blogger (Google). Витрина музеев и связанные материалы
+        загружаются с cdn.roadsoftimes.com и media.roadsoftimes.com. Для оформления используются Google Fonts,
+        а для комментариев — функции Blogger.
+      </p>
+      <p>
+        При использовании этих сервисов их поставщикам могут передаваться технические данные, включая IP-адрес,
+        сведения о браузере и запрашиваемой странице. Если вы оставляете комментарий, его содержание и
+        отображаемое имя могут быть доступны другим посетителям.
+      </p>
+      <p>
+        Подробнее:
+        <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a>
+        и
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Cloudflare</a>.
+      </p>
+
+      <h2>Настройки интерфейса</h2>
+      <p>
+        Сайт предлагает запоминать выбранный вид публикаций («Карточки» или «Лента») и вкладку боковой панели
+        («Метки» или «Архив»).
+      </p>
+      <p>Для этого используются две записи в локальном хранилище браузера:</p>
+      <ul>
+        <li><code>il-consent-v1</code> — ваше решение, включая отказ. Срок действия решения — до 180 дней.</li>
+        <li><code>rot-ui-settings</code> — выбранные настройки интерфейса, сохраняемые только с вашего разрешения на срок действия решения.</li>
+      </ul>
+      <p>
+        Эти записи не содержат идентификатора посетителя. При отказе сайт остаётся доступным, а выбранные
+        настройки действуют до конца текущего визита.
+      </p>
+      <p>
+        Отозвать разрешение можно в разделе «Настройки конфиденциальности»; сохранённые настройки удаляются,
+        текущий вид страницы сохраняется до окончания визита. Если локальное хранилище недоступно, решение и
+        настройки могут не сохраниться.
+      </p>
+
+      <h2>Видео YouTube</h2>
+      <p>Некоторые публикации содержат встроенные плееры YouTube, которые загружаются средствами Blogger.</p>
+      <p>
+        Запросы к сервисам YouTube могут отправляться уже при открытии страницы, до взаимодействия с плеером
+        или с диалогом настройки конфиденциальности. В частности, Google может получать IP-адрес и адрес
+        посещённой страницы, а также использовать cookies и другие технологии согласно собственным правилам.
+      </p>
+      <p>Диалог запоминания настроек сайта не управляет этими запросами.</p>
+      <p>
+        Подробнее:
+        <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.
+      </p>
+
+      <h2>Статистика посещений</h2>
+      <p>
+        Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики
+        посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта
+        проверяется.
+      </p>
+      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
+      <p>
+        Подробнее:
+        <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.
+      </p>
+
+      <h2>Ваши права и связь с нами</h2>
+      <p>
+        Вы можете изменить решение о запоминании настроек в любое время через «Настройки конфиденциальности»
+        или удалить соответствующие данные сайта в браузере.
+      </p>
+      <p>
+        По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и
+        электронную переписку, обращайтесь по адресу
+        <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>.
+        Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих
+        политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган
+        по защите персональных данных.
+      </p>
+    <p><button type='button' data-notice-close='privacy' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p></div>
+<script type='text/javascript'>
+//<![CDATA[
+/**
+ * Consent V1 shared decision core.
+ * Classic browser global: ILConsent
+ * CommonJS: require('./consent-core.js')
+ *
+ * No network, no visitor identifiers, deny by default.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  root.ILConsent = Object.assign(root.ILConsent || {}, api);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var STORAGE_KEY = 'il-consent-v1';
+  var SCHEMA_VERSION = 1;
+  var TTL_MS = 180 * 24 * 60 * 60 * 1000;
+  var PURPOSES = [
+    'preferences',
+    'rememberObserverLocation',
+    'analytics',
+    'media',
+    'ads'
+  ];
+  var ACTIONS = {
+    acceptAvailable: true,
+    rejectAll: true,
+    saveChoices: true
+  };
+
+  function isObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function defaultChoices() {
+    return {
+      preferences: false,
+      rememberObserverLocation: false,
+      analytics: false,
+      media: false,
+      ads: false
+    };
+  }
+
+  function isoUtc(date) {
+    return new Date(date.getTime()).toISOString();
+  }
+
+  function parseUtc(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) {
+      return null;
+    }
+    var ms = Date.parse(value);
+    if (!isFinite(ms)) {
+      return null;
+    }
+    var date = new Date(ms);
+    if (isoUtc(date) !== value) {
+      return null;
+    }
+    return date;
+  }
+
+  function nowDate(clock) {
+    var value = clock && typeof clock.now === 'function' ? clock.now() : new Date();
+    var date = value instanceof Date ? value : new Date(value);
+    if (!isFinite(date.getTime())) {
+      throw new Error('invalid-clock');
+    }
+    return date;
+  }
+
+  function normalizeManifest(manifest) {
+    if (!isObject(manifest)) {
+      throw new Error('invalid-manifest');
+    }
+    if (typeof manifest.siteId !== 'string' || !manifest.siteId) {
+      throw new Error('invalid-manifest-site');
+    }
+    if (typeof manifest.policyVersion !== 'string' || !manifest.policyVersion) {
+      throw new Error('invalid-manifest-policy');
+    }
+    var available = defaultChoices();
+    var sourceAvailable = isObject(manifest.availablePurposes) ? manifest.availablePurposes : {};
+    PURPOSES.forEach(function (purpose) {
+      available[purpose] = sourceAvailable[purpose] === true;
+    });
+    available.analytics = false;
+    available.ads = false;
+
+    var providers = {};
+    var sourceProviders = isObject(manifest.providers) ? manifest.providers : {};
+    PURPOSES.forEach(function (purpose) {
+      var list = sourceProviders[purpose];
+      providers[purpose] = Array.isArray(list)
+        ? list.filter(function (item) { return typeof item === 'string' && item; })
+        : [];
+    });
+
+    return {
+      siteId: manifest.siteId,
+      policyVersion: manifest.policyVersion,
+      availablePurposes: available,
+      providers: providers
+    };
+  }
+
+  function normalizeChoices(input, manifest) {
+    var choices = defaultChoices();
+    var source = isObject(input) ? input : {};
+    PURPOSES.forEach(function (purpose) {
+      choices[purpose] = source[purpose] === true && manifest.availablePurposes[purpose] === true;
+    });
+    return choices;
+  }
+
+  function exactChoiceKeys(choices) {
+    if (!isObject(choices)) {
+      return false;
+    }
+    var keys = Object.keys(choices);
+    if (keys.length !== PURPOSES.length) {
+      return false;
+    }
+    return PURPOSES.every(function (purpose) {
+      return Object.prototype.hasOwnProperty.call(choices, purpose) && typeof choices[purpose] === 'boolean';
+    });
+  }
+
+  function snapshot(fields) {
+    return {
+      status: fields.status,
+      reason: fields.reason,
+      persistence: fields.persistence,
+      schemaVersion: SCHEMA_VERSION,
+      policyVersion: fields.policyVersion,
+      decidedAt: fields.decidedAt || null,
+      expiresAt: fields.expiresAt || null,
+      choices: clone(fields.choices || defaultChoices()),
+      generation: fields.generation
+    };
+  }
+
+  function undecided(manifest, generation, reason, persistence) {
+    return snapshot({
+      status: 'undecided',
+      reason: reason || 'missing',
+      persistence: persistence || 'none',
+      policyVersion: manifest.policyVersion,
+      choices: defaultChoices(),
+      generation: generation
+    });
+  }
+
+  function decidedSnapshot(record, generation, reason, persistence) {
+    return snapshot({
+      status: 'decided',
+      reason: reason,
+      persistence: persistence,
+      policyVersion: record.policyVersion,
+      decidedAt: record.decidedAt,
+      expiresAt: record.expiresAt,
+      choices: record.choices,
+      generation: generation
+    });
+  }
+
+  function validateRecord(raw, manifest, now) {
+    if (raw == null || raw === '') {
+      return { ok: false, reason: 'missing' };
+    }
+    var parsed = raw;
+    if (typeof raw === 'string') {
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        return { ok: false, reason: 'malformed' };
+      }
+    }
+    if (!isObject(parsed)) {
+      return { ok: false, reason: 'malformed' };
+    }
+    var keys = Object.keys(parsed).sort().join(',');
+    if (keys !== 'choices,decidedAt,expiresAt,policyVersion,schemaVersion') {
+      return { ok: false, reason: 'malformed' };
+    }
+    if (parsed.schemaVersion !== SCHEMA_VERSION) {
+      return { ok: false, reason: 'schema' };
+    }
+    if (parsed.policyVersion !== manifest.policyVersion) {
+      return { ok: false, reason: 'policy' };
+    }
+    if (!exactChoiceKeys(parsed.choices)) {
+      return { ok: false, reason: 'malformed' };
+    }
+    var decidedAt = parseUtc(parsed.decidedAt);
+    var expiresAt = parseUtc(parsed.expiresAt);
+    if (!decidedAt || !expiresAt) {
+      return { ok: false, reason: 'malformed' };
+    }
+    if (expiresAt.getTime() !== decidedAt.getTime() + TTL_MS) {
+      return { ok: false, reason: 'malformed' };
+    }
+    if (now.getTime() < decidedAt.getTime()) {
+      return { ok: false, reason: 'clock' };
+    }
+    if (now.getTime() >= expiresAt.getTime()) {
+      return { ok: false, reason: 'expired' };
+    }
+    return {
+      ok: true,
+      record: {
+        schemaVersion: SCHEMA_VERSION,
+        policyVersion: parsed.policyVersion,
+        decidedAt: parsed.decidedAt,
+        expiresAt: parsed.expiresAt,
+        choices: normalizeChoices(parsed.choices, manifest)
+      }
+    };
+  }
+
+  function recordsEqual(left, right) {
+    return JSON.stringify(left) === JSON.stringify(right);
+  }
+
+  function createConsentManager(options) {
+    var opts = options || {};
+    var manifest = normalizeManifest(opts.manifest);
+    var storage = opts.storage;
+    var clock = opts.clock || { now: function () { return new Date(); } };
+    var timers = opts.timers || {
+      setTimeout: function (fn, ms) { return setTimeout(fn, ms); },
+      clearTimeout: function (id) { clearTimeout(id); }
+    };
+    var eventTarget = opts.eventTarget || null;
+    var onListenerError = typeof opts.onListenerError === 'function' ? opts.onListenerError : null;
+    var listeners = [];
+    var memoryRecord = null;
+    var staleRaw = null;
+    var staleUnknown = false;
+    var lastKnownRaw = null;
+    var generation = 0;
+    var disposed = false;
+    var expiryTimer = null;
+    var current = undecided(manifest, generation, 'missing', 'none');
+
+    function reportListenerError(err) {
+      if (onListenerError) {
+        try {
+          onListenerError(err);
+        } catch (ignored) {}
+        return;
+      }
+      if (typeof console !== 'undefined' && typeof console.error === 'function') {
+        console.error(err);
+      }
+    }
+
+    function emit() {
+      listeners.slice().forEach(function (listener) {
+        try {
+          listener(snapshot(current));
+        } catch (err) {
+          reportListenerError(err);
+        }
+      });
+    }
+
+    function clearExpiryTimer() {
+      if (expiryTimer != null) {
+        timers.clearTimeout(expiryTimer);
+        expiryTimer = null;
+      }
+    }
+
+    function scheduleExpiry() {
+      clearExpiryTimer();
+      if (disposed || current.status !== 'decided' || !current.expiresAt) {
+        return;
+      }
+      var now;
+      try {
+        now = nowDate(clock);
+      } catch (err) {
+        return;
+      }
+      var delay = Date.parse(current.expiresAt) - now.getTime();
+      if (!isFinite(delay)) {
+        return;
+      }
+      if (delay < 0) {
+        delay = 0;
+      }
+      if (delay > 2147483647) {
+        delay = 2147483647;
+      }
+      expiryTimer = timers.setTimeout(function () {
+        expiryTimer = null;
+        ensureFresh(true);
+        scheduleExpiry();
+      }, delay);
+      if (expiryTimer && typeof expiryTimer.unref === 'function') {
+        expiryTimer.unref();
+      }
+    }
+
+    function applyDecision(next, shouldEmit) {
+      current = next;
+      scheduleExpiry();
+      if (shouldEmit !== false) {
+        emit();
+      }
+      return snapshot(current);
+    }
+
+    function readRaw() {
+      if (!storage || typeof storage.getItem !== 'function') {
+        throw new Error('storage-unavailable');
+      }
+      var raw = storage.getItem(STORAGE_KEY);
+      lastKnownRaw = raw;
+      return raw;
+    }
+
+    function writeRecord(record) {
+      if (!storage || typeof storage.setItem !== 'function') {
+        throw new Error('storage-unavailable');
+      }
+      storage.setItem(STORAGE_KEY, JSON.stringify(record));
+    }
+
+    function removeOwnedRecord() {
+      if (storage && typeof storage.removeItem === 'function') {
+        try {
+          storage.removeItem(STORAGE_KEY);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+      return false;
+    }
+
+    function currentStillFresh(now) {
+      if (current.status !== 'decided') {
+        return true;
+      }
+      var decidedAt = parseUtc(current.decidedAt);
+      var expiresAt = parseUtc(current.expiresAt);
+      if (!decidedAt || !expiresAt) {
+        return false;
+      }
+      if (now.getTime() < decidedAt.getTime()) {
+        return false;
+      }
+      return now.getTime() < expiresAt.getTime();
+    }
+
+    function ensureFresh(shouldEmit) {
+      if (disposed) {
+        return snapshot(current);
+      }
+      var now;
+      try {
+        now = nowDate(clock);
+      } catch (err) {
+        if (current.status === 'decided' || current.reason !== 'clock') {
+          generation += 1;
+          memoryRecord = null;
+          staleRaw = null;
+          staleUnknown = false;
+          return applyDecision(undecided(manifest, generation, 'clock', 'none'), shouldEmit);
+        }
+        return snapshot(current);
+      }
+      if (!currentStillFresh(now)) {
+        generation += 1;
+        memoryRecord = null;
+        staleRaw = null;
+        staleUnknown = false;
+        return applyDecision(undecided(manifest, generation, now.getTime() < Date.parse(current.decidedAt || 0) ? 'clock' : 'expired', 'none'), shouldEmit);
+      }
+      return snapshot(current);
+    }
+
+    function readDecision(shouldEmit) {
+      generation += 1;
+      var now;
+      try {
+        now = nowDate(clock);
+      } catch (err) {
+        memoryRecord = null;
+        staleRaw = null;
+        staleUnknown = false;
+        return applyDecision(undecided(manifest, generation, 'clock', 'none'), shouldEmit);
+      }
+
+      var raw;
+      var readFailed = false;
+      try {
+        raw = readRaw();
+      } catch (err) {
+        readFailed = true;
+        raw = null;
+      }
+
+      if (memoryRecord) {
+        var memoryCheck = validateRecord(memoryRecord, manifest, now);
+        if (!memoryCheck.ok) {
+          memoryRecord = null;
+          staleRaw = null;
+          staleUnknown = false;
+        } else if (readFailed || raw == null || raw === '' || raw === staleRaw) {
+          return applyDecision(decidedSnapshot(memoryCheck.record, generation, 'memory', 'memory'), shouldEmit);
+        } else {
+          var external = validateRecord(raw, manifest, now);
+          if (!external.ok) {
+            return applyDecision(decidedSnapshot(memoryCheck.record, generation, 'memory', 'memory'), shouldEmit);
+          }
+          if (recordsEqual(external.record, memoryCheck.record)) {
+            memoryRecord = null;
+            staleRaw = null;
+            staleUnknown = false;
+            return applyDecision(decidedSnapshot(external.record, generation, 'stored', 'storage'), shouldEmit);
+          }
+          var externalIsNewer = Date.parse(external.record.decidedAt) > Date.parse(memoryCheck.record.decidedAt);
+          if (staleUnknown && !externalIsNewer) {
+            return applyDecision(decidedSnapshot(memoryCheck.record, generation, 'memory', 'memory'), shouldEmit);
+          }
+          memoryRecord = null;
+          staleRaw = null;
+          staleUnknown = false;
+          return applyDecision(decidedSnapshot(external.record, generation, 'stored', 'storage'), shouldEmit);
+        }
+      }
+
+      if (readFailed) {
+        return applyDecision(undecided(manifest, generation, 'storage-error', 'none'), shouldEmit);
+      }
+
+      var validated = validateRecord(raw, manifest, now);
+      if (!validated.ok) {
+        return applyDecision(undecided(manifest, generation, validated.reason, 'none'), shouldEmit);
+      }
+
+      return applyDecision(decidedSnapshot(validated.record, generation, 'stored', 'storage'), shouldEmit);
+    }
+
+    function onStorage(event) {
+      if (disposed) {
+        return;
+      }
+      if (event && event.key && event.key !== STORAGE_KEY) {
+        return;
+      }
+      readDecision(true);
+    }
+
+    function onPageShow() {
+      if (!disposed) {
+        readDecision(true);
+      }
+    }
+
+    function onVisibility() {
+      if (disposed) {
+        return;
+      }
+      if (!eventTarget || eventTarget.visibilityState === 'visible' || typeof eventTarget.visibilityState === 'undefined') {
+        readDecision(true);
+      }
+    }
+
+    if (eventTarget && typeof eventTarget.addEventListener === 'function') {
+      eventTarget.addEventListener('storage', onStorage);
+      eventTarget.addEventListener('pageshow', onPageShow);
+      eventTarget.addEventListener('visibilitychange', onVisibility);
+    }
+
+    readDecision(false);
+
+    return {
+      getDecision: function () {
+        ensureFresh(true);
+        return snapshot(current);
+      },
+      getGeneration: function () {
+        return generation;
+      },
+      isCurrentGeneration: function (value) {
+        ensureFresh(true);
+        return disposed !== true && value === generation;
+      },
+      isAllowed: function (purpose, provider) {
+        ensureFresh(true);
+        if (disposed) {
+          return false;
+        }
+        if (PURPOSES.indexOf(purpose) === -1) {
+          return false;
+        }
+        if (manifest.availablePurposes[purpose] !== true) {
+          return false;
+        }
+        if (current.status !== 'decided' || current.choices[purpose] !== true) {
+          return false;
+        }
+        if (provider == null || provider === '') {
+          return true;
+        }
+        return manifest.providers[purpose].indexOf(provider) !== -1;
+      },
+      commit: function (action, choices) {
+        if (disposed) {
+          throw new Error('disposed');
+        }
+        if (!Object.prototype.hasOwnProperty.call(ACTIONS, action)) {
+          throw new Error('invalid-action');
+        }
+        var now = nowDate(clock);
+        var nextChoices = defaultChoices();
+        if (action === 'acceptAvailable') {
+          nextChoices = normalizeChoices(manifest.availablePurposes, manifest);
+        } else if (action === 'saveChoices') {
+          nextChoices = normalizeChoices(choices, manifest);
+        }
+        var record = {
+          schemaVersion: SCHEMA_VERSION,
+          policyVersion: manifest.policyVersion,
+          decidedAt: isoUtc(now),
+          expiresAt: isoUtc(new Date(now.getTime() + TTL_MS)),
+          choices: nextChoices
+        };
+        var persistence = 'storage';
+        var reason = 'stored';
+        var previousRaw = lastKnownRaw;
+        var previousReadFailed = false;
+        try {
+          previousRaw = readRaw();
+        } catch (err) {
+          previousReadFailed = true;
+          previousRaw = lastKnownRaw;
+        }
+        try {
+          writeRecord(record);
+          memoryRecord = null;
+          staleRaw = null;
+          staleUnknown = false;
+          lastKnownRaw = JSON.stringify(record);
+        } catch (err) {
+          memoryRecord = record;
+          staleRaw = previousRaw;
+          staleUnknown = previousReadFailed;
+          persistence = 'memory';
+          reason = 'memory';
+          if (removeOwnedRecord()) {
+            lastKnownRaw = null;
+            staleRaw = null;
+            staleUnknown = false;
+          }
+        }
+        generation += 1;
+        return applyDecision(decidedSnapshot(record, generation, reason, persistence), true);
+      },
+      subscribe: function (listener) {
+        if (typeof listener !== 'function') {
+          throw new Error('invalid-listener');
+        }
+        listeners.push(listener);
+        return function () {
+          listeners = listeners.filter(function (item) { return item !== listener; });
+        };
+      },
+      revalidate: function () {
+        if (disposed) {
+          return snapshot(current);
+        }
+        return readDecision(true);
+      },
+      dispose: function () {
+        if (disposed) {
+          return;
+        }
+        disposed = true;
+        generation += 1;
+        memoryRecord = null;
+        staleRaw = null;
+        staleUnknown = false;
+        lastKnownRaw = null;
+        clearExpiryTimer();
+        listeners = [];
+        current = undecided(manifest, generation, 'disposed', 'none');
+        if (eventTarget && typeof eventTarget.removeEventListener === 'function') {
+          eventTarget.removeEventListener('storage', onStorage);
+          eventTarget.removeEventListener('pageshow', onPageShow);
+          eventTarget.removeEventListener('visibilitychange', onVisibility);
+        }
+      },
+      getManifest: function () {
+        return clone(manifest);
+      }
+    };
+  }
+
+  return {
+    STORAGE_KEY: STORAGE_KEY,
+    SCHEMA_VERSION: SCHEMA_VERSION,
+    TTL_MS: TTL_MS,
+    PURPOSES: PURPOSES.slice(),
+    defaultChoices: defaultChoices,
+    normalizeManifest: normalizeManifest,
+    validateRecord: validateRecord,
+    createConsentManager: createConsentManager
+  };
+});
+
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+/**
+ * Consent-aware preferences store.
+ * Optional keys are persisted only for a stored decision and a permitted purpose.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  root.ILConsent = Object.assign(root.ILConsent || {}, api);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function isObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function clone(value) {
+    return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+  }
+
+  function decisionKey(decision) {
+    return JSON.stringify({
+      status: decision.status,
+      reason: decision.reason,
+      persistence: decision.persistence,
+      decidedAt: decision.decidedAt,
+      expiresAt: decision.expiresAt,
+      choices: decision.choices
+    });
+  }
+
+  function createPreferencesStore(options) {
+    var opts = options || {};
+    var consent = opts.consent;
+    var storage = opts.storage;
+    var definitions = Array.isArray(opts.definitions) ? opts.definitions.slice() : [];
+    var memory = {};
+    var pending = {};
+    var accessLog = [];
+    var unsubscribe = null;
+    var disposed = false;
+    var lastDecisionKey = null;
+
+    if (!consent || typeof consent.isAllowed !== 'function' || typeof consent.getDecision !== 'function') {
+      throw new Error('invalid-consent');
+    }
+
+    function definitionFor(key) {
+      for (var i = 0; i < definitions.length; i += 1) {
+        if (definitions[i].key === key) {
+          return definitions[i];
+        }
+      }
+      return null;
+    }
+
+    function log(op, key, allowed) {
+      accessLog.push({ op: op, key: key, allowed: allowed === true });
+    }
+
+    function cancelPending(key) {
+      if (pending[key]) {
+        clearTimeout(pending[key].timer);
+        delete pending[key];
+      }
+    }
+
+    function cancelAllPending() {
+      Object.keys(pending).forEach(cancelPending);
+    }
+
+    function currentDecision() {
+      return consent.getDecision();
+    }
+
+    function purposeAllowed(definition) {
+      return consent.isAllowed(definition.purpose) === true;
+    }
+
+    function canPersist(definition) {
+      var decision = currentDecision();
+      return decision.status === 'decided'
+        && decision.persistence === 'storage'
+        && purposeAllowed(definition);
+    }
+
+    function envelopeExpiry(decision) {
+      return decision.expiresAt || null;
+    }
+
+    function readOwned(definition) {
+      log('read', definition.key, true);
+      if (!storage || typeof storage.getItem !== 'function') {
+        return undefined;
+      }
+      var raw;
+      try {
+        raw = storage.getItem(definition.key);
+      } catch (err) {
+        return undefined;
+      }
+      if (raw == null) {
+        return undefined;
+      }
+      var parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        return undefined;
+      }
+      var decision = currentDecision();
+      if (!isObject(parsed)
+        || parsed.schemaVersion !== definition.schemaVersion
+        || parsed.policyVersion !== decision.policyVersion
+        || typeof parsed.expiresAt !== 'string') {
+        return undefined;
+      }
+      if (decision.expiresAt && parsed.expiresAt !== decision.expiresAt) {
+        return undefined;
+      }
+      if (decision.status !== 'decided' || parsed.expiresAt !== decision.expiresAt) {
+        return undefined;
+      }
+      if (typeof definition.validate === 'function' && definition.validate(parsed.value) !== true) {
+        return undefined;
+      }
+      return parsed.value;
+    }
+
+    function writeOwned(definition, value) {
+      log('write', definition.key, true);
+      if (!storage || typeof storage.setItem !== 'function') {
+        return false;
+      }
+      var decision = currentDecision();
+      try {
+        storage.setItem(definition.key, JSON.stringify({
+          schemaVersion: definition.schemaVersion,
+          policyVersion: decision.policyVersion,
+          expiresAt: envelopeExpiry(decision),
+          value: value
+        }));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function removeOwnedKey(definition) {
+      log('remove', definition.key, canPersist(definition));
+      if (storage && typeof storage.removeItem === 'function') {
+        try {
+          storage.removeItem(definition.key);
+        } catch (err) {}
+      }
+    }
+
+    function dropPersistedCache(definition) {
+      cancelPending(definition.key);
+      delete memory[definition.key];
+      removeOwnedKey(definition);
+    }
+
+    function handleDecision(decision) {
+      var nextKey = decisionKey(decision);
+      if (nextKey === lastDecisionKey) {
+        return;
+      }
+      var previous = lastDecisionKey ? JSON.parse(lastDecisionKey) : null;
+      lastDecisionKey = nextKey;
+      definitions.forEach(function (definition) {
+        var wasAllowed = previous
+          && previous.status === 'decided'
+          && previous.choices
+          && previous.choices[definition.purpose] === true
+          && previous.persistence === 'storage';
+        var nowAllowed = canPersist(definition);
+        if (wasAllowed && !nowAllowed) {
+          dropPersistedCache(definition);
+        } else if (!nowAllowed) {
+          cancelPending(definition.key);
+        }
+        if (decision.status !== 'decided' && (decision.reason === 'expired' || decision.reason === 'policy' || decision.reason === 'schema' || decision.reason === 'clock')) {
+          removeOwnedKey(definition);
+          delete memory[definition.key];
+        }
+      });
+    }
+
+    function cleanupInvalidOwnedKeys() {
+      var decision = currentDecision();
+      if (decision.status === 'decided') {
+        return;
+      }
+      if (decision.reason === 'expired' || decision.reason === 'policy' || decision.reason === 'schema' || decision.reason === 'clock') {
+        definitions.forEach(function (definition) {
+          removeOwnedKey(definition);
+        });
+      }
+    }
+
+    cleanupInvalidOwnedKeys();
+    lastDecisionKey = decisionKey(currentDecision());
+    unsubscribe = consent.subscribe(handleDecision);
+
+    return {
+      get: function (key) {
+        if (disposed) {
+          return undefined;
+        }
+        var definition = definitionFor(key);
+        if (!definition) {
+          return undefined;
+        }
+        if (!canPersist(definition)) {
+          log('read-blocked', key, false);
+          return Object.prototype.hasOwnProperty.call(memory, key) ? clone(memory[key]) : undefined;
+        }
+        if (Object.prototype.hasOwnProperty.call(memory, key)) {
+          return clone(memory[key]);
+        }
+        var stored = readOwned(definition);
+        if (stored !== undefined) {
+          memory[key] = stored;
+        }
+        return clone(stored);
+      },
+      set: function (key, value) {
+        if (disposed) {
+          throw new Error('disposed');
+        }
+        var definition = definitionFor(key);
+        if (!definition) {
+          throw new Error('unknown-key');
+        }
+        if (typeof definition.validate === 'function' && definition.validate(value) !== true) {
+          throw new Error('invalid-value');
+        }
+        cancelPending(key);
+        memory[key] = clone(value);
+        if (!canPersist(definition)) {
+          log('write-blocked', key, false);
+          return { persisted: false, memory: true };
+        }
+        return { persisted: writeOwned(definition, value), memory: true };
+      },
+      setLater: function (key, value, delayMs) {
+        if (disposed) {
+          throw new Error('disposed');
+        }
+        var definition = definitionFor(key);
+        if (!definition) {
+          throw new Error('unknown-key');
+        }
+        if (typeof definition.validate === 'function' && definition.validate(value) !== true) {
+          throw new Error('invalid-value');
+        }
+        var captured = clone(value);
+        var generation = consent.getGeneration();
+        cancelPending(key);
+        if (!canPersist(definition)) {
+          memory[key] = captured;
+          log('write-blocked', key, false);
+          return;
+        }
+        pending[key] = {
+          timer: setTimeout(function () {
+            delete pending[key];
+            if (disposed || !consent.isCurrentGeneration(generation) || !canPersist(definition)) {
+              log('write-blocked', key, false);
+              return;
+            }
+            memory[key] = clone(captured);
+            writeOwned(definition, captured);
+          }, delayMs || 0)
+        };
+        if (pending[key].timer && typeof pending[key].timer.unref === 'function') {
+          pending[key].timer.unref();
+        }
+      },
+      remove: function (key) {
+        var definition = definitionFor(key);
+        if (!definition) {
+          return;
+        }
+        cancelPending(definition.key);
+        delete memory[definition.key];
+        removeOwnedKey(definition);
+      },
+      clearPurpose: function (purpose) {
+        definitions.forEach(function (definition) {
+          if (definition.purpose === purpose) {
+            cancelPending(definition.key);
+            delete memory[definition.key];
+            removeOwnedKey(definition);
+          }
+        });
+      },
+      getAccessLog: function () {
+        return accessLog.slice();
+      },
+      dispose: function () {
+        disposed = true;
+        cancelAllPending();
+        if (unsubscribe) {
+          unsubscribe();
+          unsubscribe = null;
+        }
+      }
+    };
+  }
+
+  function createMediaGate(options) {
+    var consent = (options || {}).consent;
+    var allowedItems = {};
+    var lastDecisionKey = null;
+    var unsubscribe = null;
+    var disposed = false;
+    if (!consent || typeof consent.getManifest !== 'function' || typeof consent.getDecision !== 'function') {
+      throw new Error('invalid-consent');
+    }
+
+    function providerAllowed(provider) {
+      var manifest = consent.getManifest();
+      if (!manifest.availablePurposes || manifest.availablePurposes.media !== true) {
+        return false;
+      }
+      if (typeof provider !== 'string' || !provider) {
+        return false;
+      }
+      return (manifest.providers.media || []).indexOf(provider) !== -1;
+    }
+
+    function itemKey(itemId, provider) {
+      return provider + ':' + itemId;
+    }
+
+    function authorityUsable(decision) {
+      return disposed !== true && decision && decision.reason !== 'disposed';
+    }
+
+    function syncDecision(decision) {
+      var next = decision || consent.getDecision();
+      if (!authorityUsable(next)) {
+        allowedItems = {};
+        lastDecisionKey = decisionKey(next);
+        return next;
+      }
+      var nextKey = decisionKey(next);
+      if (nextKey === lastDecisionKey) {
+        return next;
+      }
+      lastDecisionKey = nextKey;
+      var expiredOrInvalid = next.status !== 'decided';
+      var explicitDenial = next.status === 'decided' && next.choices.media !== true;
+      if (expiredOrInvalid || explicitDenial) {
+        allowedItems = {};
+      }
+      return next;
+    }
+
+    lastDecisionKey = decisionKey(consent.getDecision());
+    unsubscribe = consent.subscribe(syncDecision);
+
+    return {
+      requestItem: function (itemId, provider) {
+        if (typeof itemId !== 'string' || !itemId) {
+          throw new Error('invalid-item');
+        }
+        var decision = syncDecision();
+        if (!authorityUsable(decision) || !providerAllowed(provider)) {
+          return { itemId: itemId, provider: provider || null, allowed: false, globalDecisionChanged: false };
+        }
+        allowedItems[itemKey(itemId, provider)] = true;
+        return { itemId: itemId, provider: provider, allowed: true, globalDecisionChanged: false };
+      },
+      isItemAllowed: function (itemId, provider) {
+        var decision = syncDecision();
+        if (!authorityUsable(decision) || !providerAllowed(provider)) {
+          return false;
+        }
+        return allowedItems[itemKey(itemId, provider)] === true;
+      },
+      dispose: function () {
+        disposed = true;
+        allowedItems = {};
+        if (unsubscribe) {
+          unsubscribe();
+          unsubscribe = null;
+        }
+      }
+    };
+  }
+
+  function createMediaAdapter(options) {
+    var opts = options || {};
+    var gate = opts.gate;
+    var started = {};
+    if (!gate || typeof gate.isItemAllowed !== 'function') {
+      throw new Error('invalid-gate');
+    }
+    return {
+      start: function (itemId, provider) {
+        if (!gate.isItemAllowed(itemId, provider)) {
+          return { started: false };
+        }
+        var key = provider + ':' + itemId;
+        if (started[key] === true) {
+          return { started: true };
+        }
+        started[key] = true;
+        if (typeof opts.onStart === 'function') {
+          opts.onStart(itemId, provider);
+        }
+        return { started: true };
+      },
+      stop: function (itemId, provider) {
+        var key = provider + ':' + itemId;
+        if (started[key] !== true) {
+          return;
+        }
+        delete started[key];
+        if (typeof opts.onStop === 'function') {
+          opts.onStop(itemId, provider);
+        }
+      },
+      cancel: function (itemId, provider) {
+        this.stop(itemId, provider);
+      },
+      isStarted: function (itemId, provider) {
+        return started[provider + ':' + itemId] === true;
+      }
+    };
+  }
+
+  return {
+    createPreferencesStore: createPreferencesStore,
+    createMediaGate: createMediaGate,
+    createMediaAdapter: createMediaAdapter
+  };
+});
+
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+/**
+ * Reusable Consent V1 banner and settings UI.
+ * No external assets or network requests.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  root.ILConsent = Object.assign(root.ILConsent || {}, api);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var DEFAULT_COPY = {
+    banner: 'Necessary technologies deliver this site. Optional preferences and media stay off until you choose. You can change this later.',
+    accept: 'Accept all',
+    reject: 'Reject all',
+    manage: 'Manage preferences',
+    save: 'Save choices',
+    cancel: 'Cancel',
+    settingsTitle: 'Privacy and cookie settings',
+    footer: 'Privacy & cookie settings',
+    noticeMissing: 'Privacy notice copy is a release blocker and is not published here.',
+    noticeLink: 'Privacy notice',
+    purposes: {
+      preferences: 'Remember optional interface settings on this device.',
+      rememberObserverLocation: 'Remember the selected observer location on this device.',
+      media: 'Load optional external media from named providers.'
+    }
+  };
+
+  function decisionKey(decision) {
+    return JSON.stringify({
+      status: decision.status,
+      decidedAt: decision.decidedAt,
+      expiresAt: decision.expiresAt,
+      choices: decision.choices
+    });
+  }
+
+  function createConsentUI(options) {
+    var opts = options || {};
+    var consent = opts.consent;
+    var doc = opts.document;
+    var copy = Object.assign({}, DEFAULT_COPY, opts.copy || {});
+    copy.purposes = Object.assign({}, DEFAULT_COPY.purposes, (opts.copy && opts.copy.purposes) || {});
+    var footerHost = opts.footerHost || (doc && doc.body);
+    var noticeHref = opts.noticeHref || null;
+    var banner;
+    var settings;
+    var footerButton;
+    var unsubscribe;
+    var lastSyncedKey = null;
+    var settingsOpen = false;
+    var lastTrigger = null;
+
+    if (!consent || !doc) {
+      throw new Error('invalid-ui');
+    }
+
+    function el(tag, attrs, text) {
+      var node = doc.createElement(tag);
+      Object.keys(attrs || {}).forEach(function (name) {
+        if (name === 'className') {
+          node.className = attrs[name];
+        } else {
+          node.setAttribute(name, attrs[name]);
+        }
+      });
+      if (text) {
+        node.textContent = text;
+      }
+      return node;
+    }
+
+    function availablePurposes() {
+      var manifest = consent.getManifest();
+      return Object.keys(manifest.availablePurposes).filter(function (purpose) {
+        return manifest.availablePurposes[purpose] === true;
+      });
+    }
+
+    function purposeLabel(purpose) {
+      var manifest = consent.getManifest();
+      var base = copy.purposes[purpose] || purpose;
+      if (purpose === 'media' && manifest.providers && manifest.providers.media && manifest.providers.media.length) {
+        return base + ' Providers: ' + manifest.providers.media.join(', ') + '.';
+      }
+      return base;
+    }
+
+    function focusableSettings() {
+      if (typeof settings.querySelectorAll === 'function') {
+        return Array.prototype.slice.call(settings.querySelectorAll('input,button,a'));
+      }
+      var first = settings.querySelector('input,button');
+      return first ? [first] : [];
+    }
+
+    function renderBanner() {
+      banner = el('section', {
+        className: 'il-consent-banner',
+        role: 'dialog',
+        'aria-modal': 'false',
+        'aria-labelledby': 'il-consent-banner-title'
+      });
+      banner.appendChild(el('h2', { id: 'il-consent-banner-title' }, 'Optional features'));
+      banner.appendChild(el('p', {}, copy.banner));
+      var actions = el('div', { className: 'il-consent-actions' });
+      var accept = el('button', { type: 'button', 'data-action': 'acceptAvailable' }, copy.accept);
+      var reject = el('button', { type: 'button', 'data-action': 'rejectAll' }, copy.reject);
+      var manage = el('button', { type: 'button', 'data-action': 'manage' }, copy.manage);
+      accept.addEventListener('click', function () { consent.commit('acceptAvailable'); });
+      reject.addEventListener('click', function () { consent.commit('rejectAll'); });
+      manage.addEventListener('click', function () { openSettings(manage); });
+      actions.appendChild(accept);
+      actions.appendChild(reject);
+      actions.appendChild(manage);
+      banner.appendChild(actions);
+      doc.body.appendChild(banner);
+    }
+
+    function renderSettings() {
+      settings = el('section', {
+        className: 'il-consent-settings',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-labelledby': 'il-consent-settings-title',
+        hidden: 'hidden'
+      });
+      settings.appendChild(el('h2', { id: 'il-consent-settings-title' }, copy.settingsTitle));
+      if (noticeHref) {
+        var link = el('a', { href: noticeHref, 'data-notice': 'privacy' }, copy.noticeLink);
+        settings.appendChild(link);
+      } else {
+        settings.appendChild(el('p', { 'data-notice': 'missing' }, copy.noticeMissing));
+      }
+      availablePurposes().forEach(function (purpose) {
+        var row = el('label', { className: 'il-consent-purpose' });
+        var input = el('input', {
+          type: 'checkbox',
+          'data-purpose': purpose
+        });
+        input.checked = false;
+        row.appendChild(input);
+        row.appendChild(el('span', {}, purposeLabel(purpose)));
+        settings.appendChild(row);
+      });
+      var actions = el('div', { className: 'il-consent-actions' });
+      var save = el('button', { type: 'button', 'data-action': 'saveChoices' }, copy.save);
+      var reject = el('button', { type: 'button', 'data-action': 'rejectAll' }, copy.reject);
+      var accept = el('button', { type: 'button', 'data-action': 'acceptAvailable' }, copy.accept);
+      var cancel = el('button', { type: 'button', 'data-action': 'cancelSettings' }, copy.cancel);
+      save.addEventListener('click', function () {
+        var choices = {};
+        availablePurposes().forEach(function (purpose) {
+          var input = settings.querySelector('[data-purpose="' + purpose + '"]');
+          choices[purpose] = !!(input && input.checked);
+        });
+        consent.commit('saveChoices', choices);
+        closeSettings();
+      });
+      reject.addEventListener('click', function () {
+        consent.commit('rejectAll');
+        closeSettings();
+      });
+      accept.addEventListener('click', function () {
+        consent.commit('acceptAvailable');
+        closeSettings();
+      });
+      cancel.addEventListener('click', closeSettings);
+      actions.appendChild(save);
+      actions.appendChild(reject);
+      actions.appendChild(accept);
+      actions.appendChild(cancel);
+      settings.appendChild(actions);
+      settings.addEventListener('keydown', onSettingsKey);
+      doc.body.appendChild(settings);
+    }
+
+    function applyDecisionToDraft(decision) {
+      availablePurposes().forEach(function (purpose) {
+        var input = settings.querySelector('[data-purpose="' + purpose + '"]');
+        if (input) {
+          input.checked = decision.status === 'decided' && decision.choices[purpose] === true;
+        }
+      });
+    }
+
+    function sync(decision) {
+      var next = decision || consent.getDecision();
+      var nextKey = decisionKey(next);
+      if (next.status === 'undecided') {
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+      if (settingsOpen && nextKey === lastSyncedKey) {
+        return;
+      }
+      applyDecisionToDraft(next);
+      lastSyncedKey = nextKey;
+    }
+
+    function openSettings(trigger) {
+      lastTrigger = trigger || footerButton;
+      settings.hidden = false;
+      settingsOpen = true;
+      applyDecisionToDraft(consent.getDecision());
+      lastSyncedKey = decisionKey(consent.getDecision());
+      var first = settings.querySelector('input,button');
+      if (first && typeof first.focus === 'function') {
+        first.focus();
+      }
+    }
+
+    function closeSettings() {
+      settings.hidden = true;
+      settingsOpen = false;
+      applyDecisionToDraft(consent.getDecision());
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      } else if (footerButton && typeof footerButton.focus === 'function') {
+        footerButton.focus();
+      }
+    }
+
+    function onSettingsKey(event) {
+      if (!settingsOpen || !event) {
+        return;
+      }
+      if (event.key === 'Escape') {
+        if (typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        closeSettings();
+        return;
+      }
+      if (event.key !== 'Tab') {
+        return;
+      }
+      var nodes = focusableSettings();
+      if (!nodes.length) {
+        return;
+      }
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      var active = doc.activeElement;
+      if (event.shiftKey && active === first) {
+        if (typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        if (typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        first.focus();
+      }
+    }
+
+    renderBanner();
+    renderSettings();
+    footerButton = el('button', {
+      type: 'button',
+      className: 'il-consent-footer-button',
+      'data-action': 'open-settings'
+    }, copy.footer);
+    footerButton.addEventListener('click', function () { openSettings(footerButton); });
+    footerHost.appendChild(footerButton);
+    unsubscribe = consent.subscribe(sync);
+    sync();
+
+    return {
+      openSettings: function () { openSettings(footerButton); },
+      closeSettings: closeSettings,
+      getBanner: function () { return banner; },
+      getSettings: function () { return settings; },
+      dispose: function () {
+        if (unsubscribe) {
+          unsubscribe();
+        }
+        [banner, settings, footerButton].forEach(function (node) {
+          if (node && node.parentNode) {
+            node.parentNode.removeChild(node);
+          }
+        });
+      }
+    };
+  }
+
+  return {
+    createConsentUI: createConsentUI
+  };
+});
+
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+(function (root) {
+  "use strict";
+
+  var SETTINGS_KEY = "rot-ui-settings";
+  var LEGACY_VIEW_KEY = "rot-view";
+  var LEGACY_TAB_KEY = "rot-sidebar-tab";
+  var DEFAULT_VIEW = "cards";
+  var DEFAULT_TAB = "sidebartab2";
+  var VALID_VIEWS = { cards: true, feed: true };
+  var VALID_TABS = { sidebartab2: true, sidebartab3: true };
+
+  var COPY = {
+    banner:
+      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив» включается только по вашему выбору. Решение можно изменить позже.",
+    accept: "Принять",
+    reject: "Отклонить",
+    manage: "Настроить",
+    save: "Сохранить",
+    cancel: "Отмена",
+    settingsTitle: "Настройки конфиденциальности",
+    footer: "Настройки конфиденциальности",
+    noticeMissing: "Уведомление о конфиденциальности недоступно.",
+    noticeLink: "Уведомление о конфиденциальности",
+    purposes: {
+      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве."
+    }
+  };
+
+  function resolveStorage() {
+    try {
+      return root.localStorage;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function readManifest() {
+    var node = document.getElementById("il-consent-manifest");
+    if (!node) {
+      throw new Error("missing-manifest");
+    }
+    return JSON.parse(node.textContent);
+  }
+
+  function isValidView(value) {
+    return typeof value === "string" && VALID_VIEWS[value] === true;
+  }
+
+  function isValidTab(value) {
+    return typeof value === "string" && VALID_TABS[value] === true;
+  }
+
+  function isSettingsObject(value) {
+    return (
+      value !== null &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      isValidView(value.view) &&
+      isValidTab(value.sidebarTab)
+    );
+  }
+
+  function readLegacyValue(storage, key, validator) {
+    if (!storage || typeof storage.getItem !== "function") {
+      return null;
+    }
+    try {
+      var raw = storage.getItem(key);
+      return validator(raw) ? raw : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function clearLegacyKeys(storage) {
+    if (!storage || typeof storage.removeItem !== "function") {
+      return;
+    }
+    try {
+      storage.removeItem(LEGACY_VIEW_KEY);
+      storage.removeItem(LEGACY_TAB_KEY);
+    } catch (err) {}
+  }
+
+  function noticeNode() {
+    return document.getElementById("rot-privacy-notice");
+  }
+
+  function isNoticeTrigger(target) {
+    var node = target;
+    while (node && node !== document) {
+      if (node.getAttribute) {
+        if (node.getAttribute("data-notice") === "privacy") {
+          return true;
+        }
+        if (node.getAttribute("href") === "#rot-privacy-notice") {
+          return true;
+        }
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function openPrivacyNotice(event) {
+    var notice = noticeNode();
+    if (!notice) {
+      return false;
+    }
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    notice.hidden = false;
+    return true;
+  }
+
+  function closePrivacyNotice() {
+    var notice = noticeNode();
+    if (notice) {
+      notice.hidden = true;
+    }
+  }
+
+  function createRuntime(options) {
+    var opts = options || {};
+    var storage = Object.prototype.hasOwnProperty.call(opts, "storage")
+      ? opts.storage
+      : resolveStorage();
+    var api = root.ILConsent;
+    if (!api || typeof api.createConsentManager !== "function") {
+      throw new Error("missing-consent-vendor");
+    }
+
+    var consent = api.createConsentManager({
+      manifest: opts.manifest || readManifest(),
+      storage: storage,
+      clock: opts.clock || { now: function () { return new Date(); } },
+      eventTarget: opts.eventTarget === undefined ? root : opts.eventTarget
+    });
+    var vendorCommit = consent.commit.bind(consent);
+    var store = api.createPreferencesStore({
+      consent: consent,
+      storage: storage,
+      definitions: [
+        {
+          key: SETTINGS_KEY,
+          purpose: "preferences",
+          schemaVersion: 1,
+          validate: isSettingsObject
+        }
+      ]
+    });
+    var live = {
+      view: DEFAULT_VIEW,
+      sidebarTab: DEFAULT_TAB
+    };
+    var session = {
+      viewChanged: false,
+      tabChanged: false
+    };
+    var lastWritePersisted = false;
+
+    function canRestore() {
+      var decision = consent.getDecision();
+      return (
+        decision.status === "decided" &&
+        decision.choices.preferences === true &&
+        decision.persistence === "storage"
+      );
+    }
+
+    function currentSettings() {
+      return { view: live.view, sidebarTab: live.sidebarTab };
+    }
+
+    function persistLiveSettings() {
+      if (!consent.isAllowed("preferences")) {
+        lastWritePersisted = false;
+        return { persisted: false, memory: false };
+      }
+      var write = store.set(SETTINGS_KEY, currentSettings());
+      lastWritePersisted = write.persisted === true;
+      return write;
+    }
+
+    function restoreAuthorizedSettings() {
+      if (!canRestore()) {
+        return currentSettings();
+      }
+      var stored = store.get(SETTINGS_KEY);
+      if (!isSettingsObject(stored)) {
+        return currentSettings();
+      }
+      if (!session.viewChanged) {
+        live.view = stored.view;
+      }
+      if (!session.tabChanged) {
+        live.sidebarTab = stored.sidebarTab;
+      }
+      return currentSettings();
+    }
+
+    function migrateLegacyIfNeeded() {
+      var next = currentSettings();
+      if (!session.viewChanged) {
+        var legacyView = readLegacyValue(storage, LEGACY_VIEW_KEY, isValidView);
+        if (legacyView) {
+          next.view = legacyView;
+        }
+      }
+      if (!session.tabChanged) {
+        var legacyTab = readLegacyValue(storage, LEGACY_TAB_KEY, isValidTab);
+        if (legacyTab) {
+          next.sidebarTab = legacyTab;
+        }
+      }
+      live.view = next.view;
+      live.sidebarTab = next.sidebarTab;
+      return next;
+    }
+
+    function applyLiveView() {
+      if (typeof root.rotApplyView === "function") {
+        root.rotApplyView(live.view);
+      }
+    }
+
+    function applyLiveTab() {
+      if (typeof root.rotApplySidebarTab === "function") {
+        root.rotApplySidebarTab(live.sidebarTab);
+      }
+    }
+
+    function acceptPreferences() {
+      migrateLegacyIfNeeded();
+      persistLiveSettings();
+      clearLegacyKeys(storage);
+      applyLiveView();
+      applyLiveTab();
+    }
+
+    function refusePreferences() {
+      store.clearPurpose("preferences");
+      clearLegacyKeys(storage);
+      lastWritePersisted = false;
+    }
+
+    consent.subscribe(function (decision) {
+      var allowed =
+        decision.status === "decided" &&
+        decision.choices.preferences === true &&
+        decision.persistence === "storage";
+      if (!allowed) {
+        lastWritePersisted = false;
+        if (decision.status === "decided" && decision.choices.preferences !== true) {
+          refusePreferences();
+        }
+      } else if (decision.choices.preferences === true && !session.viewChanged && !session.tabChanged) {
+        restoreAuthorizedSettings();
+        applyLiveView();
+        applyLiveTab();
+      }
+    });
+
+    restoreAuthorizedSettings();
+
+    return {
+      consent: consent,
+      store: store,
+      storage: storage,
+      copy: COPY,
+      getLiveSettings: currentSettings,
+      getWritePersisted: function () {
+        return lastWritePersisted;
+      },
+      setView: function (view) {
+        if (!isValidView(view)) {
+          return currentSettings();
+        }
+        live.view = view;
+        session.viewChanged = true;
+        persistLiveSettings();
+        applyLiveView();
+        return currentSettings();
+      },
+      setSidebarTab: function (tab) {
+        if (!isValidTab(tab)) {
+          return currentSettings();
+        }
+        live.sidebarTab = tab;
+        session.tabChanged = true;
+        persistLiveSettings();
+        applyLiveTab();
+        return currentSettings();
+      },
+      restoreView: function () {
+        restoreAuthorizedSettings();
+        applyLiveView();
+        return live.view;
+      },
+      restoreSidebarTab: function () {
+        restoreAuthorizedSettings();
+        applyLiveTab();
+        return live.sidebarTab;
+      },
+      acceptAvailable: function () {
+        var decision = vendorCommit("acceptAvailable");
+        if (decision.choices.preferences) {
+          acceptPreferences();
+        } else {
+          refusePreferences();
+        }
+        return decision;
+      },
+      rejectAll: function () {
+        var decision = vendorCommit("rejectAll");
+        refusePreferences();
+        return decision;
+      },
+      saveChoices: function (choices) {
+        var decision = vendorCommit("saveChoices", choices);
+        if (decision.choices.preferences) {
+          acceptPreferences();
+        } else {
+          refusePreferences();
+        }
+        return decision;
+      },
+      statusText: function () {
+        var decision = consent.getDecision();
+        if (decision.status === "decided" && decision.choices.preferences) {
+          return lastWritePersisted && decision.persistence === "storage"
+            ? "Настройки интерфейса запоминаются в этом браузере."
+            : "Настройки работают в этом визите, но браузер их не сохраняет.";
+        }
+        return "Настройки интерфейса не запоминаются между визитами.";
+      }
+    };
+  }
+
+  function mountUi(runtime) {
+    var footerHost = document.getElementById("rot-consent-footer") || document.body;
+    var ui = root.ILConsent.createConsentUI({
+      consent: runtime.consent,
+      document: document,
+      footerHost: footerHost,
+      noticeHref: "#rot-privacy-notice",
+      copy: runtime.copy
+    });
+    var bannerTitle = document.getElementById("il-consent-banner-title");
+    if (bannerTitle) {
+      bannerTitle.textContent = "Необязательные функции";
+    }
+
+    var footerButton = footerHost.querySelector
+      ? footerHost.querySelector(".il-consent-footer-button")
+      : null;
+    if (footerButton && footerButton.parentNode) {
+      var footerLink = document.createElement("a");
+      footerLink.href = "#";
+      footerLink.className = "il-consent-footer-link";
+      footerLink.textContent = runtime.copy.footer;
+      footerLink.addEventListener("click", function (event) {
+        if (event && typeof event.preventDefault === "function") {
+          event.preventDefault();
+        }
+        ui.openSettings();
+      });
+      footerButton.parentNode.replaceChild(footerLink, footerButton);
+    }
+
+    var originalCommit = runtime.consent.commit.bind(runtime.consent);
+    runtime.consent.commit = function (action, choices) {
+      if (action === "acceptAvailable") {
+        return runtime.acceptAvailable();
+      }
+      if (action === "rejectAll") {
+        return runtime.rejectAll();
+      }
+      if (action === "saveChoices") {
+        return runtime.saveChoices(choices);
+      }
+      return originalCommit(action, choices);
+    };
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target) {
+        return;
+      }
+      if (isNoticeTrigger(target)) {
+        openPrivacyNotice(event);
+        return;
+      }
+      if (target.getAttribute && target.getAttribute("data-notice-close") === "privacy") {
+        closePrivacyNotice();
+      }
+    });
+    return ui;
+  }
+
+  function boot() {
+    var runtime = createRuntime();
+    root.RoadsConsent = runtime;
+    if (document.body) {
+      mountUi(runtime);
+    }
+    return runtime;
+  }
+
+  root.RoadsConsentFactory = {
+    createRuntime: createRuntime,
+    SETTINGS_KEY: SETTINGS_KEY,
+    LEGACY_VIEW_KEY: LEGACY_VIEW_KEY,
+    LEGACY_TAB_KEY: LEGACY_TAB_KEY
+  };
+
+  if (typeof document !== "undefined" && document.getElementById("il-consent-manifest")) {
+    boot();
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+//]]>
+</script>
 <script>
-function rotSetView(v){
+function rotApplyView(v){
   var grid = document.querySelector(&#39;.rot-posts-grid&#39;);
   var btnCards = document.getElementById(&#39;btn-cards&#39;);
   var btnFeed  = document.getElementById(&#39;btn-feed&#39;);
@@ -3521,12 +5578,15 @@ function rotSetView(v){
     if(btnCards) btnCards.classList.add(&#39;active&#39;);
     if(btnFeed)  btnFeed.classList.remove(&#39;active&#39;);
   }
-  try{ localStorage.setItem(&#39;rot-view&#39;, v); } catch(e){}
+}
+function rotSetView(v){
+  rotApplyView(v);
+  if(window.RoadsConsent){ window.RoadsConsent.setView(v); }
 }
 (function(){
-  var saved;
-  try{ saved = localStorage.getItem(&#39;rot-view&#39;); } catch(e){}
-  if(saved) rotSetView(saved);
+  var saved = &#39;cards&#39;;
+  if(window.RoadsConsent){ saved = window.RoadsConsent.restoreView() || &#39;cards&#39;; }
+  rotApplyView(saved);
 })();
 </script>
 

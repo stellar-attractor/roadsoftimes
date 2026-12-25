@@ -11,32 +11,33 @@
 </div>
 
 <script>
-function rotTab(btn, showId) {
-  btn.parentNode.querySelectorAll('button').forEach(function(b) {
-    b.classList.remove('rot-tab-active');
-  });
-  btn.classList.add('rot-tab-active');
-  ['sidebartab2','sidebartab3'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.style.display = (id === showId) ? 'block' : 'none';
-  });
-  try { localStorage.setItem('rot-sidebar-tab', showId); } catch(e) {}
-}
-
-window.addEventListener('load', function() {
-  var saved;
-  try { saved = localStorage.getItem('rot-sidebar-tab'); } catch(e) {}
-  var active = saved || 'sidebartab2';
-
+function rotApplySidebarTab(showId) {
+  var active = showId === 'sidebartab3' ? 'sidebartab3' : 'sidebartab2';
   ['sidebartab2','sidebartab3'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.style.display = (id === active) ? 'block' : 'none';
   });
-
-  if (active === 'sidebartab3') {
-    document.getElementById('rot-btn-labels').classList.remove('rot-tab-active');
-    document.getElementById('rot-btn-archive').classList.add('rot-tab-active');
+  var labels = document.getElementById('rot-btn-labels');
+  var archive = document.getElementById('rot-btn-archive');
+  if (labels && archive) {
+    labels.classList.toggle('rot-tab-active', active === 'sidebartab2');
+    archive.classList.toggle('rot-tab-active', active === 'sidebartab3');
   }
+}
+
+function rotTab(btn, showId) {
+  rotApplySidebarTab(showId);
+  if (window.RoadsConsent) {
+    window.RoadsConsent.setSidebarTab(showId);
+  }
+}
+
+window.addEventListener('load', function() {
+  var active = 'sidebartab2';
+  if (window.RoadsConsent) {
+    active = window.RoadsConsent.restoreSidebarTab() || 'sidebartab2';
+  }
+  rotApplySidebarTab(active);
 
   // Исправляем месяцы (родительный → именительный) + добавляем счётчик
   var months = {
