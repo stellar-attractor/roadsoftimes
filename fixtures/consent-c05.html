@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roads C05 consent fixture</title>
+    <style>
+      body { margin: 0; background: #111; color: #d7bf7b; font-family: sans-serif; }
+      .rot-posts-grid.view-feed .card { display: block; }
+      .rot-media-placeholder { border: 1px solid #8a6f2e; padding: 12px; }
+    </style>
+    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=c05" />
+  </head>
+  <body>
+    <div class="rot-view-switcher">
+      <button id="btn-cards" onclick="rotSetView('cards')">Карточки</button>
+      <button id="btn-feed" onclick="rotSetView('feed')">Лента</button>
+    </div>
+    <div class="rot-posts-grid">
+      <article class="card">Карточка</article>
+    </div>
+    <div class="rot-tabs-nav">
+      <button id="rot-btn-labels" onclick="rotTab(this,'sidebartab2')">Метки</button>
+      <button id="rot-btn-archive" onclick="rotTab(this,'sidebartab3')">Архив</button>
+    </div>
+    <div id="sidebartab2">Метки</div>
+    <div id="sidebartab3" style="display:none">Архив</div>
+    <div class="rot-single-body">
+      <iframe src="https://www.youtube.com/embed/yAxBBdmWYAA" title="YouTube video player"></iframe>
+    </div>
+    <div id="rot-consent-footer"></div>
+    <div id="rot-privacy-notice" hidden="hidden">
+      <p>Черновик для проверки. Не утверждён для публикации.</p>
+    </div>
+    <script type="application/json" id="il-consent-manifest">
+    {
+      "siteId": "roadsoftimes",
+      "policyVersion": "2026-12-v1",
+      "availablePurposes": {
+        "preferences": true,
+        "rememberObserverLocation": false,
+        "analytics": false,
+        "media": true,
+        "ads": false
+      },
+      "providers": {
+        "preferences": [],
+        "rememberObserverLocation": [],
+        "analytics": [],
+        "media": ["youtube"],
+        "ads": []
+      }
+    }
+    </script>
+    <script src="../consent/vendor/consent-core.js?v=c05"></script>
+    <script src="../consent/vendor/preferences-store.js?v=c05"></script>
+    <script src="../consent/vendor/consent-ui.js?v=c05"></script>
+    <script src="../consent/roads-consent.js?v=c05-fix"></script>
+    <script>
+      function rotApplyView(v) {
+        var grid = document.querySelector('.rot-posts-grid');
+        if (!grid) return;
+        grid.classList.toggle('view-feed', v === 'feed');
+      }
+      function rotSetView(v) {
+        rotApplyView(v);
+        if (window.RoadsConsent) window.RoadsConsent.setView(v);
+      }
+      function rotApplySidebarTab(showId) {
+        document.getElementById('sidebartab2').style.display = showId === 'sidebartab2' ? 'block' : 'none';
+        document.getElementById('sidebartab3').style.display = showId === 'sidebartab3' ? 'block' : 'none';
+      }
+      function rotTab(btn, showId) {
+        rotApplySidebarTab(showId);
+        if (window.RoadsConsent) window.RoadsConsent.setSidebarTab(showId);
+      }
+      if (window.RoadsConsent) {
+        rotApplyView(window.RoadsConsent.restoreView());
+        rotApplySidebarTab(window.RoadsConsent.restoreSidebarTab());
+      }
+    </script>
+  </body>
+</html>
