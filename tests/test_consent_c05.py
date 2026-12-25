@@ -69,6 +69,17 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertIn("Карточки", self.xml)
         self.assertIn("Метки", self.xml)
 
+    def test_notice_exists_before_adapter_boot(self):
+        notice = self.xml.find("<div id='rot-privacy-notice'")
+        adapter = self.xml.find('var SETTINGS_KEY = "rot-ui-settings";')
+        footer = self.xml.find("href='#rot-privacy-notice' data-notice='privacy'")
+        self.assertGreater(notice, 0)
+        self.assertGreater(adapter, notice)
+        self.assertGreater(footer, 0)
+        self.assertIn("isOwnedPlayer", self.xml)
+        self.assertIn("data-rot-owned-player", self.xml)
+        self.assertIn("data-notice-close='privacy'", self.xml)
+
     def test_privacy_draft_stays_unapproved(self):
         notice = (REPO / "docs" / "consent" / "privacy-notice-draft.html").read_text(encoding="utf-8")
         self.assertIn("Черновик для проверки", notice)

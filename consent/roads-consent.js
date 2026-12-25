@@ -93,6 +93,73 @@
     return match ? match[1] : null;
   }
 
+  function classContains(node, className) {
+    if (!node || !className) {
+      return false;
+    }
+    var value = node.className;
+    if (typeof value !== "string") {
+      return false;
+    }
+    return (" " + value + " ").indexOf(" " + className + " ") !== -1;
+  }
+
+  function isOwnedPlayer(iframe) {
+    if (!iframe) {
+      return false;
+    }
+    if (iframe.getAttribute && iframe.getAttribute("data-rot-owned-player") === "true") {
+      return true;
+    }
+    var node = iframe.parentNode;
+    while (node) {
+      if (classContains(node, "rot-media-host")) {
+        return true;
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function noticeNode() {
+    return document.getElementById("rot-privacy-notice");
+  }
+
+  function isNoticeTrigger(target) {
+    var node = target;
+    while (node && node !== document) {
+      if (node.getAttribute) {
+        if (node.getAttribute("data-notice") === "privacy") {
+          return true;
+        }
+        if (node.getAttribute("href") === "#rot-privacy-notice") {
+          return true;
+        }
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function openPrivacyNotice(event) {
+    var notice = noticeNode();
+    if (!notice) {
+      return false;
+    }
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    notice.hidden = false;
+    return true;
+  }
+
+  function closePrivacyNotice() {
+    var notice = noticeNode();
+    if (notice) {
+      notice.hidden = true;
+    }
+  }
+
   function createRuntime(options) {
     var opts = options || {};
     var storage = Object.prototype.hasOwnProperty.call(opts, "storage")
@@ -221,6 +288,9 @@
     }
 
     function watchYoutube(iframe) {
+      if (isOwnedPlayer(iframe)) {
+        return;
+      }
       var src = iframe.getAttribute("src") || iframe.src || "";
       var videoId = youtubeIdFromUrl(src);
       if (!videoId) {
@@ -263,6 +333,9 @@
         placeholder: placeholder
       });
       load.addEventListener("click", function () {
+        if (!consent.isAllowed("media")) {
+          return;
+        }
         media.requestItem(itemId, "youtube");
         adapter.start(itemId, "youtube");
       });
@@ -286,6 +359,7 @@
           return;
         }
         var iframe = document.createElement("iframe");
+        iframe.setAttribute("data-rot-owned-player", "true");
         iframe.src = item.src.replace("youtube.com/embed/", "youtube-nocookie.com/embed/");
         iframe.title = "YouTube video player";
         iframe.allow =
@@ -314,6 +388,9 @@
         var load = restored.querySelector("[data-load-media]");
         if (load) {
           load.addEventListener("click", function () {
+            if (!consent.isAllowed("media")) {
+              return;
+            }
             media.requestItem(itemId, "youtube");
             adapter.start(itemId, "youtube");
           });
@@ -450,17 +527,17 @@
       return originalCommit(action, choices);
     };
 
-    var notice = document.getElementById("rot-privacy-notice");
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target) {
         return;
       }
-      if (target.getAttribute && target.getAttribute("data-notice") === "privacy") {
-        if (notice) {
-          event.preventDefault();
-          notice.hidden = false;
-        }
+      if (isNoticeTrigger(target)) {
+        openPrivacyNotice(event);
+        return;
+      }
+      if (target.getAttribute && target.getAttribute("data-notice-close") === "privacy") {
+        closePrivacyNotice();
       }
     });
     return ui;

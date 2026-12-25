@@ -3520,7 +3520,7 @@ window.addEventListener('load', function() {
     <ul class='rot-footer-links'>
       <li><a href='https://roadsoftimes.blogspot.com/p/blog-page.html'>О проекте</a></li>
       <li><a href='https://roadsoftimes.blogspot.com/p/blog-page_11.html'>Контакты</a></li>
-      <li><a href='#rot-privacy-notice'>Уведомление о конфиденциальности</a></li>
+      <li><a href='#rot-privacy-notice' data-notice='privacy'>Уведомление о конфиденциальности</a></li>
       <li><span id='rot-consent-footer'></span></li>
       <li><a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>RSS</a></li>
     </ul>
@@ -3630,6 +3630,59 @@ window.addEventListener('load', function() {
   }
 }
 </script>
+<div id='rot-privacy-notice' hidden='hidden'>
+      <p>Черновик для проверки. Не утверждён для публикации.</p>
+      <h1>Уведомление о конфиденциальности</h1>
+      <p>Последнее обновление: 25 декабря 2026.</p>
+
+      <h2>Об этом сайте</h2>
+      <p>
+        «Дороги Времён» — сайт о путешествиях, музеях и истории. Формулировка проекта
+        и контакт для обращений по конфиденциальности ещё не утверждены владельцем
+        и в этот черновик не подставляются.
+      </p>
+
+      <h2>Доставка сайта</h2>
+      <p>
+        Публичные страницы отдаёт Blogger. Витрина музеев и связанные файлы
+        загружаются с <code>cdn.roadsoftimes.com</code> и
+        <code>media.roadsoftimes.com</code>. Для текущего оформления страниц
+        используются шрифты Google Fonts. Служебные комментарии Blogger могут
+        открывать редактор комментариев на стороне Blogger.
+      </p>
+      <p>
+        Cloudflare Web Analytics / RUM для связанных хостов остаётся на отдельной
+        проверке. Выбор настроек на этом сайте относится только к необязательному
+        сохранению вида интерфейса и к загрузке YouTube. Живая аналитика или иная
+        сторонняя обработка, если она есть, этим выбором не управляется.
+      </p>
+
+      <h2>Локальное хранение</h2>
+      <p>
+        Если вы разрешаете запоминать настройки интерфейса, сайт сохраняет запись
+        <code>il-consent-v1</code> с решением о согласии и запись
+        <code>rot-ui-settings</code> с двумя полями: вид «Карточки / Лента» и
+        вкладка «Метки / Архив». Идентификатор посетителя не создаётся. Срок
+        решения — до 180 дней. Отказ или отзыв удаляет принадлежащие сайту
+        необязательные записи и сохраняет текущий вид страницы до конца визита.
+        Следующий визит начинается со значений по умолчанию. Если запись в
+        браузере недоступна, настройки могут не сохраниться.
+      </p>
+
+      <h2>Видео YouTube</h2>
+      <p>
+        Некоторые опубликованные записи содержат встроенный плеер YouTube.
+        Обычная ссылка «Смотреть на YouTube» остаётся доступной без загрузки
+        плеера. Категорийное разрешение само по себе не запускает видео.
+      </p>
+
+      <h2>Ваш выбор</h2>
+      <p>
+        Отозвать запоминание настроек и загрузку YouTube можно в любой момент
+        через «Настройки конфиденциальности». Этот черновик не является
+        юридически утверждённым уведомлением.
+      </p>
+    <p><button type='button' data-notice-close='privacy' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p></div>
 <script type='text/javascript'>
 //<![CDATA[
 /**
@@ -5100,6 +5153,73 @@ window.addEventListener('load', function() {
     return match ? match[1] : null;
   }
 
+  function classContains(node, className) {
+    if (!node || !className) {
+      return false;
+    }
+    var value = node.className;
+    if (typeof value !== "string") {
+      return false;
+    }
+    return (" " + value + " ").indexOf(" " + className + " ") !== -1;
+  }
+
+  function isOwnedPlayer(iframe) {
+    if (!iframe) {
+      return false;
+    }
+    if (iframe.getAttribute && iframe.getAttribute("data-rot-owned-player") === "true") {
+      return true;
+    }
+    var node = iframe.parentNode;
+    while (node) {
+      if (classContains(node, "rot-media-host")) {
+        return true;
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function noticeNode() {
+    return document.getElementById("rot-privacy-notice");
+  }
+
+  function isNoticeTrigger(target) {
+    var node = target;
+    while (node && node !== document) {
+      if (node.getAttribute) {
+        if (node.getAttribute("data-notice") === "privacy") {
+          return true;
+        }
+        if (node.getAttribute("href") === "#rot-privacy-notice") {
+          return true;
+        }
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function openPrivacyNotice(event) {
+    var notice = noticeNode();
+    if (!notice) {
+      return false;
+    }
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    notice.hidden = false;
+    return true;
+  }
+
+  function closePrivacyNotice() {
+    var notice = noticeNode();
+    if (notice) {
+      notice.hidden = true;
+    }
+  }
+
   function createRuntime(options) {
     var opts = options || {};
     var storage = Object.prototype.hasOwnProperty.call(opts, "storage")
@@ -5228,6 +5348,9 @@ window.addEventListener('load', function() {
     }
 
     function watchYoutube(iframe) {
+      if (isOwnedPlayer(iframe)) {
+        return;
+      }
       var src = iframe.getAttribute("src") || iframe.src || "";
       var videoId = youtubeIdFromUrl(src);
       if (!videoId) {
@@ -5270,6 +5393,9 @@ window.addEventListener('load', function() {
         placeholder: placeholder
       });
       load.addEventListener("click", function () {
+        if (!consent.isAllowed("media")) {
+          return;
+        }
         media.requestItem(itemId, "youtube");
         adapter.start(itemId, "youtube");
       });
@@ -5293,6 +5419,7 @@ window.addEventListener('load', function() {
           return;
         }
         var iframe = document.createElement("iframe");
+        iframe.setAttribute("data-rot-owned-player", "true");
         iframe.src = item.src.replace("youtube.com/embed/", "youtube-nocookie.com/embed/");
         iframe.title = "YouTube video player";
         iframe.allow =
@@ -5321,6 +5448,9 @@ window.addEventListener('load', function() {
         var load = restored.querySelector("[data-load-media]");
         if (load) {
           load.addEventListener("click", function () {
+            if (!consent.isAllowed("media")) {
+              return;
+            }
             media.requestItem(itemId, "youtube");
             adapter.start(itemId, "youtube");
           });
@@ -5457,17 +5587,17 @@ window.addEventListener('load', function() {
       return originalCommit(action, choices);
     };
 
-    var notice = document.getElementById("rot-privacy-notice");
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target) {
         return;
       }
-      if (target.getAttribute && target.getAttribute("data-notice") === "privacy") {
-        if (notice) {
-          event.preventDefault();
-          notice.hidden = false;
-        }
+      if (isNoticeTrigger(target)) {
+        openPrivacyNotice(event);
+        return;
+      }
+      if (target.getAttribute && target.getAttribute("data-notice-close") === "privacy") {
+        closePrivacyNotice();
       }
     });
     return ui;
@@ -5513,59 +5643,6 @@ window.addEventListener('load', function() {
 
 //]]>
 </script>
-<div id='rot-privacy-notice' hidden='hidden'>
-      <p>Черновик для проверки. Не утверждён для публикации.</p>
-      <h1>Уведомление о конфиденциальности</h1>
-      <p>Последнее обновление: 25 декабря 2026.</p>
-
-      <h2>Об этом сайте</h2>
-      <p>
-        «Дороги Времён» — сайт о путешествиях, музеях и истории. Формулировка проекта
-        и контакт для обращений по конфиденциальности ещё не утверждены владельцем
-        и в этот черновик не подставляются.
-      </p>
-
-      <h2>Доставка сайта</h2>
-      <p>
-        Публичные страницы отдаёт Blogger. Витрина музеев и связанные файлы
-        загружаются с <code>cdn.roadsoftimes.com</code> и
-        <code>media.roadsoftimes.com</code>. Для текущего оформления страниц
-        используются шрифты Google Fonts. Служебные комментарии Blogger могут
-        открывать редактор комментариев на стороне Blogger.
-      </p>
-      <p>
-        Cloudflare Web Analytics / RUM для связанных хостов остаётся на отдельной
-        проверке. Выбор настроек на этом сайте относится только к необязательному
-        сохранению вида интерфейса и к загрузке YouTube. Живая аналитика или иная
-        сторонняя обработка, если она есть, этим выбором не управляется.
-      </p>
-
-      <h2>Локальное хранение</h2>
-      <p>
-        Если вы разрешаете запоминать настройки интерфейса, сайт сохраняет запись
-        <code>il-consent-v1</code> с решением о согласии и запись
-        <code>rot-ui-settings</code> с двумя полями: вид «Карточки / Лента» и
-        вкладка «Метки / Архив». Идентификатор посетителя не создаётся. Срок
-        решения — до 180 дней. Отказ или отзыв удаляет принадлежащие сайту
-        необязательные записи и сохраняет текущий вид страницы до конца визита.
-        Следующий визит начинается со значений по умолчанию. Если запись в
-        браузере недоступна, настройки могут не сохраниться.
-      </p>
-
-      <h2>Видео YouTube</h2>
-      <p>
-        Некоторые опубликованные записи содержат встроенный плеер YouTube.
-        Обычная ссылка «Смотреть на YouTube» остаётся доступной без загрузки
-        плеера. Категорийное разрешение само по себе не запускает видео.
-      </p>
-
-      <h2>Ваш выбор</h2>
-      <p>
-        Отозвать запоминание настроек и загрузку YouTube можно в любой момент
-        через «Настройки конфиденциальности». Этот черновик не является
-        юридически утверждённым уведомлением.
-      </p>
-    <p><button type='button' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p></div>
 <script>
 function rotApplyView(v){
   var grid = document.querySelector(&#39;.rot-posts-grid&#39;);

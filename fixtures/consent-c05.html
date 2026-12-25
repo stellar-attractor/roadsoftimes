@@ -8,6 +8,16 @@
       body { margin: 0; background: #111; color: #d7bf7b; font-family: sans-serif; }
       .rot-posts-grid.view-feed .card { display: block; }
       .rot-media-placeholder { border: 1px solid #8a6f2e; padding: 12px; }
+      #rot-privacy-notice[hidden] { display: none !important; }
+      #rot-privacy-notice {
+        position: fixed;
+        inset: 8% 1rem auto;
+        background: #1a1a0e;
+        color: #d7bf7b;
+        border: 1px solid #8a6f2e;
+        padding: 1rem;
+        max-width: 42rem;
+      }
     </style>
     <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=c05" />
   </head>
@@ -28,10 +38,8 @@
     <div class="rot-single-body">
       <iframe src="https://www.youtube.com/embed/yAxBBdmWYAA" title="YouTube video player"></iframe>
     </div>
+    <p><a href="#rot-privacy-notice" data-notice="privacy">Уведомление о конфиденциальности</a></p>
     <div id="rot-consent-footer"></div>
-    <div id="rot-privacy-notice" hidden="hidden">
-      <p>Черновик для проверки. Не утверждён для публикации.</p>
-    </div>
     <script type="application/json" id="il-consent-manifest">
     {
       "siteId": "roadsoftimes",
@@ -52,10 +60,14 @@
       }
     }
     </script>
+    <div id="rot-privacy-notice" hidden="hidden">
+      <p>Черновик для проверки. Не утверждён для публикации.</p>
+      <p><button type="button" data-notice-close="privacy">Закрыть</button></p>
+    </div>
     <script src="../consent/vendor/consent-core.js?v=c05"></script>
     <script src="../consent/vendor/preferences-store.js?v=c05"></script>
     <script src="../consent/vendor/consent-ui.js?v=c05"></script>
-    <script src="../consent/roads-consent.js?v=c05-fix"></script>
+    <script src="../consent/roads-consent.js?v=c05-review"></script>
     <script>
       function rotApplyView(v) {
         var grid = document.querySelector('.rot-posts-grid');

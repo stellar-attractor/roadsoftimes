@@ -164,7 +164,7 @@ def patch(xml: str) -> str:
     xml = xml.replace(
         footer_item,
         footer_item
-        + "      <li><a href='#rot-privacy-notice'>Уведомление о конфиденциальности</a></li>\n"
+        + "      <li><a href='#rot-privacy-notice' data-notice='privacy'>Уведомление о конфиденциальности</a></li>\n"
         + "      <li><span id='rot-consent-footer'></span></li>\n",
         1,
     )
@@ -173,14 +173,14 @@ def patch(xml: str) -> str:
         "<script type='application/json' id='il-consent-manifest'>\n"
         + MANIFEST
         + "</script>\n"
+        + "<div id='rot-privacy-notice' hidden='hidden'>"
+        + NOTICE_BODY
+        + "<p><button type='button' data-notice-close='privacy' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p>"
+        + "</div>\n"
         + cdata_script(CORE)
         + cdata_script(STORE)
         + cdata_script(UI)
         + cdata_script(ADAPTER)
-        + "<div id='rot-privacy-notice' hidden='hidden'>"
-        + NOTICE_BODY
-        + "<p><button type='button' onclick='document.getElementById(&#39;rot-privacy-notice&#39;).hidden=true'>Закрыть</button></p>"
-        + "</div>\n"
     )
     marker = "<script>\nfunction rotApplyView(v){"
     if marker not in xml:
