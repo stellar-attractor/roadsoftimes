@@ -160,6 +160,13 @@ CONSENT_CSS = """
 #rot-privacy-notice p,
 #rot-privacy-notice ul{margin:0 0 10px}
 #rot-privacy-notice ul{padding-left:1.2rem}
+.rot-footer-links .il-consent-footer-link{
+  font-size:12px;
+  color:#ada598;
+}
+.rot-footer-links .il-consent-footer-link:hover{
+  color:#d7bf7b;
+}
 """
 
 NOTICE_BODY = NOTICE.split("<article>", 1)[1].split("</article>", 1)[0]

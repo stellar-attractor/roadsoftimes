@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Roads C05 consent fixture</title>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=c05-notice" />
+    <link rel="stylesheet" href="../consent/vendor/consent-ui.css?v=footer-link" />
     <style>
       body { margin: 0; background: #0f0e09; color: #e0dbcd; font-family: 'PT Sans', Arial, sans-serif; }
       .rot-posts-grid.view-feed .card { display: block; }
@@ -57,6 +57,12 @@
         overflow:auto;
       }
       #rot-privacy-notice[hidden]{ display:none !important; }
+      #footer-container{background:#1e1d14;border-top:2px solid #3a3520;margin-top:48px;padding:36px 15px 0}
+      .rot-footer-top{max-width:1100px;margin:0 auto;padding-bottom:28px}
+      .rot-footer-col-title{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:2px;color:#c8a85a;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #252418}
+      .rot-footer-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+      .rot-footer-links a{font-size:12px;color:#ada598;transition:color .2s}
+      .rot-footer-links a:hover{color:#d7bf7b}
     </style>
   </head>
   <body>
@@ -76,8 +82,15 @@
     <div class="rot-single-body">
       <iframe src="https://www.youtube.com/embed/yAxBBdmWYAA" title="YouTube video player"></iframe>
     </div>
-    <p><a href="#rot-privacy-notice" data-notice="privacy">Уведомление о конфиденциальности</a></p>
-    <div id="rot-consent-footer"></div>
+    <div id="footer-container">
+      <div class="rot-footer-top">
+        <p class="rot-footer-col-title">Информация</p>
+        <ul class="rot-footer-links">
+          <li><a href="#rot-privacy-notice" data-notice="privacy">Уведомление о конфиденциальности</a></li>
+          <li><span id="rot-consent-footer"></span></li>
+        </ul>
+      </div>
+    </div>
     <script type="application/json" id="il-consent-manifest">
     {
       "siteId": "roadsoftimes",
@@ -131,10 +144,10 @@
       <p>По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>. Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган по защите персональных данных.</p>
       <p><button type="button" data-notice-close="privacy">Закрыть</button></p>
     </div>
-    <script src="../consent/vendor/consent-core.js?v=c05-notice"></script>
-    <script src="../consent/vendor/preferences-store.js?v=c05-notice"></script>
-    <script src="../consent/vendor/consent-ui.js?v=c05-notice"></script>
-    <script src="../consent/roads-consent.js?v=c05-notice"></script>
+    <script src="../consent/vendor/consent-core.js?v=footer-link"></script>
+    <script src="../consent/vendor/preferences-store.js?v=footer-link"></script>
+    <script src="../consent/vendor/consent-ui.js?v=footer-link"></script>
+    <script src="../consent/roads-consent.js?v=footer-link"></script>
     <script>
       function rotApplyView(v) {
         var grid = document.querySelector('.rot-posts-grid');

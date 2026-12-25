@@ -352,6 +352,23 @@
       bannerTitle.textContent = "Необязательные функции";
     }
 
+    var footerButton = footerHost.querySelector
+      ? footerHost.querySelector(".il-consent-footer-button")
+      : null;
+    if (footerButton && footerButton.parentNode) {
+      var footerLink = document.createElement("a");
+      footerLink.href = "#";
+      footerLink.className = "il-consent-footer-link";
+      footerLink.textContent = runtime.copy.footer;
+      footerLink.addEventListener("click", function (event) {
+        if (event && typeof event.preventDefault === "function") {
+          event.preventDefault();
+        }
+        ui.openSettings();
+      });
+      footerButton.parentNode.replaceChild(footerLink, footerButton);
+    }
+
     var originalCommit = runtime.consent.commit.bind(runtime.consent);
     runtime.consent.commit = function (action, choices) {
       if (action === "acceptAvailable") {
