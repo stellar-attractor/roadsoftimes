@@ -20,9 +20,31 @@ The previous generated template is preserved at `docs/templates/backups/2026-08-
 
 `stellar-attractor/roadsoftimes` `main` was last pushed on 2026-08-03 (`200b6e0`). Live Blogger continued to change after that date. The public homepage `Last-Modified` observed on 2026-12-24 was 2026-11-06. Theme deploys are manual, so later Layout edits never returned to Git.
 
-The August generated XML stores widget shells. The live export contains the current Layout state, including widgets `HTML4`, `HTML6` and `HTML13`, and the script `https://cdn.roadsoftimes.com/js/media-runtime.js?v=mp1`.
+## WEB-08-C: safe build (2026-12-25)
 
-`build_template.py` still generates the August-style template. Do not run it and upload the result over production until the generator is updated to reproduce the live export.
+The legacy `build_template.py` at commit `9046820` takes the GameTown XML seed, `MENU_ITEMS` from `menu_config.py`, hard-coded CSS/HTML/JS and image URLs. In an isolated copy it wrote 196,100 bytes (SHA-256 `323e7c705a8cad1803ef2f4acc3a1f1033de3bbc52f1f78f1b4cd3b6f7de19fa`) over the 220,356-byte live baseline, before trying to invoke xmllint (unavailable in the test environment). Both XML files parse with Python ElementTree, but the generated result is not the live theme.
+
+| Feature | Legacy isolated output | Live export |
+|---|---|---|
+| Blogger widget settings | 0 | 57 |
+| HTML13 menu, HTML4 subscribe, HTML6 quote | Missing | Present |
+| Media runtime | Missing | `https://cdn.roadsoftimes.com/js/media-runtime.js?v=mp1` |
+| Localized header/blog titles and current Layout configuration | August shells | Live values |
+
+**Source ownership decision:** the complete tracked `template/roadsoftimes.xml` (including exported Layout settings) is the authoritative editable source. Reconstructing the December Layout state from August transformations is not reproducible; duplicating the live XML as a separate base would introduce another source of truth. The historical generator remains accessible in Git history at `9046820`; GameTown and menu_config.py remain historical/reference inputs only. HTML13, HTML4, HTML6 and other exported widget settings are preserved verbatim. HTML13 menu content is owned by Blogger Layout and its tracked export; do not overwrite it with the older menu configuration. This build is a validating packager, not a reconstruction from GameTown.
+
+Run from the repo (or invoke script by absolute path):
+
+```bash
+python3 build_template.py --check
+python3 build_template.py
+python3 -m unittest discover -s tests -p 'test_*.py'
+sha256sum template/roadsoftimes.xml preview/roadsoftimes.xml
+```
+
+The build checks well-formed XML, XHTML root, unique Blogger widget IDs, required Layout widgets and media-runtime integration. It atomically writes only the ignored `preview/roadsoftimes.xml`, preserving source and dated backups, and never deploys. With no source edits, output exactly equals the December source bytes and SHA-256 above. Intentional later edits (including consent integration) are made to the canonical XML, reviewed, then validated/packaged. A new approved export replaces the canonical source only through a separate reviewed change. Do not use the historical generator on the current theme.
+
+**Limit:** XML validation and byte parity are not proof of Blogger rendering or runtime network behaviour; publishing a changed theme remains separately approved with a fresh live export/backup and representative-page smoke checks.
 
 ## Related publish paths
 
@@ -31,7 +53,7 @@ These are separate from the Blogger theme:
 - `cdn.roadsoftimes.com` is published automatically from `site/` when `main` changes, through Cloudflare Pages Git integration.
 - `media.roadsoftimes.com` is a manual Wrangler upload via `./deploy.sh`.
 
-This alignment commit changes only the Blogger theme baseline and its documentation. It does not upload the theme, and it does not change `site/` or media files.
+The December alignment commit and subsequent safe-build change do not upload the theme or change `site/` or media files.
 
 ## Scaffold exclusion
 
