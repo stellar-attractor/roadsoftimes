@@ -586,39 +586,6 @@ body.rot-page-error_page .rot-single-body{display:block!important}
 }
 
 
-/* Consent V1: keep the compact banner readable on the dark Roads theme. */
-.il-consent-banner,
-.il-consent-settings,
-#rot-privacy-notice{
-  background:#1a1a0e;
-  color:#d7bf7b;
-  border-color:#8a6f2e;
-}
-.il-consent-actions button,
-.il-consent-footer-button,
-.rot-media-placeholder button{
-  background:#1a1a0e;
-  color:#d7bf7b;
-  border-color:#8a6f2e;
-}
-.rot-media-placeholder{
-  border:1px solid #8a6f2e;
-  padding:12px;
-  margin:12px 0;
-}
-.rot-media-placeholder a{color:#d7bf7b}
-#rot-privacy-notice{
-  position:fixed;
-  inset:8% 1rem auto;
-  z-index:60;
-  max-width:42rem;
-  margin:0 auto;
-  padding:1rem;
-  max-height:80vh;
-  overflow:auto;
-}
-#rot-privacy-notice[hidden]{display:none!important}
-
 .il-consent-banner,
 .il-consent-settings {
   box-sizing: border-box;
@@ -700,6 +667,81 @@ body.rot-page-error_page .rot-single-body{display:block!important}
     flex: 1 1 100%;
   }
 }
+
+/* Consent V1 on the dark Roads theme. Must follow vendor CSS. */
+.il-consent-banner,
+.il-consent-settings,
+#rot-privacy-notice{
+  background:#1a1a0e;
+  color:#e0dbcd;
+  border:1px solid #3a3520;
+  font-family:'PT Sans',Arial,sans-serif;
+}
+.il-consent-banner h2,
+.il-consent-settings h2,
+#rot-privacy-notice h1,
+#rot-privacy-notice h2{
+  font-family:'Oswald',sans-serif;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#fbfaf6;
+}
+.il-consent-banner p,
+.il-consent-settings,
+.il-consent-purpose,
+#rot-privacy-notice p,
+#rot-privacy-notice li{
+  color:#e0dbcd;
+}
+.il-consent-settings a,
+#rot-privacy-notice a{
+  color:#d7bf7b;
+}
+.il-consent-actions button,
+.il-consent-footer-button,
+#rot-privacy-notice button{
+  background:transparent;
+  color:#e0dbcd;
+  border:1px solid #7a7060;
+  font-family:'Oswald',sans-serif;
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.il-consent-actions button:hover,
+.il-consent-footer-button:hover,
+#rot-privacy-notice button:hover{
+  border-color:#8a6f2e;
+  color:#d7bf7b;
+}
+.il-consent-actions button:focus,
+.il-consent-footer-button:focus,
+.il-consent-settings input:focus,
+#rot-privacy-notice button:focus{
+  outline:2px solid #c9a84c;
+  outline-offset:2px;
+}
+.il-consent-settings{
+  max-height:80vh;
+  overflow:auto;
+}
+#rot-privacy-notice{
+  position:fixed;
+  inset:8% 1rem auto;
+  z-index:60;
+  max-width:42rem;
+  margin:0 auto;
+  padding:1rem;
+  max-height:80vh;
+  overflow:auto;
+}
+#rot-privacy-notice[hidden]{display:none!important}
+#rot-privacy-notice h1{font-size:22px;margin:0 0 12px}
+#rot-privacy-notice h2{font-size:16px;margin:18px 0 8px}
+#rot-privacy-notice p,
+#rot-privacy-notice ul{margin:0 0 10px}
+#rot-privacy-notice ul{padding-left:1.2rem}
 ]]></b:skin>
 
 <script src='https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js' type='text/javascript'/>
