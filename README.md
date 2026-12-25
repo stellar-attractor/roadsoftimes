@@ -56,15 +56,16 @@
 
 ```
 RoadsOfTimes/
-├── build_template.py          # Главный скрипт сборки
-├── menu_config.py             # Пункты бургер-меню (редактировать здесь)
+├── build_template.py          # Проверка XML и безопасная сборка preview
+├── menu_config.py             # Исторический конфиг August/GameTown (не вход live-сборки)
 ├── template/
-│   └── roadsoftimes.xml       # Текущий live Blogger export (2026-12-24); не пересобирать поверх production
+│   └── roadsoftimes.xml       # Редактируемый канонический XML (live export 2026-12-24)
+├── preview/                   # Игнорируемые кандидаты сборки
 ├── widgets/
 │   ├── header-toolbar.html    # Виджет тулбара (HTML11)
 │   ├── hero-newsfeed.html     # Виджет бегущей строки (HTML12)
 │   └── dropdown-menu.html     # Исходник меню (справочно)
-├── GameTown Blogger Template/ # Исходный шаблон-основа
+├── GameTown Blogger Template/ # Исторический шаблон-основа
 └── docs/
     └── menu.txt               # Референс меню с nebulacast.com
 ```
@@ -75,7 +76,7 @@ RoadsOfTimes/
 
 ### Требования
 - Python 3.8+
-- Исходный шаблон GameTown в папке `GameTown Blogger Template/`
+- Только стандартная библиотека Python; GameTown и xmllint не нужны для текущей сборки.
 
 ### Сборка шаблона
 
@@ -83,34 +84,20 @@ RoadsOfTimes/
 python3 build_template.py
 ```
 
-Результат генератора по-прежнему пишется в `template/roadsoftimes.xml`, но **текущий production baseline — live export от 2026-12-24**, уже лежащий в этом файле. Не запускай `build_template.py` и не загружай результат поверх сайта, пока генератор не будет приведён к live-теме. Подробности: [`docs/templates/CURRENT_THEME.md`](docs/templates/CURRENT_THEME.md).
+Скрипт проверяет канонический `template/roadsoftimes.xml` и создаёт байт-в-байт идентичный кандидат в игнорируемом `preview/roadsoftimes.xml`. Канонический XML и бэкапы не перезаписываются. Проверка без сборки: `python3 build_template.py --check`. Тесты: `python3 -m unittest discover -s tests -p 'test_*.py'`. Подробности: [`docs/templates/CURRENT_THEME.md`](docs/templates/CURRENT_THEME.md).
 
 ### Загрузка в Blogger
 
 Публикация темы ручная. Git push сам по себе сайт не обновляет.
 
-1. Blogger → Тема → Настроить → Восстановить → загрузить `template/roadsoftimes.xml`
-2. Blogger → Макет → виджет **Тулбар** (HTML11) → вставить содержимое `widgets/header-toolbar.html`
-3. Blogger → Макет → виджет **Newsfeed** (HTML12) → вставить содержимое `widgets/hero-newsfeed.html`
+1. Проверить diff канонического XML, выполнить сборку и тесты.
+2. После отдельного согласования публикации сохранить актуальный экспорт Blogger и SHA-256.
+3. Blogger → Тема → Настроить → Восстановить → загрузить согласованный `preview/roadsoftimes.xml` (байт-в-байт равен проверенному каноническому XML).
+4. Проверить страницы и Layout-виджеты. Не заменять их содержимое историческими файлами автоматически; любые актуальные Layout-правки нужно вернуть в Git через новый подтверждённый экспорт.
 
 ### Редактирование меню
 
-Открой `menu_config.py` и измени список `MENU_ITEMS`:
-
-```python
-MENU_ITEMS = [
-    ('🌍 Страны', '#', [
-        ('🇩🇪 Германия', '/search/label/%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F'),
-        ('🇵🇱 Польша',   '/search/label/%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0'),
-    ]),
-    # ...
-]
-```
-
-После правки меню генератор нужно сначала согласовать с текущим live export. Пока этого нет, не пересобирай `template/roadsoftimes.xml` и не загружай результат в Blogger.
-
-Формат пункта: `('Название', '/url', [подпункты])`.  
-Разделитель: `('---', '', [])`.
+Текущее меню принадлежит Blogger Layout-виджету **HTML13** («Меню»). В каноническом XML сохранено его настоящее содержимое в `b:widget-setting name='content'`. Редактировать согласованные изменения в XML или через Blogger Layout с последующим экспортом в Git. `menu_config.py` и `widgets/dropdown-menu.html` — исторические референсы; текущая сборка их не применяет автоматически.
 
 ---
 
@@ -129,8 +116,8 @@ MENU_ITEMS = [
 
 ## Технические решения
 
-**Blogger XML + Python-шаблонизатор**  
-Шаблон собирается скриптом, а не правится вручную — это позволяет держать логику в читаемом Python-коде и легко вносить изменения.
+**Blogger XML + проверяемая сборка**  
+Канонический XML — редактируемый исходник, включающий фактические Blogger Layout-виджеты. Python проверяет XML и обязательные интеграции и атомарно создаёт preview без повторной сериализации. Исторический GameTown-генератор сохранён в истории Git (9046820).
 
 **Видимость виджетов в Layout-редакторе**  
 Виджеты тулбара и ньюсфида живут в скрытом `#floating-widgets` (за экраном), JS перемещает их на место. CSS-overrides с `body#layout` делают их видимыми в редакторе макета.
