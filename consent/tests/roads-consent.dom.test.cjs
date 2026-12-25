@@ -316,12 +316,36 @@ test('authorized player survives the observer and a later revoke', () => {
   clickText(document, 'Отклонить');
   assert.equal(document.querySelectorAll('iframe').length, 0);
   clickText(document, 'Загрузить это видео YouTube');
+  assert.equal(document.querySelectorAll('iframe').length, 1);
+  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
+  assert.equal(page.runtime.consent.getDecision().choices.media, false);
+  assert.equal(JSON.parse(storage.getItem('il-consent-v1')).choices.media, false);
+});
+
+test('fresh explicit click loads one video without a global media grant', () => {
+  const storage = createMemoryStorage();
+  const page = bootPage(storage, { noticeBeforeBoot: true });
+  const document = page.document;
   assert.equal(document.querySelectorAll('iframe').length, 0);
-  clickText(document, 'Настройки конфиденциальности');
-  clickText(document, 'Принять');
   clickText(document, 'Загрузить это видео YouTube');
   assert.equal(document.querySelectorAll('iframe').length, 1);
   assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
+  assert.equal(page.runtime.consent.getDecision().status, 'undecided');
+  assert.equal(page.runtime.consent.getDecision().choices.media, false);
+  assert.equal(storage.getItem('il-consent-v1'), null);
+});
+
+test('reject then explicit click loads one video without changing stored consent', () => {
+  const storage = createMemoryStorage();
+  const page = bootPage(storage, { noticeBeforeBoot: true });
+  const document = page.document;
+  clickText(document, 'Отклонить');
+  assert.equal(document.querySelectorAll('iframe').length, 0);
+  clickText(document, 'Загрузить это видео YouTube');
+  assert.equal(document.querySelectorAll('iframe').length, 1);
+  assert.equal(document.querySelectorAll('.rot-media-host').length, 1);
+  assert.equal(page.runtime.consent.getDecision().choices.media, false);
+  assert.equal(JSON.parse(storage.getItem('il-consent-v1')).choices.media, false);
 });
 
 test('privacy notice opens after boot from footer and settings', () => {

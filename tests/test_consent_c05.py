@@ -79,6 +79,7 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertIn("isOwnedPlayer", self.xml)
         self.assertIn("data-rot-owned-player", self.xml)
         self.assertIn("data-notice-close='privacy'", self.xml)
+        self.assertNotIn('if (!consent.isAllowed("media"))', self.xml)
 
     def test_privacy_draft_stays_unapproved(self):
         notice = (REPO / "docs" / "consent" / "privacy-notice-draft.html").read_text(encoding="utf-8")

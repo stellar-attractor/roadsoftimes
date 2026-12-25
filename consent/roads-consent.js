@@ -333,9 +333,6 @@
         placeholder: placeholder
       });
       load.addEventListener("click", function () {
-        if (!consent.isAllowed("media")) {
-          return;
-        }
         media.requestItem(itemId, "youtube");
         adapter.start(itemId, "youtube");
       });
@@ -388,9 +385,6 @@
         var load = restored.querySelector("[data-load-media]");
         if (load) {
           load.addEventListener("click", function () {
-            if (!consent.isAllowed("media")) {
-              return;
-            }
             media.requestItem(itemId, "youtube");
             adapter.start(itemId, "youtube");
           });
