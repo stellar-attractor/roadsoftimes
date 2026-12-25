@@ -330,6 +330,18 @@ test('settings expose interface preferences and no media toggle', () => {
   assert.equal(labels.some((text) => /YouTube|медиа|видео/i.test(text)), false);
 });
 
+test('footer privacy settings control is a small link', () => {
+  const storage = createMemoryStorage();
+  const { document } = bootPage(storage, { noticeBeforeBoot: true });
+  const host = document.getElementById('rot-consent-footer');
+  assert.equal(host.querySelectorAll('.il-consent-footer-button').length, 0);
+  const link = host.querySelector('.il-consent-footer-link');
+  assert.equal(link.tagName, 'A');
+  assert.equal(link.textContent, 'Настройки конфиденциальности');
+  link.click();
+  assert.equal(document.querySelector('.il-consent-settings').hidden, false);
+});
+
 test('privacy notice opens after boot from footer and settings', () => {
   const storage = createMemoryStorage();
   const { document } = bootPage(storage, { noticeAfterBoot: true });
