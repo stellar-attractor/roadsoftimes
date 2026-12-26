@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html expr:dir='data:blog.languageDirection' lang='ru' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   
 <link href='https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;family=PT+Mono&amp;display=swap' rel='stylesheet' type='text/css'/>
@@ -8,44 +8,38 @@
 
 <b:include data='blog' name='all-head-content'/>
 
-<b:if cond='data:blog.url == data:blog.homepageUrl'>
-
-<meta content='Дороги Времён' property='og:title'/>
-
-<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' property='og:description'/>
-
-<meta content='https://media.roadsoftimes.com/assets/venzel.png' property='og:image'/>
-
-<meta content='https://www.roadsoftimes.com/' property='og:url'/>
-
-<meta content='website' property='og:type'/>
-
+<!-- WEB-04-B: Blogger all-head-content already emits canonical, description when
+     Search Description is set, and Open Graph title/url/description/image.
+     Do not repeat those tags. Fill only the gaps that Blogger leaves empty. -->
+<b:if cond='!data:blog.metaDescription'>
+<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' name='description'/>
+</b:if>
 <meta content='Дороги Времён' property='og:site_name'/>
-
-<meta content='summary_large_image' name='twitter:card'/>
-<meta content='Дороги Времён' name='twitter:title'/>
-<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' name='twitter:description'/>
-<meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' name='twitter:image'/>
-
+<b:if cond='data:blog.pageType == &quot;item&quot;'>
+<meta content='article' property='og:type'/>
 <b:else/>
-
-  <meta expr:content='data:blog.pageTitle' property='og:title'/>
-
-  <b:if cond='data:blog.metaDescription'>
-    <meta expr:content='data:blog.metaDescription' property='og:description'/>
-  <b:else/>
-    <meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' property='og:description'/>
-  </b:if>
-
-  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
-  <meta content='article' property='og:type'/>
-  <meta content='Дороги Времён' property='og:site_name'/>
-  <meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' property='og:image'/>
-  <meta content='summary_large_image' name='twitter:card'/>
-  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
-  <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
-  <meta content='https://media.roadsoftimes.com/assets/venzel.png' name='twitter:image'/>
-
+<meta content='website' property='og:type'/>
+</b:if>
+<b:if cond='data:blog.pageType != &quot;item&quot;'>
+<b:if cond='data:blog.pageType != &quot;static_page&quot;'>
+<b:if cond='data:blog.url == data:blog.homepageUrl'>
+<meta content='https://media.roadsoftimes.com/assets/venzel.png' property='og:image'/>
+<b:else/>
+<meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' property='og:image'/>
+</b:if>
+</b:if>
+</b:if>
+<meta content='summary_large_image' name='twitter:card'/>
+<meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+<b:if cond='data:blog.metaDescription'>
+<meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+<b:else/>
+<meta content='Путешествия, музеи, история, военная техника, архитектура и культура.' name='twitter:description'/>
+</b:if>
+<b:if cond='data:blog.url == data:blog.homepageUrl'>
+<meta content='https://media.roadsoftimes.com/assets/og-cover.jpg' name='twitter:image'/>
+<b:else/>
+<meta content='https://media.roadsoftimes.com/assets/venzel.png' name='twitter:image'/>
 </b:if>
 
 <!-- Start www.bloggertipandtrick.net: Changing the Blogger Title Tag  -->

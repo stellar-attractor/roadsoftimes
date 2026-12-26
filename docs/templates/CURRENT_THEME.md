@@ -5,16 +5,26 @@
 **Blog ID:** `7149217884973224797`  
 **Production host:** Blogger. Theme publication is a manual restore/upload. A Git push does not change `www.roadsoftimes.com`.
 
-## Current production baseline
+## Current repository theme
 
-The current live theme is the owner-supplied Blogger backup exported on 2026-12-24:
+**Recorded:** 2026-12-26 after WEB-04-B head-metadata edits. Live Blogger still serves the previously uploaded theme until a separate owner restore/upload.
 
 | File | Role | SHA-256 |
 |---|---|---|
-| `template/roadsoftimes.xml` | Canonical repository copy of the live theme and the documented Blogger upload file | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
-| `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` | Byte-identical dated backup of that export | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
+| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1` |
+| `docs/templates/backups/2026-12-26/roadsoftimes.xml` | Consent V1 canonical XML immediately before WEB-04-B | `98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49` |
+| `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` | Owner-supplied live export from 2026-12-24, before Consent V1 | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
 
 The previous generated template is preserved at `docs/templates/backups/2026-08-03/roadsoftimes.xml`.
+
+The 2026-12-24 checksum in earlier copies of this note was stale after Consent V1 landed on `main` (`98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49`). WEB-04-B does not upload the theme.
+
+### Rollback
+
+1. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-26/roadsoftimes.xml` to undo WEB-04-B and keep Consent V1.
+2. Restore from `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` only if the owner also wants to undo Consent V1.
+3. Run `python3 build_template.py --check` and `python3 -m unittest discover -s tests -p 'test_*.py'`.
+4. A live rollback is a separate Blogger restore of the matching backup. Git revert alone does not change `www.roadsoftimes.com`.
 
 ## Why the repository lagged
 
@@ -42,7 +52,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 sha256sum template/roadsoftimes.xml preview/roadsoftimes.xml
 ```
 
-The build checks well-formed XML, XHTML root, unique Blogger widget IDs, required Layout widgets and media-runtime integration. It atomically writes only the ignored `preview/roadsoftimes.xml`, preserving source and dated backups, and never deploys. With no source edits, output exactly equals the December source bytes and SHA-256 above. Intentional later edits (including consent integration) are made to the canonical XML, reviewed, then validated/packaged. A new approved export replaces the canonical source only through a separate reviewed change. Do not use the historical generator on the current theme.
+The build checks well-formed XML, XHTML root, unique Blogger widget IDs, required Layout widgets and media-runtime integration. It atomically writes only the ignored `preview/roadsoftimes.xml`, preserving source and dated backups, and never deploys. With no source edits, output exactly equals the current canonical XML bytes and SHA-256 above. Intentional later edits (including consent integration) are made to the canonical XML, reviewed, then validated/packaged. A new approved export replaces the canonical source only through a separate reviewed change. Do not use the historical generator on the current theme.
 
 **Limit:** XML validation and byte parity are not proof of Blogger rendering or runtime network behaviour; publishing a changed theme remains separately approved with a fresh live export/backup and representative-page smoke checks.
 
