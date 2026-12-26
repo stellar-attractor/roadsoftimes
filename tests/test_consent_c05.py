@@ -8,11 +8,11 @@ REPO = Path(__file__).resolve().parents[1]
 XML = REPO / "template" / "roadsoftimes.xml"
 BACKUP = REPO / "docs" / "templates" / "backups" / "2026-12-24" / "theme-7149217884973224797.xml"
 VENDOR = {
-    "consent-core.js": "7a9ceb6fb0f9146ab451002b6129d0a68bc95eb6113a44ecb6756d37df19d272",
+    "consent-core.js": "b68f9c70a7b184061536e3b36d02b67486d9ef470f6e6ed1d4f4ceddb601b5d1",
     "preferences-store.js": "582467c6c5198af42d2d69541f55a5615998f918fcecaf0a1cf396b1debf7e4e",
     "consent-ui.js": "c1ddb3634d70abfb216fb8753959c6f8ad0f01b8504d64f1f344dc856d28bfae",
     "consent-ui.css": "7775f5e866ab8acd0fd502473f25c5747f3715b5eb288a9970da76d4ce80a621",
-    "roadsoftimes.json": "0ad5118bba8cb55d9c25d6a5125e148c7ef36c1fa90834f4b1b25901f07264a9",
+    "roadsoftimes.json": "53053ea2670fe5250ab0fe3f5b84af85a3cdaeb7819c1f32db05418264a22174",
 }
 BLOGGER_NS = "http://www.google.com/2005/gml/b"
 
@@ -47,6 +47,10 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertIn(manifest, self.xml)
         adapter = (REPO / "consent" / "roads-consent.js").read_text(encoding="utf-8")
         self.assertIn(adapter, self.xml)
+        loader = (REPO / "consent" / "ga4-loader.js").read_text(encoding="utf-8")
+        self.assertIn(loader, self.xml)
+        self.assertIn("G-QDXYG1SE7B", self.xml)
+        self.assertIn("google-analytics4", self.xml)
 
     def test_legacy_google_integrations_removed(self):
         self.assertNotIn("plusone.js", self.xml)
@@ -92,6 +96,11 @@ class ConsentC05ThemeTest(unittest.TestCase):
         self.assertIn("проект IncusLuminis", notice)
         self.assertIn("incusluminis@gmail.com", notice)
         self.assertIn("Диалог запоминания настроек сайта не управляет этими запросами.", notice)
+        self.assertIn("С вашего разрешения сайт использует Google Analytics 4", notice)
+        self.assertNotIn("Cloudflare Web Analytics", notice)
+        self.assertNotIn("Фактический сбор браузерных метрик", notice)
+        self.assertIn("С вашего разрешения сайт использует Google Analytics 4", self.xml)
+        self.assertNotIn("Cloudflare Web Analytics", self.xml)
         collapsed = " ".join(notice.split())
         self.assertIn(
             "По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу",
