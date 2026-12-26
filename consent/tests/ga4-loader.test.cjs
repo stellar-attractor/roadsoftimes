@@ -13,6 +13,8 @@ const loader = fs.readFileSync(path.join(rootDir, 'consent/ga4-loader.js'), 'utf
 const adapterSource = fs.readFileSync(path.join(rootDir, 'consent/roads-consent.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'consent/vendor/roadsoftimes.json'), 'utf8'));
 const MEASUREMENT_ID = 'G-QDXYG1SE7B';
+const DATA_LAYER = 'rotGa4DataLayer';
+const COOKIE_PREFIX = 'rotga4';
 
 function createMemoryStorage(initial) {
   return {
@@ -29,19 +31,55 @@ function createMemoryStorage(initial) {
   };
 }
 
+function createCookieJar(initial) {
+  const cookies = {};
+  String(initial || '').split(';').forEach((part) => {
+    const trimmed = part.trim();
+    if (!trimmed) return;
+    const eq = trimmed.indexOf('=');
+    const name = eq === -1 ? trimmed : trimmed.slice(0, eq);
+    const value = eq === -1 ? '' : trimmed.slice(eq + 1);
+    cookies[name] = value;
+  });
+  return {
+    cookies,
+    get cookie() {
+      return Object.keys(cookies).map((name) => name + '=' + cookies[name]).join('; ');
+    },
+    set cookie(value) {
+      const parts = String(value).split(';');
+      const first = parts[0] || '';
+      const eq = first.indexOf('=');
+      const name = (eq === -1 ? first : first.slice(0, eq)).trim();
+      const cookieValue = eq === -1 ? '' : first.slice(eq + 1);
+      const expired = parts.some((part) => /max-age\s*=\s*0/i.test(part));
+      if (expired) delete cookies[name];
+      else cookies[name] = cookieValue;
+    }
+  };
+}
+
 function createHarness(options) {
   const opts = options || {};
   const scripts = [];
+  const jar = createCookieJar(opts.cookie || '_ga=keep-me; _ga_OTHER_PROPERTY=1; _gad=1; _gid=1; blogger=1');
+  const foreignCalls = [];
   const context = {
+    URL,
+    URLSearchParams,
     console,
     setTimeout,
     clearTimeout,
+    dataLayer: [{ foreign: true }],
+    gtag() {
+      foreignCalls.push(Array.from(arguments));
+    },
     location: {
       hostname: opts.hostname || 'www.roadsoftimes.com',
-      href: opts.href || 'https://www.roadsoftimes.com/?q=museum&comment=1'
+      href: opts.href || 'https://www.roadsoftimes.com/museum?latitude=51.2&observerName=Test&utm_source=news&UTM_CAMPAIGN=Winter#comment=1'
     },
     document: {
-      referrer: opts.referrer || 'https://example.test/?name=Place',
+      referrer: opts.referrer || 'https://example.test/?email=example%40invalid.test&utm_medium=ref#secret',
       head: {
         appendChild(node) {
           scripts.push(node);
@@ -52,13 +90,16 @@ function createHarness(options) {
           async: false,
           src: '',
           onload: null,
+          onerror: null,
           setAttribute() {}
         };
       },
       get cookie() {
-        return '_ga=1; blogger=1';
+        return jar.cookie;
       },
-      set cookie(_value) {},
+      set cookie(value) {
+        jar.cookie = value;
+      },
       getElementById() { return null; },
       addEventListener() {},
       readyState: 'complete'
@@ -78,18 +119,30 @@ function createHarness(options) {
     clock: opts.clock || { now: () => new Date('2026-12-26T08:00:00.000Z') },
     eventTarget: null
   });
-  return { context, runtime, scripts, storage };
+  return { context, runtime, scripts, storage, jar, foreignCalls };
 }
 
-function dataLayerCommands(context) {
-  return (context.dataLayer || []).map((entry) => Array.from(entry));
+function ownCommands(context) {
+  return (context[DATA_LAYER] || []).map((entry) => Array.from(entry));
 }
 
-test('fresh and reject visits do not request GA4', () => {
+function assertForeignUntouched(page) {
+  assert.equal(page.foreignCalls.length, 0);
+  assert.deepEqual(page.context.dataLayer, [{ foreign: true }]);
+  assert.equal(page.jar.cookies._ga, 'keep-me');
+  assert.equal(page.jar.cookies._ga_OTHER_PROPERTY, '1');
+  assert.equal(page.jar.cookies._gad, '1');
+  assert.equal(page.jar.cookies._gid, '1');
+  assert.equal(page.jar.cookies.blogger, '1');
+}
+
+test('fresh and reject visits do not request GA4 or touch foreign tags', () => {
   const page = createHarness();
   assert.equal(page.scripts.length, 0);
+  assertForeignUntouched(page);
   page.runtime.rejectAll();
   assert.equal(page.scripts.length, 0);
+  assertForeignUntouched(page);
 });
 
 test('preferences-only saveChoices keeps analytics off and does not load GA4', () => {
@@ -104,6 +157,7 @@ test('preferences-only saveChoices keeps analytics off and does not load GA4', (
   assert.equal(decision.choices.preferences, true);
   assert.equal(decision.choices.analytics, false);
   assert.equal(page.scripts.length, 0);
+  assertForeignUntouched(page);
 });
 
 test('saveChoices can grant analytics without dropping the purpose', () => {
@@ -117,12 +171,17 @@ test('saveChoices can grant analytics without dropping the purpose', () => {
   });
   assert.equal(decision.choices.analytics, true);
   assert.equal(page.scripts.length, 1);
-  assert.equal(page.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID);
+  assert.equal(
+    page.scripts[0].src,
+    'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID + '&l=' + DATA_LAYER
+  );
   page.scripts[0].onload();
-  const configs = dataLayerCommands(page.context).filter((item) => item[0] === 'config');
+  const configs = ownCommands(page.context).filter((item) => item[0] === 'config');
   assert.equal(configs.length, 1);
-  assert.equal(String(configs[0][2].page_location).includes('q='), false);
-  assert.equal(String(configs[0][2].page_referrer).includes('name='), false);
+  assert.equal(configs[0][2].cookie_prefix, COOKIE_PREFIX);
+  assert.equal(configs[0][2].page_location, 'https://www.roadsoftimes.com/museum?utm_source=news&UTM_CAMPAIGN=Winter');
+  assert.equal(configs[0][2].page_referrer, 'https://example.test/?utm_medium=ref');
+  assertForeignUntouched(page);
 });
 
 test('acceptAvailable loads one GA4 tag on the canonical host', () => {
@@ -132,8 +191,9 @@ test('acceptAvailable loads one GA4 tag on the canonical host', () => {
   assert.equal(page.scripts.length, 1);
   page.scripts[0].onload();
   page.runtime.acceptAvailable();
+  page.context.ILGa4Loader.sync(page.runtime.consent);
   assert.equal(page.scripts.length, 1);
-  assert.equal(dataLayerCommands(page.context).filter((item) => item[0] === 'config').length, 1);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 1);
 });
 
 test('preview hosts never load GA4', () => {
@@ -153,8 +213,28 @@ test('grant then withdraw before script executes does not configure GA4', () => 
   });
   page.runtime.rejectAll();
   page.scripts[0].onload();
-  assert.equal(dataLayerCommands(page.context).filter((item) => item[0] === 'config').length, 0);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 0);
   assert.equal(page.context['ga-disable-' + MEASUREMENT_ID], true);
+  assertForeignUntouched(page);
+});
+
+test('repeated grant while in flight does not configure before load', () => {
+  const page = createHarness();
+  page.runtime.acceptAvailable();
+  page.runtime.acceptAvailable();
+  assert.equal(page.scripts.length, 1);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 0);
+  page.scripts[0].onload();
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 1);
+});
+
+test('script load error is not treated as successful collection', () => {
+  const page = createHarness();
+  page.runtime.acceptAvailable();
+  page.scripts[0].onerror();
+  page.runtime.acceptAvailable();
+  assert.equal(page.scripts.length, 1);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 0);
 });
 
 test('reload after a stored analytics grant loads GA4 once', () => {
@@ -165,7 +245,7 @@ test('reload after a stored analytics grant loads GA4 once', () => {
   const second = createHarness({ storage });
   assert.equal(second.scripts.length, 1);
   second.scripts[0].onload();
-  assert.equal(dataLayerCommands(second.context).filter((item) => item[0] === 'config').length, 1);
+  assert.equal(ownCommands(second.context).filter((item) => item[0] === 'config').length, 1);
 });
 
 test('cross-tab withdrawal disables further GA4 sending', () => {
@@ -173,6 +253,8 @@ test('cross-tab withdrawal disables further GA4 sending', () => {
   const storage = createMemoryStorage();
   const scripts = [];
   const context = {
+    URL,
+    URLSearchParams,
     console,
     setTimeout,
     clearTimeout,
@@ -180,7 +262,7 @@ test('cross-tab withdrawal disables further GA4 sending', () => {
     document: {
       referrer: '',
       head: { appendChild(node) { scripts.push(node); } },
-      createElement() { return { async: false, src: '', onload: null, setAttribute() {} }; },
+      createElement() { return { async: false, src: '', onload: null, onerror: null, setAttribute() {} }; },
       cookie: '',
       getElementById() { return null; },
       addEventListener() {},
@@ -227,7 +309,9 @@ test('re-grant after withdrawal does not duplicate config', () => {
   const page = createHarness();
   page.runtime.acceptAvailable();
   page.scripts[0].onload();
+  page.jar.cookies[COOKIE_PREFIX + '_ga'] = 'own';
   page.runtime.rejectAll();
+  assert.equal(page.jar.cookies[COOKIE_PREFIX + '_ga'], undefined);
   page.runtime.saveChoices({
     preferences: true,
     rememberObserverLocation: false,
@@ -236,5 +320,14 @@ test('re-grant after withdrawal does not duplicate config', () => {
     ads: false
   });
   assert.equal(page.scripts.length, 1);
-  assert.equal(dataLayerCommands(page.context).filter((item) => item[0] === 'config').length, 1);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 1);
+  assertForeignUntouched(page);
+});
+
+test('sanitizeUrl keeps safe UTM attribution and drops sensitive query and hash', () => {
+  const page = createHarness();
+  const cleaned = page.context.ILGa4Loader.sanitizeUrl(
+    'https://user:pass@www.roadsoftimes.com/path?utm_id=abc&email=a%40b.test#frag'
+  );
+  assert.equal(cleaned, 'https://www.roadsoftimes.com/path?utm_id=abc');
 });

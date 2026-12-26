@@ -42,7 +42,10 @@ def main() -> None:
     new_adapter = (ROOT / "consent/roads-consent.js").read_text(encoding="utf-8")
     xml = replace_once(xml, old_adapter, new_adapter, "adapter")
     ga4 = (ROOT / "consent/ga4-loader.js").read_text(encoding="utf-8")
-    if ga4 not in xml:
+    old_ga4 = git_show("consent/ga4-loader.js")
+    if old_ga4 in xml and old_ga4 != ga4:
+        xml = replace_once(xml, old_ga4, ga4, "ga4")
+    elif ga4 not in xml:
         xml = replace_once(xml, cdata(new_adapter), cdata(ga4) + cdata(new_adapter), "ga4 insert")
     XML.write_text(xml, encoding="utf-8")
     print(f"Synced {XML}")
