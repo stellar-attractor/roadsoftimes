@@ -324,6 +324,50 @@ test('re-grant after withdrawal does not duplicate config', () => {
   assertForeignUntouched(page);
 });
 
+test('denied startup deletes a prior-page own GA4 cookie and leaves foreign cookies', () => {
+  const page = createHarness({
+    cookie: '_ga=keep-me; _ga_OTHER_PROPERTY=1; _gad=1; _gid=1; blogger=1; rotga4_ga=prior; rotga4_ga_QDXYG1SE7B=prior-stream'
+  });
+  assert.equal(page.scripts.length, 0);
+  assert.equal(page.jar.cookies.rotga4_ga, undefined);
+  assert.equal(page.jar.cookies.rotga4_ga_QDXYG1SE7B, undefined);
+  assertForeignUntouched(page);
+});
+
+test('grant then withdraw while loading deletes a prior-page own GA4 cookie', () => {
+  const page = createHarness();
+  page.runtime.acceptAvailable();
+  assert.equal(page.scripts.length, 1);
+  page.jar.cookies.rotga4_ga = 'prior';
+  page.runtime.rejectAll();
+  assert.equal(page.jar.cookies.rotga4_ga, undefined);
+  page.scripts[0].onload();
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 0);
+  assertForeignUntouched(page);
+});
+
+test('second withdrawal after re-grant deletes a newly created own GA4 cookie', () => {
+  const page = createHarness();
+  page.runtime.acceptAvailable();
+  page.scripts[0].onload();
+  page.jar.cookies[COOKIE_PREFIX + '_ga'] = 'first';
+  page.runtime.rejectAll();
+  assert.equal(page.jar.cookies[COOKIE_PREFIX + '_ga'], undefined);
+  page.runtime.saveChoices({
+    preferences: true,
+    rememberObserverLocation: false,
+    analytics: true,
+    media: false,
+    ads: false
+  });
+  page.jar.cookies[COOKIE_PREFIX + '_ga'] = 'second';
+  page.runtime.rejectAll();
+  assert.equal(page.jar.cookies[COOKIE_PREFIX + '_ga'], undefined);
+  assert.equal(ownCommands(page.context).filter((item) => item[0] === 'config').length, 1);
+  assert.equal(page.context['ga-disable-' + MEASUREMENT_ID], true);
+  assertForeignUntouched(page);
+});
+
 test('sanitizeUrl keeps safe UTM attribution and drops sensitive query and hash', () => {
   const page = createHarness();
   const cleaned = page.context.ILGa4Loader.sanitizeUrl(

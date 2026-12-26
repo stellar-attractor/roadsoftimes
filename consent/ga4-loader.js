@@ -21,7 +21,6 @@
   var state = "denied";
   var initialized = false;
   var configured = false;
-  var ownedGrant = false;
   var lastAnalyticsGranted = null;
 
   function hostname() {
@@ -109,8 +108,24 @@
     }
   }
 
+  function cookiePresent(name) {
+    var raw = "";
+    try {
+      raw = root.document.cookie || "";
+    } catch (err) {
+      return false;
+    }
+    return raw.split(";").some(function (part) {
+      return part.split("=")[0].trim() === name;
+    });
+  }
+
   function clearOwnCookies() {
-    ownCookieNames().forEach(expireCookie);
+    ownCookieNames().forEach(function (name) {
+      if (cookiePresent(name)) {
+        expireCookie(name);
+      }
+    });
   }
 
   function ensureInit() {
@@ -142,7 +157,6 @@
         page_referrer: sanitizeUrl(root.document && root.document.referrer)
       });
       configured = true;
-      ownedGrant = true;
     }
   }
 
@@ -170,10 +184,7 @@
     if (initialized) {
       setAnalyticsConsent(false);
     }
-    if (ownedGrant) {
-      clearOwnCookies();
-      ownedGrant = false;
-    }
+    clearOwnCookies();
     if (state !== "loading" && state !== "loaded" && state !== "error") {
       state = "denied";
     }
