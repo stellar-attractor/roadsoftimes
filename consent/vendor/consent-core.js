@@ -91,7 +91,6 @@
     PURPOSES.forEach(function (purpose) {
       available[purpose] = sourceAvailable[purpose] === true;
     });
-    available.analytics = false;
     available.ads = false;
 
     var providers = {};
@@ -102,6 +101,12 @@
         ? list.filter(function (item) { return typeof item === 'string' && item; })
         : [];
     });
+
+    // WEB-03: analytics is available only for the reviewed, explicitly configured GA4 provider.
+    providers.analytics = providers.analytics.filter(function (provider) {
+      return provider === 'google-analytics4';
+    });
+    available.analytics = available.analytics && providers.analytics.length > 0;
 
     return {
       siteId: manifest.siteId,

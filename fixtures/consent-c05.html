@@ -94,18 +94,18 @@
     <script type="application/json" id="il-consent-manifest">
     {
       "siteId": "roadsoftimes",
-      "policyVersion": "2026-12-v1",
+      "policyVersion": "2026-12-ga4-v2",
       "availablePurposes": {
         "preferences": true,
         "rememberObserverLocation": false,
-        "analytics": false,
+        "analytics": true,
         "media": false,
         "ads": false
       },
       "providers": {
         "preferences": [],
         "rememberObserverLocation": [],
-        "analytics": [],
+        "analytics": ["google-analytics4"],
         "media": [],
         "ads": []
       }
@@ -136,9 +136,8 @@
       <p>Диалог запоминания настроек сайта не управляет этими запросами.</p>
       <p>Подробнее: <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.</p>
       <h2>Статистика посещений</h2>
-      <p>Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта проверяется.</p>
-      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
-      <p>Подробнее: <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.</p>
+      <p>С вашего разрешения сайт использует Google Analytics 4 для статистики посещений: просмотров страниц, источников переходов, примерного региона, устройств и общей вовлечённости. Сервис может использовать cookies и обрабатывать технические данные в соответствии с политикой конфиденциальности Google. При отказе Google Analytics 4 не запускается. Вы можете изменить или отозвать своё разрешение в разделе „Настройки конфиденциальности“. Сайт и его функции остаются доступны независимо от этого выбора.</p>
+      <p>Подробнее: <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a>.</p>
       <h2>Ваши права и связь с нами</h2>
       <p>Вы можете изменить решение о запоминании настроек в любое время через «Настройки конфиденциальности» или удалить соответствующие данные сайта в браузере.</p>
       <p>По вопросам конфиденциальности, обработки предоставленных вами данных, включая комментарии и электронную переписку, обращайтесь по адресу <a href="mailto:incusluminis@gmail.com">incusluminis@gmail.com</a>. Информация об обработке данных сторонними сервисами и управлении ими доступна в соответствующих политиках конфиденциальности Google и Cloudflare. Вы также вправе обратиться в компетентный орган по защите персональных данных.</p>
@@ -147,6 +146,7 @@
     <script src="../consent/vendor/consent-core.js?v=footer-link"></script>
     <script src="../consent/vendor/preferences-store.js?v=footer-link"></script>
     <script src="../consent/vendor/consent-ui.js?v=footer-link"></script>
+    <script src="../consent/ga4-loader.js?v=footer-link"></script>
     <script src="../consent/roads-consent.js?v=footer-link"></script>
     <script>
       function rotApplyView(v) {

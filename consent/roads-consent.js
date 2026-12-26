@@ -11,7 +11,7 @@
 
   var COPY = {
     banner:
-      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив» включается только по вашему выбору. Решение можно изменить позже.",
+      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента», вкладки «Метки / Архив» и статистика посещений включаются только по вашему выбору. Решение можно изменить позже.",
     accept: "Принять",
     reject: "Отклонить",
     manage: "Настроить",
@@ -22,7 +22,8 @@
     noticeMissing: "Уведомление о конфиденциальности недоступно.",
     noticeLink: "Уведомление о конфиденциальности",
     purposes: {
-      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве."
+      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве.",
+      analytics: "Статистика посещений (Google Analytics)"
     }
   };
 
@@ -137,6 +138,9 @@
       clock: opts.clock || { now: function () { return new Date(); } },
       eventTarget: opts.eventTarget === undefined ? root : opts.eventTarget
     });
+    if (root.ILGa4Loader && typeof root.ILGa4Loader.attach === "function") {
+      root.ILGa4Loader.attach(consent);
+    }
     var vendorCommit = consent.commit.bind(consent);
     var store = api.createPreferencesStore({
       consent: consent,

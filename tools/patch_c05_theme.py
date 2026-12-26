@@ -11,6 +11,7 @@ UI = (ROOT / "consent" / "vendor" / "consent-ui.js").read_text(encoding="utf-8")
 CSS = (ROOT / "consent" / "vendor" / "consent-ui.css").read_text(encoding="utf-8")
 MANIFEST = (ROOT / "consent" / "vendor" / "roadsoftimes.json").read_text(encoding="utf-8")
 ADAPTER = (ROOT / "consent" / "roads-consent.js").read_text(encoding="utf-8")
+GA4 = (ROOT / "consent" / "ga4-loader.js").read_text(encoding="utf-8")
 NOTICE = (ROOT / "docs" / "consent" / "privacy-notice-draft.html").read_text(encoding="utf-8")
 
 PLUSONE = """<script src='http://apis.google.com/js/plusone.js' type='text/javascript'>
@@ -229,6 +230,7 @@ def patch(xml: str) -> str:
         + cdata_script(CORE)
         + cdata_script(STORE)
         + cdata_script(UI)
+        + cdata_script(GA4)
         + cdata_script(ADAPTER)
     )
     marker = "<script>\nfunction rotApplyView(v){"
