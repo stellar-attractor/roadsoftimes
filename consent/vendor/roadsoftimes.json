@@ -1,17 +1,17 @@
 {
   "siteId": "roadsoftimes",
-  "policyVersion": "2026-12-v1",
+  "policyVersion": "2026-12-ga4-v2",
   "availablePurposes": {
     "preferences": true,
     "rememberObserverLocation": false,
-    "analytics": false,
+    "analytics": true,
     "media": false,
     "ads": false
   },
   "providers": {
     "preferences": [],
     "rememberObserverLocation": [],
-    "analytics": [],
+    "analytics": ["google-analytics4"],
     "media": [],
     "ads": []
   }

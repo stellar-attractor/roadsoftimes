@@ -3662,18 +3662,18 @@ window.addEventListener('load', function() {
 <script type='application/json' id='il-consent-manifest'>
 {
   "siteId": "roadsoftimes",
-  "policyVersion": "2026-12-v1",
+  "policyVersion": "2026-12-ga4-v2",
   "availablePurposes": {
     "preferences": true,
     "rememberObserverLocation": false,
-    "analytics": false,
+    "analytics": true,
     "media": false,
     "ads": false
   },
   "providers": {
     "preferences": [],
     "rememberObserverLocation": [],
-    "analytics": [],
+    "analytics": ["google-analytics4"],
     "media": [],
     "ads": []
   }
@@ -3740,14 +3740,11 @@ window.addEventListener('load', function() {
 
       <h2>Статистика посещений</h2>
       <p>
-        Для инфраструктуры сайта настроен Cloudflare Web Analytics, предназначенный для получения статистики
-        посещений и показателей загрузки страниц. Фактический сбор браузерных метрик на основном адресе сайта
-        проверяется.
+        С вашего разрешения сайт использует Google Analytics 4 для статистики посещений: просмотров страниц, источников переходов, примерного региона, устройств и общей вовлечённости. Сервис может использовать cookies и обрабатывать технические данные в соответствии с политикой конфиденциальности Google. При отказе Google Analytics 4 не запускается. Вы можете изменить или отозвать своё разрешение в разделе „Настройки конфиденциальности“. Сайт и его функции остаются доступны независимо от этого выбора.
       </p>
-      <p>Настройка запоминания интерфейса не управляет этим сервисом.</p>
       <p>
         Подробнее:
-        <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>.
+        <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Google</a>.
       </p>
 
       <h2>Ваши права и связь с нами</h2>
@@ -3859,7 +3856,6 @@ window.addEventListener('load', function() {
     PURPOSES.forEach(function (purpose) {
       available[purpose] = sourceAvailable[purpose] === true;
     });
-    available.analytics = false;
     available.ads = false;
 
     var providers = {};
@@ -3870,6 +3866,12 @@ window.addEventListener('load', function() {
         ? list.filter(function (item) { return typeof item === 'string' && item; })
         : [];
     });
+
+    // WEB-03: analytics is available only for the reviewed, explicitly configured GA4 provider.
+    providers.analytics = providers.analytics.filter(function (provider) {
+      return provider === 'google-analytics4';
+    });
+    available.analytics = available.analytics && providers.analytics.length > 0;
 
     return {
       siteId: manifest.siteId,
@@ -5142,6 +5144,249 @@ window.addEventListener('load', function() {
 (function (root) {
   "use strict";
 
+  var MEASUREMENT_ID = "G-QDXYG1SE7B";
+  var DATA_LAYER = "rotGa4DataLayer";
+  var COOKIE_PREFIX = "rotga4";
+  var ALLOWED_HOSTS = {
+    "www.roadsoftimes.com": true,
+    "roadsoftimes.com": true
+  };
+  var ALLOWED_QUERY = {
+    utm_source: true,
+    utm_medium: true,
+    utm_campaign: true,
+    utm_term: true,
+    utm_content: true,
+    utm_id: true
+  };
+
+  var attached = false;
+  var state = "denied";
+  var initialized = false;
+  var configured = false;
+  var lastAnalyticsGranted = null;
+
+  function hostname() {
+    return root.location && root.location.hostname ? String(root.location.hostname) : "";
+  }
+
+  function canonicalHost() {
+    return ALLOWED_HOSTS[hostname()] === true;
+  }
+
+  function disableKey() {
+    return "ga-disable-" + MEASUREMENT_ID;
+  }
+
+  function analyticsAllowed(consent) {
+    return !!(consent && typeof consent.isAllowed === "function" && consent.isAllowed("analytics", "google-analytics4"));
+  }
+
+  function layer() {
+    root[DATA_LAYER] = root[DATA_LAYER] || [];
+    return root[DATA_LAYER];
+  }
+
+  function gtagLocal() {
+    layer().push(arguments);
+  }
+
+  function consentState(analyticsGranted) {
+    return {
+      analytics_storage: analyticsGranted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    };
+  }
+
+  function safeAttributionValue(value) {
+    var text = String(value == null ? "" : value);
+    if (!text || text.length > 100) return false;
+    if (text.indexOf("@") !== -1) return false;
+    return true;
+  }
+
+  function sanitizeUrl(value) {
+    if (!value) return "";
+    try {
+      var url = new URL(value, root.location && root.location.href ? root.location.href : "https://www.roadsoftimes.com/");
+      var kept = [];
+      url.searchParams.forEach(function (paramValue, key) {
+        if (ALLOWED_QUERY[String(key).toLowerCase()] === true && safeAttributionValue(paramValue)) {
+          kept.push([key, paramValue]);
+        }
+      });
+      var clean = url.origin + url.pathname;
+      if (kept.length) {
+        var params = new URLSearchParams();
+        kept.forEach(function (pair) {
+          params.append(pair[0], pair[1]);
+        });
+        clean += "?" + params.toString();
+      }
+      return clean;
+    } catch (err) {
+      return String(value).split("#")[0].split("?")[0];
+    }
+  }
+
+  function ownCookieNames() {
+    var stream = MEASUREMENT_ID.replace(/^G-/, "");
+    return [COOKIE_PREFIX + "_ga", COOKIE_PREFIX + "_ga_" + stream, COOKIE_PREFIX + "_gid"];
+  }
+
+  function expireCookie(name) {
+    var host = hostname();
+    var bare = host.replace(/^www\./, "");
+    var parts = [
+      name + "=; Max-Age=0; path=/",
+      name + "=; Max-Age=0; path=/; domain=" + host,
+      name + "=; Max-Age=0; path=/; domain=." + bare
+    ];
+    for (var i = 0; i < parts.length; i++) {
+      try {
+        root.document.cookie = parts[i];
+      } catch (err) {}
+    }
+  }
+
+  function cookiePresent(name) {
+    var raw = "";
+    try {
+      raw = root.document.cookie || "";
+    } catch (err) {
+      return false;
+    }
+    return raw.split(";").some(function (part) {
+      return part.split("=")[0].trim() === name;
+    });
+  }
+
+  function clearOwnCookies() {
+    ownCookieNames().forEach(function (name) {
+      if (cookiePresent(name)) {
+        expireCookie(name);
+      }
+    });
+  }
+
+  function ensureInit() {
+    if (initialized) return;
+    initialized = true;
+    layer();
+    gtagLocal("consent", "default", consentState(false));
+    gtagLocal("js", new Date());
+  }
+
+  function setAnalyticsConsent(granted) {
+    if (!initialized || lastAnalyticsGranted === granted) return;
+    lastAnalyticsGranted = granted;
+    gtagLocal("consent", "update", consentState(granted));
+  }
+
+  function configureIfAllowed(consent) {
+    if (!canonicalHost() || !analyticsAllowed(consent) || root[disableKey()] === true) {
+      return;
+    }
+    setAnalyticsConsent(true);
+    if (!configured) {
+      gtagLocal("config", MEASUREMENT_ID, {
+        send_page_view: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_prefix: COOKIE_PREFIX,
+        page_location: sanitizeUrl(root.location && root.location.href),
+        page_referrer: sanitizeUrl(root.document && root.document.referrer)
+      });
+      configured = true;
+    }
+  }
+
+  function loadScript(consent) {
+    var scriptNode = root.document.createElement("script");
+    scriptNode.async = true;
+    scriptNode.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID + "&l=" + DATA_LAYER;
+    scriptNode.setAttribute("data-rot-ga4", MEASUREMENT_ID);
+    scriptNode.onload = function () {
+      state = "loaded";
+      if (analyticsAllowed(consent) && root[disableKey()] !== true) {
+        configureIfAllowed(consent);
+        return;
+      }
+      setAnalyticsConsent(false);
+    };
+    scriptNode.onerror = function () {
+      state = "error";
+    };
+    root.document.head.appendChild(scriptNode);
+  }
+
+  function denyAnalytics() {
+    root[disableKey()] = true;
+    if (initialized) {
+      setAnalyticsConsent(false);
+    }
+    clearOwnCookies();
+    if (state !== "loading" && state !== "loaded" && state !== "error") {
+      state = "denied";
+    }
+  }
+
+  function sync(consent) {
+    if (!canonicalHost()) {
+      root[disableKey()] = true;
+      return;
+    }
+    if (analyticsAllowed(consent)) {
+      root[disableKey()] = false;
+      if (state === "error") {
+        return;
+      }
+      if (state === "loaded") {
+        configureIfAllowed(consent);
+        return;
+      }
+      if (state === "loading") {
+        return;
+      }
+      ensureInit();
+      state = "loading";
+      loadScript(consent);
+      return;
+    }
+    denyAnalytics();
+  }
+
+  function attach(consent) {
+    if (!consent) return;
+    sync(consent);
+    if (attached) return;
+    attached = true;
+    if (typeof consent.subscribe === "function") {
+      consent.subscribe(function () {
+        sync(consent);
+      });
+    }
+  }
+
+  root.ILGa4Loader = {
+    measurementId: MEASUREMENT_ID,
+    dataLayerName: DATA_LAYER,
+    cookiePrefix: COOKIE_PREFIX,
+    attach: attach,
+    sync: sync,
+    sanitizeUrl: sanitizeUrl
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+//]]>
+</script>
+<script type='text/javascript'>
+//<![CDATA[
+(function (root) {
+  "use strict";
+
   var SETTINGS_KEY = "rot-ui-settings";
   var LEGACY_VIEW_KEY = "rot-view";
   var LEGACY_TAB_KEY = "rot-sidebar-tab";
@@ -5152,7 +5397,7 @@ window.addEventListener('load', function() {
 
   var COPY = {
     banner:
-      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента» и вкладки «Метки / Архив» включается только по вашему выбору. Решение можно изменить позже.",
+      "Сайт использует необходимые технологии, чтобы показать страницы. Запоминание вида «Карточки / Лента», вкладки «Метки / Архив» и статистика посещений включаются только по вашему выбору. Решение можно изменить позже.",
     accept: "Принять",
     reject: "Отклонить",
     manage: "Настроить",
@@ -5163,7 +5408,8 @@ window.addEventListener('load', function() {
     noticeMissing: "Уведомление о конфиденциальности недоступно.",
     noticeLink: "Уведомление о конфиденциальности",
     purposes: {
-      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве."
+      preferences: "Запоминать вид ленты и вкладку боковой колонки на этом устройстве.",
+      analytics: "Статистика посещений (Google Analytics)"
     }
   };
 
@@ -5278,6 +5524,9 @@ window.addEventListener('load', function() {
       clock: opts.clock || { now: function () { return new Date(); } },
       eventTarget: opts.eventTarget === undefined ? root : opts.eventTarget
     });
+    if (root.ILGa4Loader && typeof root.ILGa4Loader.attach === "function") {
+      root.ILGa4Loader.attach(consent);
+    }
     var vendorCommit = consent.commit.bind(consent);
     var store = api.createPreferencesStore({
       consent: consent,

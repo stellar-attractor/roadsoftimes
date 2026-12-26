@@ -319,14 +319,15 @@ test('native YouTube iframe stays in place after boot, accept, and reject', () =
   assert.equal(JSON.parse(storage.getItem('il-consent-v1')).choices.media, false);
 });
 
-test('settings expose interface preferences and no media toggle', () => {
+test('settings expose interface preferences and analytics, without a media toggle', () => {
   const storage = createMemoryStorage();
   const { document } = bootPage(storage, { noticeBeforeBoot: true });
   clickText(document, 'Настроить');
   const purposes = document.querySelectorAll('input').map((item) => item.getAttribute('data-purpose'));
   const labels = document.querySelectorAll('span').map((item) => item.textContent);
-  assert.deepEqual(purposes, ['preferences']);
+  assert.deepEqual(purposes, ['preferences', 'analytics']);
   assert.equal(labels.some((text) => text.includes('Запоминать вид ленты')), true);
+  assert.equal(labels.some((text) => text.includes('Статистика посещений (Google Analytics)')), true);
   assert.equal(labels.some((text) => /YouTube|медиа|видео/i.test(text)), false);
 });
 

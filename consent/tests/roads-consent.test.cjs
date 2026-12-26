@@ -249,7 +249,7 @@ test('cross-tab withdrawal clears owned settings and keeps the live view', () =>
   assert.equal(JSON.parse(storage.getItem('rot-ui-settings')).value.view, 'feed');
   storage.setItem('il-consent-v1', JSON.stringify({
     schemaVersion: 1,
-    policyVersion: '2026-12-v1',
+    policyVersion: '2026-12-ga4-v2',
     decidedAt: '2026-12-25T12:00:00.000Z',
     expiresAt: '2027-06-23T12:00:00.000Z',
     choices: {
