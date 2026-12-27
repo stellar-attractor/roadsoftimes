@@ -7,11 +7,12 @@
 
 ## Current repository theme
 
-**Recorded:** 2026-12-27 after WEB-05 navigation and placeholder edits. Live Blogger still serves the uploaded WEB-04 theme until a separate owner restore/upload. Layout page HTML changes in this batch also need a separate owner paste into Blogger Pages/Layout.
+**Recorded:** 2026-12-27 after the issue 23 Blogger-notice candidate. Live Blogger still serves the previously uploaded theme until a separate owner restore/upload.
 
 | File | Role | SHA-256 |
 |---|---|---|
-| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `6bff57e865d547d4f4bc3160ee891b1e08c4b91b53d1ef910bc095dad62e74ac` |
+| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `307ba5fa84feda238fec61806969f64b25a98e86d6e4ee7fd16413c911d50fe6` |
+| `docs/templates/backups/2026-12-27-issue23/roadsoftimes.xml` | WEB-05 canonical XML immediately before issue 23 | `6bff57e865d547d4f4bc3160ee891b1e08c4b91b53d1ef910bc095dad62e74ac` |
 | `docs/templates/backups/2026-12-27/roadsoftimes.xml` | WEB-04-B canonical XML immediately before WEB-05 | `f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1` |
 | `docs/templates/backups/2026-12-26/roadsoftimes.xml` | Consent V1 canonical XML immediately before WEB-04-B | `98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49` |
 | `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` | Owner-supplied live export from 2026-12-24, before Consent V1 | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
@@ -22,11 +23,12 @@ The 2026-12-24 checksum in earlier copies of this note was stale after Consent V
 
 ### Rollback
 
-1. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-27/roadsoftimes.xml` to undo WEB-05 and keep WEB-04-B plus Consent V1.
-2. Restore from `docs/templates/backups/2026-12-26/roadsoftimes.xml` to undo WEB-04-B and keep Consent V1.
-3. Restore from `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` only if the owner also wants to undo Consent V1.
-4. Run `python3 build_template.py --check` and `python3 -m unittest discover -s tests -p 'test_*.py'`.
-5. A live rollback is a separate Blogger restore of the matching backup. Git revert alone does not change `www.roadsoftimes.com`. Layout page HTML is restored only by a separate owner paste of the previous Pages/Layout source.
+1. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-27-issue23/roadsoftimes.xml` to undo issue 23 and keep WEB-05 plus Consent V1.
+2. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-27/roadsoftimes.xml` to undo WEB-05 and keep WEB-04-B plus Consent V1.
+3. Restore from `docs/templates/backups/2026-12-26/roadsoftimes.xml` to undo WEB-04-B and keep Consent V1.
+4. Restore from `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` only if the owner also wants to undo Consent V1.
+5. Run `python3 build_template.py --check` and `python3 -m unittest discover -s tests -p 'test_*.py'`.
+6. A live rollback is a separate Blogger restore of the matching backup. Git revert alone does not change `www.roadsoftimes.com`. Layout page HTML is restored only by a separate owner paste of the previous Pages/Layout source.
 
 ## Why the repository lagged
 
