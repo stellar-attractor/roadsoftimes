@@ -290,7 +290,16 @@
 .rc-donut-thumbs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
 .rc-donut-thumb { height: 40px; width: auto; object-fit: contain; border-radius: 2px; opacity: 0.85; cursor: pointer; transition: opacity .15s; }
 .rc-donut-thumb:hover { opacity: 1; }
+.rot-cat-intro { margin: 0 0 18px; padding: 0 0 14px; border-bottom: 1px solid #1a1a0e; font-family: 'PT Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #c8c0a8; }
+.rot-cat-intro p { margin: 0 0 10px; }
+.rot-cat-intro a { color: #c9a84c; text-decoration: none; }
+.rot-cat-intro a:hover { text-decoration: underline; }
 </style>
+
+<div class="rot-cat-intro">
+  <p>Это существующий каталог экспонатов проекта «Дороги Времён». Записи открываются из каталога; отдельных страниц для каждого экспоната здесь нет.</p>
+  <p>Связанные разделы: <a href="https://www.roadsoftimes.com/p/museums.html">Музеи</a> и <a href="https://www.roadsoftimes.com/p/blog-page.html">О проекте</a>.</p>
+</div>
 
 <div class="rot-cat">
   <div class="rc-quick-section">
@@ -373,7 +382,7 @@
   var MEDIA_CDN = 'https://media.roadsoftimes.com'; // webm / png / jpg / svg assets
   var MEDIA_CDN_FALLBACK = 'https://media-roadsoftimes.pages.dev';
   var DB_CDN = MEDIA_CDN + '/db'; // JSON catalogs (Epic #47) — museums.json + infographics.json
-  var EXHIBIT  = 'https://roadsoftimes.blogspot.com/p/exhibit.html';
+  var EXHIBIT  = 'https://www.roadsoftimes.com/p/exhibit.html';
   var DB       = DB_CDN + '/infographics.json';
   var PER_PAGE = 12;
   var all = [], filtered = [], currentPage = 1;

@@ -1425,11 +1425,11 @@ embed, img, object, video {max-width: 100%;}
     <nav class='rot-nav'>
       <ul>
         <li id='rot-nav-home'><a expr:href='data:blog.homepageUrl'>Главная</a></li>
-        <li id='rot-nav-dorogi'><a href='https://roadsoftimes.blogspot.com/p/roads.html'>Дороги</a></li>
-        <li id='rot-nav-vremena'><a href='https://roadsoftimes.blogspot.com/p/times.html'>Времена</a></li>
-        <li id='rot-nav-mesta'><a href='https://roadsoftimes.blogspot.com/p/places.html'>Места</a></li>
-        <li id='rot-nav-muzei'><a href='https://roadsoftimes.blogspot.com/p/museums.html'>Музеи</a></li>
-        <li id='rot-nav-catalog'><a href='https://roadsoftimes.blogspot.com/p/catalog.html'>Каталог</a></li>
+        <li id='rot-nav-dorogi'><a href='https://www.roadsoftimes.com/p/roads.html'>Дороги</a></li>
+        <li id='rot-nav-vremena'><a href='https://www.roadsoftimes.com/p/times.html'>Времена</a></li>
+        <li id='rot-nav-mesta'><a href='https://www.roadsoftimes.com/p/places.html'>Места</a></li>
+        <li id='rot-nav-muzei'><a href='https://www.roadsoftimes.com/p/museums.html'>Музеи</a></li>
+        <li id='rot-nav-catalog'><a href='https://www.roadsoftimes.com/p/catalog.html'>Каталог</a></li>
       </ul>
     </nav>
     <div class='rot-header-icons' id='rot-toolbar-target'/>
@@ -2730,8 +2730,8 @@ embed, img, object, video {max-width: 100%;}
   <a href="https://t.me/roadsoftimes" target="_blank" title="Telegram">
     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjS2be4Ss3kIPbPaX3ECwhXdxtqeUHNPFO04T_QPgtL5Sgd_ZyM2d1pgceF_KYB6_Get0uhbvXTMQTPoxdgf6SYWTTaCfv7Xpyb37vbH-WNPEACkhbh2qECgJ1Acei0EjMHPug__2ESkEeCUspV5sLcetrPsYPy0H5BCIwR-3991QRdmERpacpDvFKj8Y8/s32/telegram.png" />
   </a>
-  <a href="https://roadsoftimes.blogspot.com" target="_blank" title="Roads of Times">
-    <img src="https://lh5.googleusercontent.com/-pNOmYgySg8Q/VHrF7fgMvqI/AAAAAAAAErE/hlXNHCLPRj4/s32-no/blogger_32.png" alt="Nebulacast"/>
+  <a href="https://www.roadsoftimes.com" target="_blank" title="Roads of Times">
+    <img src="https://lh5.googleusercontent.com/-pNOmYgySg8Q/VHrF7fgMvqI/AAAAAAAAErE/hlXNHCLPRj4/s32-no/blogger_32.png" alt="Roads of Times"/>
   </a>
   <!-- YouTube — temporarily removed
   <a href="https://www.youtube.com/user/bizbur08" target="_blank" title="YouTube">
@@ -3174,12 +3174,11 @@ window.addEventListener('load', function() {
           <div class='rot-widget'>
             <div class='rot-widget-header'>Подписаться</div>
             <div class='rot-widget-body'>
-              <p class='rot-subscribe-text'>Новые маршруты, экспедиции и артефакты  прямо на почту.</p>
+              <p class='rot-subscribe-text'>Новые маршруты, экспедиции и артефакты — следите в VK, Telegram и RSS.</p>
               <div class='rot-socials'>
-                <a class='rot-social-btn' href='#'>VK</a>
-                <a class='rot-social-btn' href='#'>TG</a>
-                <a class='rot-social-btn' href='#'>YT</a>
-                <a class='rot-social-btn' href='#'>RSS</a>
+                <a class='rot-social-btn' href='https://vk.com/roadsoftimes' target='_blank' rel='noopener'>VK</a>
+                <a class='rot-social-btn' href='https://t.me/roadsoftimes' target='_blank' rel='noopener'>TG</a>
+                <a class='rot-social-btn' href='https://www.roadsoftimes.com/feeds/posts/default'>RSS</a>
               </div>
             </div>
           </div>
@@ -3384,22 +3383,22 @@ window.addEventListener('load', function() {
     <h2 class='rot-section-title'>Выберите свой путь</h2>
   </div>
   <div class='rot-path-grid'>
-    <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/roads.html'>
+    <a class='rot-path-card' href='https://www.roadsoftimes.com/p/roads.html'>
       <span class='rot-path-icon'>🧭</span>
       <div class='rot-path-title'>Дороги</div>
       <p class='rot-path-desc'>Маршруты и поездки</p>
     </a>
-    <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/times.html'>
+    <a class='rot-path-card' href='https://www.roadsoftimes.com/p/times.html'>
       <span class='rot-path-icon'>📜</span>
       <div class='rot-path-title'>Времена</div>
       <p class='rot-path-desc'>История и события</p>
     </a>
-    <a class='rot-path-card' expr:href='data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;'>
+    <a class='rot-path-card' href='https://www.roadsoftimes.com/p/museums.html'>
       <span class='rot-path-icon'>🏛&#65039;</span>
       <div class='rot-path-title'>Музеи</div>
       <p class='rot-path-desc'>Коллекции и выставки</p>
     </a>
-    <a class='rot-path-card' href='https://roadsoftimes.blogspot.com/p/catalog.html'>
+    <a class='rot-path-card' href='https://www.roadsoftimes.com/p/catalog.html'>
       <span class='rot-path-icon'>&#9881;&#65039;</span>
       <div class='rot-path-title'>Каталог</div>
       <p class='rot-path-desc'>Техника и артефакты</p>
@@ -3499,7 +3498,7 @@ window.addEventListener('load', function() {
 <b:section class='footersec' id='footersec3' showaddelement='yes'>
   <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='1'>
     <b:widget-settings>
-      <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://roadsoftimes.blogspot.com/","position":0,"title":"Home"}}]]></b:widget-setting>
+      <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"https://www.roadsoftimes.com/","position":0,"title":"Home"}}]]></b:widget-setting>
       <b:widget-setting name='homeTitle'>Home</b:widget-setting>
     </b:widget-settings>
     <b:includable id='main'>
@@ -3551,18 +3550,18 @@ window.addEventListener('load', function() {
     <p class='rot-footer-col-title'>Навигация</p>
     <ul class='rot-footer-links'>
       <li><a expr:href='data:blog.homepageUrl'>Главная</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/roads.html'>Дороги</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/times.html'>Времена</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/places.html'>Места</a></li>
-      <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;'>Музеи</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/roads.html'>Дороги</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/times.html'>Времена</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/places.html'>Места</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/museums.html'>Музеи</a></li>
       <li><a expr:href='data:blog.homepageUrl + &quot;search/label/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B0%D1%82%D1%8B&quot;'>Экспонаты</a></li>
     </ul>
   </div>
   <div>
     <p class='rot-footer-col-title'>Информация</p>
     <ul class='rot-footer-links'>
-      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page.html'>О проекте</a></li>
-      <li><a href='https://roadsoftimes.blogspot.com/p/blog-page_11.html'>Контакты</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/blog-page.html'>О проекте</a></li>
+      <li><a href='https://www.roadsoftimes.com/p/blog-page_11.html'>Контакты</a></li>
       <li><a href='#rot-privacy-notice' data-notice='privacy'>Уведомление о конфиденциальности</a></li>
       <li><span id='rot-consent-footer'></span></li>
       <li><a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>RSS</a></li>
@@ -3573,14 +3572,13 @@ window.addEventListener('load', function() {
     <ul class='rot-footer-links'>
       <li><a href='https://vk.com/roadsoftimes' target='_blank'>VK</a></li>
       <li><a href='https://t.me/roadsoftimes' target='_blank'>Telegram</a></li>
-      <li><a href='#'>YouTube</a></li>
     </ul>
   </div>
 </div>
 <div class='rot-footer-bottom-bar'>
   <div class='rot-footer-bottom'>
     <span>&#169; 2026 Дороги Времён</span>
-    <div><a href='https://vk.com/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>VK</a><a href='https://t.me/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>TG</a><a href='#' style='color:#998f7e'>YT</a></div>
+    <div><a href='https://vk.com/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>VK</a><a href='https://t.me/roadsoftimes' style='color:#998f7e;margin-right:10px' target='_blank'>TG</a></div>
   </div>
 </div>
 <div id='footer'><div id='copyrights'>&#160;</div></div><!-- #footer -->

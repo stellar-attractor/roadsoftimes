@@ -40,7 +40,7 @@
 .rot-mus .view-grid .rm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
 .rot-mus .view-grid .rm-card:hover .rm-photo img { transform: scale(1.05); }
 .rot-mus .view-grid .rm-photo .rm-no-photo {
-  font-family: 'Orbitron', sans-serif; font-size: 9px; color: #2a2510; letter-spacing: 2px;
+  font-family: 'PT Sans', sans-serif; font-size: 12px; color: #7a7060; letter-spacing: 0.04em;
 }
 .rot-mus .view-grid .rm-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .rot-mus .view-grid .rm-name { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 500; color: #e8e0cc; line-height: 1.25; margin-bottom: 2px; }
@@ -63,7 +63,7 @@
   flex-shrink: 0; border-radius: 2px;
 }
 .rot-mus .view-list .rm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rot-mus .view-list .rm-photo .rm-no-photo { font-family: 'Orbitron', sans-serif; font-size: 8px; color: #2a2510; letter-spacing: 2px; }
+.rot-mus .view-list .rm-photo .rm-no-photo { font-family: 'PT Sans', sans-serif; font-size: 11px; color: #7a7060; letter-spacing: 0.04em; }
 .rot-mus .view-list .rm-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
 .rot-mus .view-list .rm-name { font-size: 15px; font-weight: 700; color: #e0d8c0; line-height: 1.3; }
 .rot-mus .view-list .rm-loc { font-size: 12px; color: #7ab0b0; }
@@ -104,7 +104,7 @@
   flex-shrink: 0; overflow: hidden; align-self: stretch;
 }
 .rot-mus .rm-detail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rot-mus .rm-detail-photo .rm-no-photo { font-family: 'Orbitron', sans-serif; font-size: 9px; color: #2a2510; letter-spacing: 2px; }
+.rot-mus .rm-detail-photo .rm-no-photo { font-family: 'PT Sans', sans-serif; font-size: 12px; color: #7a7060; letter-spacing: 0.04em; }
 .rot-mus .rm-detail-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; min-width: 0; }
 .rot-mus .rm-detail-name { font-size: 17px; font-weight: 700; color: #e0d8c0; line-height: 1.3; text-decoration: none; display: block; }
 .rot-mus a.rm-detail-name:hover { color: #f0e8d0; text-decoration: underline; }
@@ -127,9 +127,26 @@
 }
 
 .rot-mus .rm-empty { padding: 60px; text-align: center; color: #3a3020; font-size: 13px; letter-spacing: 1px; }
+.rot-mus .rm-intro { margin: 0 0 18px; padding: 0 0 14px; border-bottom: 1px solid #1a1a0e; font-size: 14px; line-height: 1.6; color: #c8c0a8; }
+.rot-mus .rm-intro p { margin: 0 0 10px; }
+.rot-mus .rm-intro ul { margin: 0; padding: 0 0 0 18px; }
+.rot-mus .rm-intro li { margin: 0 0 4px; }
+.rot-mus .rm-intro a { color: #c9a84c; text-decoration: none; }
+.rot-mus .rm-intro a:hover { text-decoration: underline; }
 </style>
 
 <div class="rot-mus">
+  <div class="rm-intro">
+    <p>На этой странице каталог музеев и коллекций. Ниже — уже опубликованные материалы о части этих визитов. Записи без отдельной статьи остаются только в каталоге.</p>
+    <ul>
+      <li><a href="https://www.roadsoftimes.com/2026/06/blog-post_756.html">Музей «Крепость Болкув»</a></li>
+      <li><a href="https://www.roadsoftimes.com/2026/06/panzermuseum.html">Panzermuseum Мюнстер</a></li>
+      <li><a href="https://www.roadsoftimes.com/2026/07/lkii.html">LKII</a></li>
+      <li><a href="https://www.roadsoftimes.com/2026/06/deutsches-marinemuseum.html">Marinemuseum</a></li>
+      <li><a href="https://www.roadsoftimes.com/2026/06/blog-post_421.html">Музей «Крепость Кюстрин»</a></li>
+      <li><a href="https://www.roadsoftimes.com/2026/10/1.html">ФАУ-1</a></li>
+    </ul>
+  </div>
   <div class="toolbar">
     <div class="toolbar-left">
       <span id="rm-count"></span>
@@ -213,7 +230,7 @@
   function photo(r, cls){
     var urls = museumPhotoUrls(r);
     if (urls) return '<img src="' + esc(urls.primary) + '" data-museum-photo="1" data-museum-photo-fallback="' + esc(urls.fallback) + '" alt="" loading="lazy">';
-    return '<span class="rm-no-photo">NO PHOTO</span>';
+    return '<span class="rm-no-photo">Нет фото</span>';
   }
 
   function museumPhotoUrls(r){
@@ -235,7 +252,7 @@
     var fallback = image.getAttribute('data-museum-photo-fallback');
     image.removeAttribute('data-museum-photo-fallback');
     if (fallback) image.src = fallback;
-    else if (image.parentNode) image.parentNode.innerHTML = '<span class="rm-no-photo">NO PHOTO</span>';
+    else if (image.parentNode) image.parentNode.innerHTML = '<span class="rm-no-photo">Нет фото</span>';
   }, true);
 
   function renderCards(){
