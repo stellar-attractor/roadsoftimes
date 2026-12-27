@@ -55,10 +55,11 @@ class Web05NavThemeTest(unittest.TestCase):
         self.assertIn("https://www.roadsoftimes.com/p/catalog.html", self.nav)
         self.assertIn("https://www.roadsoftimes.com/p/blog-page.html", self.footer)
         self.assertIn("https://www.roadsoftimes.com/p/blog-page_11.html", self.footer)
-        self.assertIn(
-            'expr:href=\'data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;\'',
-            self.path_cards,
-        )
+        self.assertIn("https://www.roadsoftimes.com/p/museums.html", self.path_cards)
+        self.assertIn("https://www.roadsoftimes.com/p/museums.html", self.footer)
+        self.assertNotIn("search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8", self.path_cards)
+        self.assertNotIn("search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8", self.footer)
+        self.assertIn("search/label/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B0%D1%82%D1%8B", self.footer)
 
     def test_footer_and_subscribe_have_no_hash_placeholders(self):
         self.assertNotRegex(self.footer, r"""href=['"]#['"]""")
@@ -66,6 +67,10 @@ class Web05NavThemeTest(unittest.TestCase):
         self.assertIn("https://vk.com/roadsoftimes", self.subscribe)
         self.assertIn("https://t.me/roadsoftimes", self.subscribe)
         self.assertIn("https://www.roadsoftimes.com/feeds/posts/default", self.subscribe)
+        self.assertIn("следите в VK, Telegram и RSS", self.subscribe)
+        self.assertNotIn("прямо на почту", self.subscribe)
+        self.assertIn("<b:widget-setting name='content'/>", self.subscribe)
+        self.assertNotIn("data:content", self.subscribe)
 
     def test_no_yt_placeholder(self):
         self.assertNotIn(">YT<", self.subscribe)
@@ -131,6 +136,9 @@ class Web05NavThemeTest(unittest.TestCase):
             self.assertNotIn("NO PHOTO", html, name)
             self.assertIn("Нет фото", html, name)
             self.assertRegex(html, r'href="https://www.roadsoftimes.com/20\d\d/')
+            self.assertNotRegex(html, r"восемь записей|одна запись|два периода|два места")
+            self.assertNotIn("Фото к", html)
+            self.assertNotIn("есть фотографии", html)
 
     def test_layout_html_hrefs_use_canonical_host_only(self):
         for name in LAYOUT_HTML:

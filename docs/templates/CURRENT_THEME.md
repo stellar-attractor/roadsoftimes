@@ -11,7 +11,7 @@
 
 | File | Role | SHA-256 |
 |---|---|---|
-| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `a6e68cd69f1065cf8b47f021d99511b1b57030677f4c82ee4586185b6c758ecb` |
+| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `6bff57e865d547d4f4bc3160ee891b1e08c4b91b53d1ef910bc095dad62e74ac` |
 | `docs/templates/backups/2026-12-27/roadsoftimes.xml` | WEB-04-B canonical XML immediately before WEB-05 | `f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1` |
 | `docs/templates/backups/2026-12-26/roadsoftimes.xml` | Consent V1 canonical XML immediately before WEB-04-B | `98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49` |
 | `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` | Owner-supplied live export from 2026-12-24, before Consent V1 | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
