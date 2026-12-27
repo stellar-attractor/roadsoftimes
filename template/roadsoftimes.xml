@@ -7,6 +7,7 @@
 <link href='https://media.roadsoftimes.com/assets/apple-touch-icon.png' rel='apple-touch-icon'/>
 
 <b:include data='blog' name='all-head-content'/>
+<script type='text/javascript'>cookieChoices = {};</script>
 
 <!-- WEB-04-B: Blogger all-head-content already emits canonical, description when
      Search Description is set, and Open Graph title/url/description/image.
@@ -3673,7 +3674,7 @@ window.addEventListener('load', function() {
 </script>
 <div id='rot-privacy-notice' hidden='hidden'>
       <h1>Уведомление о конфиденциальности</h1>
-      <p>Последнее обновление: 25 декабря 2026 г.</p>
+      <p>Последнее обновление: 27 декабря 2026 г.</p>
 
       <h2>О сайте</h2>
       <p>«Дороги Времён» — проект IncusLuminis, посвящённый путешествиям, музеям и истории.</p>
@@ -3689,6 +3690,11 @@ window.addEventListener('load', function() {
         При использовании этих сервисов их поставщикам могут передаваться технические данные, включая IP-адрес,
         сведения о браузере и запрашиваемой странице. Если вы оставляете комментарий, его содержание и
         отображаемое имя могут быть доступны другим посетителям.
+      </p>
+      <p>
+        Blogger и Google могут использовать cookies и аналогичные технологии, чтобы показывать страницы,
+        обеспечивать безопасность, предотвращать злоупотребления и измерять работу сервиса. Стандартное
+        уведомление Blogger о cookies на этом сайте не показывается отдельно: эти сведения приведены здесь.
       </p>
       <p>
         Подробнее:
@@ -3728,6 +3734,18 @@ window.addEventListener('load', function() {
       <p>
         Подробнее:
         <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">как Google обрабатывает данные с сайтов, использующих его сервисы</a>.
+      </p>
+
+      <h2>Реклама Google</h2>
+      <p>
+        Пока показ рекламы для сайта не отключён в настройках Blogger и AdSense, платформа может загружать
+        скрипт Google AdSense и связанные рекламные запросы. Эти интеграции могут обрабатывать технические
+        данные и использовать cookies в соответствии с политикой конфиденциальности Google.
+      </p>
+      <p>
+        Диалог «Настройки конфиденциальности» не управляет рекламными cookies Google и не заменяет
+        сертифицированное сообщение Google о согласии. Файл ads.txt и связь сайта с аккаунтом AdSense
+        сохраняются. Это уведомление не утверждает, что реклама уже остановлена.
       </p>
 
       <h2>Статистика посещений</h2>

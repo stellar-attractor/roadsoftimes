@@ -92,7 +92,7 @@ class ConsentC05ThemeTest(unittest.TestCase):
 
     def test_approved_notice_and_preference_only_scope(self):
         notice = (REPO / "docs" / "consent" / "privacy-notice-draft.html").read_text(encoding="utf-8")
-        self.assertIn("Последнее обновление: 25 декабря 2026 г.", notice)
+        self.assertIn("Последнее обновление: 27 декабря 2026 г.", notice)
         self.assertIn("проект IncusLuminis", notice)
         self.assertIn("incusluminis@gmail.com", notice)
         self.assertIn("Диалог запоминания настроек сайта не управляет этими запросами.", notice)
