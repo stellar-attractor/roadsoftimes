@@ -13,6 +13,16 @@ SITE_FALLBACK_DESCRIPTION = (
     "Путешествия, музеи, история, военная техника, архитектура и культура."
 )
 BLOGSPOT_PAGE = "https://roadsoftimes.blogspot.com/p/"
+CANONICAL_HOST = "https://www.roadsoftimes.com"
+MISSPELLED_HOST = "roadsofttimes.com"
+LAYOUT_HTML = (
+    "blogger-roads.html",
+    "blogger-times.html",
+    "blogger-places.html",
+    "blogger-museums.html",
+    "blogger-catalog.html",
+)
+ABSOLUTE_HREF = re.compile(r"""href\s*=\s*["'](https?://[^"']+)["']""", re.I)
 
 
 def _slice(xml: str, start: str, end: str) -> str:
@@ -121,6 +131,44 @@ class Web05NavThemeTest(unittest.TestCase):
             self.assertNotIn("NO PHOTO", html, name)
             self.assertIn("Нет фото", html, name)
             self.assertRegex(html, r'href="https://www.roadsoftimes.com/20\d\d/')
+
+    def test_layout_html_hrefs_use_canonical_host_only(self):
+        for name in LAYOUT_HTML:
+            html = (REPO / "template" / name).read_text(encoding="utf-8")
+            self.assertNotIn(MISSPELLED_HOST, html, name)
+            hrefs = ABSOLUTE_HREF.findall(html)
+            self.assertTrue(hrefs, name)
+            for href in hrefs:
+                self.assertTrue(
+                    href.startswith(CANONICAL_HOST),
+                    f"{name}: {href}",
+                )
+                self.assertNotIn(MISSPELLED_HOST, href, name)
+
+    def test_times_quedlinburg_link_uses_canonical_host(self):
+        html = (REPO / "template" / "blogger-times.html").read_text(encoding="utf-8")
+        self.assertIn(
+            'href="https://www.roadsoftimes.com/2026/06/blog-post_10.html"',
+            html,
+        )
+        self.assertNotIn("https://www.roadsofttimes.com/2026/06/blog-post_10.html", html)
+
+    def test_roads_intro_omits_nysa_and_zorndorf_links(self):
+        html = (REPO / "template" / "blogger-roads.html").read_text(encoding="utf-8")
+        intro = html.split('<div class="rr-intro">', 1)[1].split("</div>", 1)[0]
+        for url in (
+            "https://www.roadsoftimes.com/2026/07/nysa.html",
+            "https://www.roadsoftimes.com/2026/07/2026.html",
+            "https://www.roadsoftimes.com/2026/06/2026_0481525690.html",
+        ):
+            self.assertNotIn(url, intro)
+        for url in (
+            "https://www.roadsoftimes.com/2026/06/bolkow.html",
+            "https://www.roadsoftimes.com/2026/06/blog-post_756.html",
+            "https://www.roadsoftimes.com/2026/07/blog-post_14.html",
+            "https://www.roadsoftimes.com/2026/08/blog-post_04.html",
+        ):
+            self.assertIn(url, intro)
 
 
 if __name__ == "__main__":
