@@ -1,0 +1,127 @@
+"""WEB-05 checks for canonical navigation, placeholders and preserved head behaviour."""
+import hashlib
+import re
+import unittest
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+REPO = Path(__file__).resolve().parents[1]
+XML = REPO / "template" / "roadsoftimes.xml"
+BACKUP = REPO / "docs" / "templates" / "backups" / "2026-12-27" / "roadsoftimes.xml"
+BACKUP_SHA256 = "f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1"
+SITE_FALLBACK_DESCRIPTION = (
+    "Путешествия, музеи, история, военная техника, архитектура и культура."
+)
+BLOGSPOT_PAGE = "https://roadsoftimes.blogspot.com/p/"
+
+
+def _slice(xml: str, start: str, end: str) -> str:
+    begin = xml.index(start)
+    finish = xml.index(end, begin)
+    return xml[begin:finish]
+
+
+class Web05NavThemeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.xml = XML.read_text(encoding="utf-8")
+        cls.root = ET.fromstring(XML.read_bytes())
+        cls.nav = _slice(cls.xml, "<nav class='rot-nav'>", "</nav>")
+        cls.path_cards = _slice(cls.xml, "<div class='rot-path-grid'>", "</div>\n</div>")
+        cls.footer = _slice(cls.xml, "<div class='rot-footer-top'>", "<div id='footer'>")
+        cls.subscribe = _slice(cls.xml, "<b:widget id='HTML4'", "<b:widget id='HTML6'")
+
+    def test_canonical_nav_footer_and_path_cards_have_no_blogspot_page_links(self):
+        for region_name, region in (
+            ("nav", self.nav),
+            ("path cards", self.path_cards),
+            ("footer", self.footer),
+        ):
+            self.assertNotIn(BLOGSPOT_PAGE, region, region_name)
+        self.assertIn("https://www.roadsoftimes.com/p/roads.html", self.nav)
+        self.assertIn("https://www.roadsoftimes.com/p/times.html", self.nav)
+        self.assertIn("https://www.roadsoftimes.com/p/places.html", self.nav)
+        self.assertIn("https://www.roadsoftimes.com/p/museums.html", self.nav)
+        self.assertIn("https://www.roadsoftimes.com/p/catalog.html", self.nav)
+        self.assertIn("https://www.roadsoftimes.com/p/blog-page.html", self.footer)
+        self.assertIn("https://www.roadsoftimes.com/p/blog-page_11.html", self.footer)
+        self.assertIn(
+            'expr:href=\'data:blog.homepageUrl + &quot;search/label/%D0%9C%D1%83%D0%B7%D0%B5%D0%B8&quot;\'',
+            self.path_cards,
+        )
+
+    def test_footer_and_subscribe_have_no_hash_placeholders(self):
+        self.assertNotRegex(self.footer, r"""href=['"]#['"]""")
+        self.assertNotRegex(self.subscribe, r"""href=['"]#['"]""")
+        self.assertIn("https://vk.com/roadsoftimes", self.subscribe)
+        self.assertIn("https://t.me/roadsoftimes", self.subscribe)
+        self.assertIn("https://www.roadsoftimes.com/feeds/posts/default", self.subscribe)
+
+    def test_no_yt_placeholder(self):
+        self.assertNotIn(">YT<", self.subscribe)
+        self.assertNotIn(">YT<", self.footer)
+        self.assertNotIn(">YouTube</a>", self.footer)
+        self.assertNotRegex(self.xml, r"rot-social-btn' href='#'>YT")
+        self.assertIn("youtube.com/user/bizbur08", self.xml)
+        self.assertIn("<!-- YouTube", self.xml)
+
+    def test_toolbar_blogger_icon_points_at_canonical_site(self):
+        self.assertIn('href="https://www.roadsoftimes.com" target="_blank" title="Roads of Times"', self.xml)
+        self.assertIn('alt="Roads of Times"', self.xml)
+        self.assertNotIn('alt="Nebulacast"', self.xml)
+        toolbar = (REPO / "widgets" / "header-toolbar.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://www.roadsoftimes.com"', toolbar)
+        self.assertIn('alt="Roads of Times"', toolbar)
+        self.assertNotIn("roadsoftimes.blogspot.com", toolbar)
+
+    def test_consent_v1_and_web04b_head_behaviour_remain(self):
+        self.assertEqual("ru", self.root.get("lang"))
+        self.assertIn("lang='ru'", self.xml.split("<head>", 1)[0])
+        self.assertNotIn("property='og:title'", self.xml)
+        self.assertNotIn("property='og:url'", self.xml)
+        self.assertNotIn("property='og:description'", self.xml)
+        self.assertIn("<b:if cond='data:blog.metaDescription'>", self.xml)
+        self.assertIn(
+            f"<meta content='{SITE_FALLBACK_DESCRIPTION}' name='twitter:description'/>",
+            self.xml,
+        )
+        self.assertIn(
+            f"<meta content='{SITE_FALLBACK_DESCRIPTION}' name='description'/>",
+            self.xml,
+        )
+        self.assertIn("id='il-consent-manifest'", self.xml)
+        self.assertIn('"siteId": "roadsoftimes"', self.xml)
+        self.assertIn("il-consent-v1", self.xml)
+        self.assertIn("G-QDXYG1SE7B", self.xml)
+        self.assertIn("<h1>Уведомление о конфиденциальности</h1>", self.xml)
+
+    def test_pre_web05_backup_matches_web04b_canonical(self):
+        digest = hashlib.sha256(BACKUP.read_bytes()).hexdigest()
+        self.assertEqual(BACKUP_SHA256, digest)
+        self.assertNotEqual(digest, hashlib.sha256(XML.read_bytes()).hexdigest())
+        backup = BACKUP.read_text(encoding="utf-8")
+        self.assertIn(BLOGSPOT_PAGE + "roads.html", backup)
+        self.assertIn("href='#'>YT", backup)
+
+    def test_layout_sources_use_canonical_internal_links_and_russian_no_photo(self):
+        hud = (REPO / "template" / "blogger-hud-strip.html").read_text(encoding="utf-8")
+        catalog = (REPO / "template" / "blogger-catalog.html").read_text(encoding="utf-8")
+        self.assertIn("https://www.roadsoftimes.com/p/catalog.html", hud)
+        self.assertNotIn(BLOGSPOT_PAGE, hud)
+        self.assertIn("https://www.roadsoftimes.com/p/exhibit.html", catalog)
+        self.assertNotIn(BLOGSPOT_PAGE, catalog)
+        self.assertIn("rot-cat-intro", catalog)
+        for name in (
+            "blogger-roads.html",
+            "blogger-times.html",
+            "blogger-places.html",
+            "blogger-museums.html",
+        ):
+            html = (REPO / "template" / name).read_text(encoding="utf-8")
+            self.assertNotIn("NO PHOTO", html, name)
+            self.assertIn("Нет фото", html, name)
+            self.assertRegex(html, r'href="https://www.roadsoftimes.com/20\d\d/')
+
+
+if __name__ == "__main__":
+    unittest.main()

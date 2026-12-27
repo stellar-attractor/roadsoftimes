@@ -7,24 +7,26 @@
 
 ## Current repository theme
 
-**Recorded:** 2026-12-26 after WEB-04-B head-metadata edits. Live Blogger still serves the previously uploaded theme until a separate owner restore/upload.
+**Recorded:** 2026-12-27 after WEB-05 navigation and placeholder edits. Live Blogger still serves the uploaded WEB-04 theme until a separate owner restore/upload. Layout page HTML changes in this batch also need a separate owner paste into Blogger Pages/Layout.
 
 | File | Role | SHA-256 |
 |---|---|---|
-| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1` |
+| `template/roadsoftimes.xml` | Canonical repository copy and documented Blogger upload candidate | `a6e68cd69f1065cf8b47f021d99511b1b57030677f4c82ee4586185b6c758ecb` |
+| `docs/templates/backups/2026-12-27/roadsoftimes.xml` | WEB-04-B canonical XML immediately before WEB-05 | `f6dd77103af4f0c8f00bf76b153bd1d6db618d39095c1cb4655f193cfa9df7d1` |
 | `docs/templates/backups/2026-12-26/roadsoftimes.xml` | Consent V1 canonical XML immediately before WEB-04-B | `98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49` |
 | `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` | Owner-supplied live export from 2026-12-24, before Consent V1 | `d415b0f657a693190335bc6f3feece77aec10cfeb71fa0bb07d29a98fcaac553` |
 
 The previous generated template is preserved at `docs/templates/backups/2026-08-03/roadsoftimes.xml`.
 
-The 2026-12-24 checksum in earlier copies of this note was stale after Consent V1 landed on `main` (`98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49`). WEB-04-B does not upload the theme.
+The 2026-12-24 checksum in earlier copies of this note was stale after Consent V1 landed on `main` (`98613999dc5dda34eb4b658158aa2d7486cf0895287faf61705e496e8ec66d49`). WEB-04-B and WEB-05 do not upload the theme.
 
 ### Rollback
 
-1. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-26/roadsoftimes.xml` to undo WEB-04-B and keep Consent V1.
-2. Restore from `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` only if the owner also wants to undo Consent V1.
-3. Run `python3 build_template.py --check` and `python3 -m unittest discover -s tests -p 'test_*.py'`.
-4. A live rollback is a separate Blogger restore of the matching backup. Git revert alone does not change `www.roadsoftimes.com`.
+1. Restore `template/roadsoftimes.xml` from `docs/templates/backups/2026-12-27/roadsoftimes.xml` to undo WEB-05 and keep WEB-04-B plus Consent V1.
+2. Restore from `docs/templates/backups/2026-12-26/roadsoftimes.xml` to undo WEB-04-B and keep Consent V1.
+3. Restore from `docs/templates/backups/2026-12-24/theme-7149217884973224797.xml` only if the owner also wants to undo Consent V1.
+4. Run `python3 build_template.py --check` and `python3 -m unittest discover -s tests -p 'test_*.py'`.
+5. A live rollback is a separate Blogger restore of the matching backup. Git revert alone does not change `www.roadsoftimes.com`. Layout page HTML is restored only by a separate owner paste of the previous Pages/Layout source.
 
 ## Why the repository lagged
 
@@ -63,7 +65,7 @@ These are separate from the Blogger theme:
 - `cdn.roadsoftimes.com` is published automatically from `site/` when `main` changes, through Cloudflare Pages Git integration.
 - `media.roadsoftimes.com` is a manual Wrangler upload via `./deploy.sh`.
 
-The December alignment commit and subsequent safe-build change do not upload the theme or change `site/` or media files.
+The December alignment commit and subsequent safe-build change do not upload the theme or change `site/` or media files. WEB-05 likewise leaves `site/`, media files, `museums.json`, `deploy.sh` and CDN assets unchanged.
 
 ## Scaffold exclusion
 
